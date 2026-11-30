@@ -1,45 +1,45 @@
-\chapter{SuperKEKB Accelerator and BelleII experiment}\label{sec:SuperKEKB Accelerator and BelleII experiment}
+\chapter{SuperKEKB Accelerator and Belle II experiment}\label{sec:SuperKEKB Accelerator and BelleII experiment}
+
+\section{Overview}
+The Belle II experiment covers a wide range of physics programs shown in Fig~\ref{fig:physics_program}~\cite{Belle-II:2018jsg}. It is primarily a B-factory experiment: the \(b\bar{b}\)s production cross section at the $\Upsilon(4S)$ resonance is approximately 1.1 nb. In addition, the \(\tau^+\tau^-\) production cross section is approximately 0.9 nb, which also makes Belle II an excellent \(\tau\) factory. Charm hadrons are also produced abundantly.  
+
+While the LHC  searches for new physics directory at the energy frontier, Belle II probes new physics indirectly at the luminosity frontier, where new particles can appear as virtual contributions in loop processes. The two approaches are complementary. Belle II is sensitive to possible contributions from new physics in processes such as $b \to s\gamma$ and $B \to \tau \nu$. Another advantage of an $e^+e^-$ collider is the clean environment: the initial states are well known, the event multiplicity is low, and neutral particles such as photons and $\pi^0$ can be reconstructed with high efficiency. Belle II aims to collect a total integrated luminosity of $50 \mathrm{ab}^{-1}$.
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1.0\columnwidth]{Figures/C02_SuperKEKB_and_BelleII/physics_program.png}
+    \caption{Belle II physics program\cite{Belle-II:2018jsg}. }
+    \label{fig:physics_program}
+\end{figure}
+
 
 \section{The SuperKEKB accelerator}
-The SuperKEKB accelerator \cite{Schematic_drawing_of_SuperKEKB/BelleII_facility} is electron (7GeV) -- positron (4GeV) collider located at Tsukuba, Ibaraki, which has world record instantaneous luminosity 5.3 $\times 10^{34} cm^{-2}s^{-1}$ . It has 3016 meters main ring that is consisted with High Energy Ling (HER, electron) and Low Energy Ling (LER, positron). The main ring has four straight sections (Tsukuba, Oho, Fuji, Nikko) and four arc sections. Two beam lines collide at the Tsukuba section, where BelleII detector is located. 
+SuperKEKB \cite{Schematic_drawing_of_SuperKEKB/BelleII_facility} is an asymmetric-energy electron -- positron collider located in Tsukuba, Ibaraki, Japan. It collides a 7~GeV electron beam with a 4~GeV positron beam, so that the center of mass energy matches the mass of the $\Upsilon(4S)$ resonance (\sqrt{s} = 10.58 GeV). Because the energies are asymmetric, the center-of-mass system is boosted along the beam axis ($\beta \gamma \simeq 0.28$), which allows the decay vertices of the two $B$ mesons to be separated and the time-dependent measurements to be performed. 
+
+The main ring has a circumference of 3016 m and consists of the High Energy Ling (HER, electrons) and the Low Energy Ling (LER, positrons). It has four straight sections (Tsukuba, Oho, Fuji and Nikko) and four arc sections. The two beams collide at the interaction point (IP) in the Tsukuba section, where the Belle II detector is located. Electrons and positrons are supplied by a linear injector; positrons are first cooled in a damping ring before being injected into the LER. SuperKEKB holds the world record instantaneous luminosity, 5.3 $\times 10^{34} cm^{-2}s^{-1}$  . 
+
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.8\columnwidth]{Figures/C02_SuperKEKB_and_BelleII/SperKEKB.png}
-    \caption{Total recorded integrated luminosity up to now (weekly) \cite{Integrated_luminosity}. }
-    \label{fig:integrated luminosity}
-\end{figure}
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.8\columnwidth]{Figures/C02_SuperKEKB_and_BelleII/integrated_luminosity.png}
     \caption{Schematic drawing of SuperKEKB/BelleII facility \cite{Schematic_drawing_of_SuperKEKB/BelleII_facility}. }
     \label{fig:Schematic_drawing_of_SuperKEKB/BelleII_facility}
 \end{figure}
 
-
-\subsection{Collimator}
-Collimator has important role to protect Belle II detector from back ground by blocking particles that deviated from its ideal trajectory. 
-
-
 \begin{figure}[htbp]
     \centering
-    \begin{minipage}{0.48\columnwidth}
-        \centering
-        \includegraphics[width=\textwidth]{Figures/C02_SuperKEKB_and_BelleII/collimator_h.png}
-    \end{minipage}
-    \hfill
-    \begin{minipage}{0.48\columnwidth}
-        \centering
-        \includegraphics[width=\textwidth]{Figures/C02_SuperKEKB_and_BelleII/collimator_v.png}
-    \end{minipage}
-    \caption{Structure of horizontal (left) and vertical (right) collimator \cite{Ishibashi:2020rgt}.}
-    \label{fig:structure of collimator}
+    \includegraphics[width=0.6\columnwidth]{Figures/C02_SuperKEKB_and_BelleII/integrated_luminosity.png}
+    \caption{Total recorded integrated luminosity (weekly and cumulative) as of July 2026 \cite{Integrated_luminosity}. }
+    \label{fig:integrated luminosity}
+    
 \end{figure}
 
 
+
+
 \subsection{Nano-beam scheme}
-Instantaneous luminosity is written as bellows: 
+The instantaneous luminosity of a collider with $n_b$ colliding bunches is 
 \begin{align}
 L
 &= \frac{N_- N_+ n_b f_0}
@@ -53,15 +53,34 @@ L
 &\simeq
 \frac{\gamma_\pm}{2 e r_e}
 \left(
-\frac{I_\pm \xi_y^\pm}{\beta_y^{*\pm}}
+\frac{I_\pm \xi_y^\pm}{\beta_{y\pm}^*}
 \right)
+\label{eq:lumi_xi}
 \end{align}
 
-where N is the number of particles in one bunch, $n_b$ is the number of bunch, $f_0$ is the revolutional frequency, $r_e$ is the classical radias of electron, $\beta_{y}^*$ is the vertical betatron function at the interaction point, I is the beam current, $\xi_y$ is the vertical beam-beam tune shift, $\gamma$ is the Lorentz factor. + means positron beam and - means electron beam. From this expression, $\beta_y^*$ should be small, I and $\xi$ should be large to improve luminosity. However, if we squeeze $\beta_y^*$ as small as the length of bunch( $\sigma_z$), luminosity can't be improved due to the hour-glass effect and synchro-betatron resonance. The hour-glass effect is that squeezing beam too much makes the bunch size large at the front end and the rear end, then the density becomes lower and causing stronger interaction with opposite beam. 
+where $N_\pm$ is the number of particles per bunch, $f_0$ is the revolution frequency, $\sigma_{x,y}^*$ are the horizontal and vertical beam size at the IP, $\varepsilon_y$ is the vertical emittance, $\beta_{y}^*$ is the vertical betatron function at the IP, $I_\pm$ is the beam current, $\xi_y$ is the vertical beam-beam tune shift, $\gamma_\pm$ is the Lorentz factor, e is the elementary charge and $r_e$ is the classical electron radius. The sign $+$ ($-$) denotes the positron (electron) beam. The beam-beam parameter $\xi_y^{\pm}$ is given by 
+\begin{equation}
+\xi_{y\pm} = \frac{r_e \beta_y^* N_\mp}{2\pi \gamma_\pm \sigma_y^* (\sigma_x^* + \sigma_y^*)} .
+\end{equation}
 
-Nano-beam scheme scheme resolves this issue by colliding beams with large crossing angle in horizontal direction. 
+Eq.~(\ref{eq:lumi_xi}) shows that, to increase the luminosity, $\beta_y^*$ should be small while I and $\xi_y$ should be large. However, if $\beta_y^*$ is squeezed down to the bunch length as $\sigma_z$, the luminosity no longer improves because of the hourglass effect and synchro-betatron resonances. The hourglass effect arises because the betatron function grows quadratically with the distance $s$ from the IP, $\beta_y(s)=\beta_y^*+s^2/\beta_y^*$. If $\beta_y^*$ is squeezed down to the bunch length $\sigma_z^*$, the head and tail of a bunch collide where the beam size is much larger than at the IP.This is the hour-glass effect, and it prevents further luminosity gain. 
+
+The nano-beam scheme scheme resolves this problem by colliding the beams with a large crossing angle in the horizontal plane.  With the half crossing angle $\theta_x$, the Piwinski angle is $\Phi = \sigma_z\theta_x/\sigma_x^*$, and the overlap region of the two bunches has the effective length
+\begin{equation}
+\sigma_{z,\mathrm{eff}} = \frac{\sigma_z}{\Phi} = \frac{\sigma_x^*}{\theta_x} \ll \sigma_z .
+\end{equation}
+This is equivalent to a head-on collision of virtual bunches of length $\sigma_{z,\mathrm{eff}}$ and horizontal size $\sigma_{x,\mathrm{eff}}^*\simeq\sigma_x^*\Phi$.
+Therefore $\beta_y^*$ can be squeezed down to about $\sigma_{z,\mathrm{eff}}$, which greatly increases the luminosity.
+SuperKEKB increases the full crossing angle from 22~mrad at KEKB to 83~mrad and aims for a vertical beam size of about 50~nm at the IP (Fig.~\ref{fig:Nano beam cheme}), which is why this scheme is called the nano beam scheme. 
+Together with beam currents about twice as high as those of KEKB, this is expected to give a luminosity about 40 times higher than that of KEKB~\cite{SuperKEKB_gaiyou}.
 
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\columnwidth]{Figures/C02_SuperKEKB_and_BelleII/nanobeam_explain.png}
+    \caption{Schematic view of beam collision in the nano beam scheme \cite{Belle-II:2010dht}. }
+    \label{fig:nanobeam_explain}
+\end{figure}
 
 \begin{figure}[htbp]
     \centering
@@ -72,33 +91,88 @@ Nano-beam scheme scheme resolves this issue by colliding beams with large crossi
 
 
 
+\subsection{Beam background and collimators}
+Beam-induced background becomes a serious issue for the BelleII detector. The main sources are beam gas scattering, the Touschek effect (intra-bunch scattering), synchrotron radiation, and beam loss after injection. particles that are scattered by these processes deviate from the ideal trajectory and may hit the beam pipe or the detector. 
+Collimators play an important role in protecting the Belle II detector from this background by blocking particles before they reach the IR. Each collimator has movable jaws that are inserted into the beam pipe from the side (horizontal collimator) or above and below (vertical collimator), as shown in the Fig.~\ref{fig:structure of collimator}. 
+SuperKEKB has 20 collimators in the HER and 11 in the LER. Fig~\ref{fig:Mainring} shows their geometry. The main ring is divided into 12 sections (D01 -- D12) clockwise, starting from the IR. The name of ollimator consists of "D", the section number, "V" for vertical collimator and  "H" for horizontal collimator, and an identification number within the same section. The jaw positions  are controlled remotely from the SuperKEKB control room a precision of 50 $\mu$m. 
 
-
-\section{BelleII detector}
-BelleII detector \cite{BelleII_detector}is a general purpose detector consisting of 7 sub-detectors, located at the interaction point of SuperKEKB. 
-
-\subsection{Vertex detector}
-PXD, pixcel detector is located at the most inner layer to measure vertex of decay particles. 
-
-SVD, silicon vertex detector, has x layer strip silicon structure. 
-
-CDC, central drift chamber, is the gas chamber with a diameter of 3m. 
-
-
-\subsection{Particle identification}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\columnwidth]{Figures/C04_Monitoring_system/Mainring.png}
+    \caption{Geometry of collimators of SuperKEKB.}
+    \label{fig:Mainring}
+\end{figure}
 
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.8\columnwidth]{Figures/C02_SuperKEKB_and_BelleII/BelleII_detector.png}
-    \caption{BelleII detector \cite{BelleII_detector}. }
-    \label{fig:BelleII detector}
+    \begin{minipage}{0.48\columnwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/C02_SuperKEKB_and_BelleII/collimator_h.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\columnwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/C02_SuperKEKB_and_BelleII/collimator_v.png}
+    \end{minipage}
+    \caption{Structure of horizontal (left) and vertical (right) collimators \cite{Ishibashi:2020rgt}.}
+    \label{fig:structure of collimator}
+\end{figure}
+
+\subsection{Beam injection section}
+
+For injection, stored beam is bended the orbit by kicker magnet. The injected bunch from the beam transport line (BT) is deflected by the septum magnet in the direction opposite of the beam duct, so that its horizontal angle approaches that of the stored bunch. The end of the septum magnet is defined as injection point (Fig.~\ref{fig:Injection beam loss raw waveform}).
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1.0\columnwidth]{Figures/C02_SuperKEKB_and_BelleII/injection_point.png}
+    \caption{SuperKEKB injection point HER (left) and LER (right)\cite{SuperKEKB_design_report}. }
+    \label{fig:injection point}
 \end{figure}
 
 
 
 
+\section{Belle II detector}
+Belle II detector (Fig~\ref{fig:BelleII detector})\cite{Belle-II:2010dht} is a general purpose detector consisting of seven sub-detectors, located at the interaction point of SuperKEKB. 
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1.0\columnwidth]{Figures/C02_SuperKEKB_and_BelleII/BelleII_detector.png}
+    \caption{Belle II detector\cite{BelleII_detector}. }
+    \label{fig:BelleII detector}
+\end{figure}
+
+\subsection{Sub detector}
+\textbf{PXD}, pixel detector is located in the innermost layer. Compare to a strip detector, a pixel detector has much larger channels and therefore a much smaller occupancy, which is important in the high-background environment. The PXD is based on the DEPFET (DEPlicated Field Effect Transistor) technology, which allows for very thin sensors (50 um). It consists of two layers of sensors at radii at 14 mm and 22 mm. 
+
+\par \noindent
+\textbf{SVD}, silicon vertex detector mainly measures the decay vertices of B mesons,  D mesons and $\tau$ leptons. It covers the full Belle II angular acceptance of $17^\circ < \theta < 150^\circ$, with an inner radius os 38 mm and outer radius os 140 mm. It consists of four layers of double-sided silicon strip detectors. \\
+
+\par \noindent
+\textbf{CDC}, central drift chamber, has three important roles. First, it reconstructs charged tracks and measures their momenta precisely. Second, it provides particle identification information using measurements of energy loss within its gas volume. Third, it provides efficient and reliable trigger signals for charged particles. The CDC consists of the superlayer wire configuration, cell structure, wire material, and gas mixture (50\% helium -- 50 \% ethane). \\
 
 
-Belle II Technical Design Report \cite{Belle-II:2010dht}
+\par \noindent
+\textbf{TOP}, time of propagation counter, measures the  propagation time of the Cherenkov photons that are internally reflected inside a quartz radiator. The Cherenkov image is reconstructed from the three-dimensional information: two spacial coordinates (x, y) and precise timing, measured by micro-channel-plate (MCP) PMTs attached to the end surfaces of the quartz bar. \\
+
+
+\par \noindent
+\textbf{ARICH}, aerogel ring-imaging Cherenkov detector, 
+separates kaons from pions over most of their momentum spectrum and  discriminates pions, muon and electrons below 1 GeV / c. Two 20 -- mm thick layers of silica aerogel with reflective indices of 1.055 and 1.065 are employed as Cherenkov radiator, and square -- shaped HAPDs (hybrid avalanche photon detector) are employed as photon detectors. \\
+
+
+\par \noindent
+\textbf{ECL}, electromagnetic calorimeter, detects photon energy and angular coordinates, identifies electrons, and generates trigger signals. It consists of a barrel section 3 m long with an inner radius of 1.25 m, and two endcaps. It covers the polar angle region 12.4 $\circ$ < $\theta$ < $155.1 ^\circ$, except for two gaps of about $1^\circ$ between the barrel and endcaps. The barrel part contains 6624 CsI (Tl) crystals. Each crystal is a truncated pyramid with an average cross section of about $6 \times 6 cm^2$ and a length of 30 cm. The endcaps contain 2112 CsI crystals. The total number of crystals is 8736, with total mass of about 43 tons. \\
+
+\par \noindent
+\textbf{KLM}, $K_L$ and muon detector, consists of alternating layers of 4.7 -- cm thick iron plates and active detector elements, located outside the superconducting solenoid. It covers the polar angle region of $20^\circ < \theta < 155 ^\circ$. The barrel has 15 detector layers and 14 iron plates, and each endcap has 14 detectors and 14 iron plates. 
+
+
+
+
+
+
+
 

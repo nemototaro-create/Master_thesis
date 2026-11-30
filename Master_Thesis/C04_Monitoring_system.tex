@@ -16,45 +16,48 @@ The scintillator is wrapped in reflective foil to increase the number of photons
 
 The CLAWS system is powered by a 13 V power supply \cite{CLAWS_power_supply}. A voltage converter board increases the voltage to approximately 53 V, which is then supplied to the CLAWS sensors via a CAT cable.
 
-\begin{figure}
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.6\columnwidth]{Figures/C04_Monitoring_system/receiver_top_crop.png}
-    \caption{Receiver board \cite{CLAWS_hardware}}
-    \label{fig:Receiver board}
+    \begin{minipage}{0.48\columnwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/C04_Monitoring_system/receiver_top_crop.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\columnwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/C04_Monitoring_system/power_supply_lt3571_single_top_crop.png}
+    \end{minipage}
+    \caption{Signal receiver board (left) and power supply board (right).}
+    \label{fig:receiver and power supply board}
 \end{figure}
 
 
 \begin{figure}
     \centering
-    \includegraphics[width=0.6\columnwidth]{Figures/C04_Monitoring_system/power_supply_lt3571_single_top_crop.png}
-    \caption{Power supply board \cite{CLAWS_hardware}}
-    \label{fig:Power supply board}
-\end{figure}
-
-\begin{figure}
-    \centering
-    \includegraphics[width=0.8\columnwidth]{Figures/C04_Monitoring_system/power.png}
+    \includegraphics[width=0.6\columnwidth]{Figures/C04_Monitoring_system/power.png}
     \caption{Power supply \cite{CLAWS_power_supply}}
     \label{fig:Power supply}
 \end{figure}
 
 The CLAWS sensors were originally developed to monitor radiation levels in the interaction region (IR) and provide input to the beam-abort system. More recently, CLAWS sensors have been installed near the collimators for the beam-abort system. The sensors have a time resolution of O(10 ns) and a gain of $10^5-10^6$, which are sufficient to measure injection beam loss turn-by-turn. Since the radiation levels in the IR are significantly higher than those along the beam line, the sensor has demonstrated sufficient radiation tolerance for this application. 
 
-During the 2024 operation, a CLAWS sensor was installed at the D01V1 collimator to investigate its capability to measure injection beam losses. Analysis of the collected data revealed correlations between the measured injection beam loss and both beam current and collimator jaw opening. Based on these results, we decided to expand the CLAWS system to enable more comprehensive measurements and analysis of injection beam loss.
+During the 2024 operation, a CLAWS sensor was installed at the D01V1 collimator to investigate its capability to measure injection beam losses. Analysis of the collected data revealed correlations between the measured injection beam loss and both beam current and collimator jaw opening. Based on these results, we decided to expand the CLAWS system to enable more comprehensive measurements and an
 
-\begin{figure}
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.8\columnwidth]{Figures/C04_Monitoring_system/CLAWS02.png}
-    \caption{The structure of CLAWS sensor}
-    \label{fig:The structure of CLAWS sensor}
+    \begin{minipage}{0.48\columnwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/C04_Monitoring_system/CLAWS02.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\columnwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/C04_Monitoring_system/CLAWS01.png}
+    \end{minipage}
+    \caption{The structure of CLAWS sensor (left) and assembled CLAWS sensor (right).}
+    \label{fig:The structure of CLAWS sensor and assembled CLAWS sensor}
 \end{figure}
 
-\begin{figure}
-    \centering
-    \includegraphics[width=0.6\columnwidth]{Figures/C04_Monitoring_system/CLAWS01.png}
-    \caption{CLAWS sensor}
-    \label{fig:CLAWS sensor}
-\end{figure}
 
 A total of 10 CLAWS sensors were assembled for operation starting in November 2025. After assembly, each sensor was tested using cosmic rays and radioactive sources to verify its performance. The sensors that passed these tests and were confirmed to be functioning properly were selected for use in the system.
 
@@ -113,17 +116,11 @@ The previous loss monitor observed long-lasting injection beam loss in vertical 
 
 The CLAWS sensors are mounted on a support structure approximately 1m downstream of the collimators. To detect radiation showers propagating along the beam pipe, the sensors are positioned as close to the beam pipe as possible in the vertical direction.
 
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.5\columnwidth]{Figures/C04_Monitoring_system/install01.png}
-    \caption{CLAWS sensor is mounted on support structure}
-    \label{fig:CLAWS sensor is mounted on support structure}
-\end{figure}
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.8\columnwidth]{Figures/C04_Monitoring_system/install02.png}
-    \caption{CLAWS sensor is installed approximately 1m downstream of the collimator}
+    \caption{CLAWS sensor is mounted on support structure, and installed approximately 1m downstream of the collimator}
     \label{fig:CLAWS sensor is installed approximately 1m downstream of the collimator}
 \end{figure}
 
@@ -170,18 +167,20 @@ The raw waveform data acquired over the 23ms window consist of approximately 1 m
     
 \end{enumerate}
 
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.8\columnwidth]{Figures/C04_Monitoring_system/waveform.png}
-    \caption{Injection beam loss raw waveform}
-    \label{fig:Injection beam loss raw waveform}
-\end{figure}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.8\columnwidth]{Figures/C04_Monitoring_system/pulseintegral.png}
-    \caption{Integrated injection beam loss turn-by-turn}
-    \label{fig:Integrated injection beam loss turn-by-turn}
+    \begin{minipage}{0.48\columnwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/C04_Monitoring_system/waveform.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\columnwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/C04_Monitoring_system/pulseintegral.png}
+    \end{minipage}
+    \caption{Injection beam loss raw waveform (left) and integrated injection beam loss turn-by-turn (right).}
+    \label{fig:waveform and pulseintegral}
 \end{figure}
 
 These quantities are recorded as process valuables (PVs) in the Archiver, the data archiving system used at SuperKEKB. This allows the data to be accessed by users.

@@ -1,15 +1,18 @@
-\chapter{Quantitative analysis of injection beam loss}\label{sec:Quantitative analysis of injection beam loss}
+\chapter{Analysis of injection beam loss}\label{sec:Analysis of injection beam loss}
 
-\section{Injection beam loss monitoring during the 2025c and 2026ab operations}
+The SuperKEKB operation was conducted from mid-November 2025 to the end of June 2026. During this period, an 338.5 $\mathrm{fb}^{-1}$ was collected, and instantaneous luminosity of $5.3 \times 10^{34}cm^{-2}s^{-1}$ was achieved. We also recorded the injection beam loss, turn-by-turn beam loss, total beam loss per injection, beam loss before and after 1 ms, centroid of the beam loss duration, all of which are defined in Chapter \ref{sec:Injection bea loss monitoring system}. In this chapter, we first show the trend of the injection beam loss over the operation period. Next, we present dedicated analysises of injection beam loss: the collimator offset study, temporal structure analysis, and high bunch current analysis. 
 
-The beam current, injection efficiency, and injection beam losses are displayed on a Grafana dashboard, which can be accessed both from the collimator operation desk in the SuperKEKB control room and from personal computers via the web. 
+\section{Injection beam loss measurement}
+
+Fig.~\ref{fig:Injection beam loss monitoring during the 2025c and 2026ab operations} shows the trend of the injection beam loss during 2025 and 2026 operation period. The left and right columns shows the LER and HER, respectively. The first row shows the beam current, and the second row shows the injection efficiencies. The remaining plots show the injection beam losses at the vertical and horizontal collimators, where the first losses i the first 1 ms after injection are shown in green and those after 1 ms are shown in yellow. D6H3, D9V1, D9H2, D12V1, D12V2, D12V3 are installed partway through. 
+
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=1.0\columnwidth]{Figures/C05_Quantitative_analysis/monitor01.png}\\[-1.0pt]
     \includegraphics[width=1.0\columnwidth]{Figures/C05_Quantitative_analysis/monitor02.png}\\[-1.0pt]
     \includegraphics[width=1.0\columnwidth]{Figures/C05_Quantitative_analysis/monitor03.png}
-    \caption{Injection beam loss monitoring during the 2025c and 2026ab operations. The left and right columns shows the LER and HER, respectively. The first row shows the beam current, and the second row shows the injection efficiencies. The remaining plots show the injection beam losses at the vertical and horizontal collimators, where the first losses i the first 1 ms after injection are shown in green and those after 1 ms shown in yellow.}
+    \caption{Injection beam loss monitoring during the 2025 and 2026 operations. }
     \label{fig:Injection beam loss monitoring during the 2025c and 2026ab operations}
 \end{figure}
 
@@ -20,7 +23,8 @@ The beam current, injection efficiency, and injection beam losses are displayed 
 
 \section{Collimator offset study}
 \subsection{Motivation}
-A collimator offset study measures the offset between the beam position coordinate and the collimator coordinate. By precisely determining this offset, the beam can be scraped symmetrically from both sides, enabling efficient collimation. When the center of the collimator coincides with the beam center, the beam loss at the collimator is minimized and the beam lifetime is maximized. The property is used to determine the offset. 
+A collimator offset study measures the offset between the beam position coordinate and the collimator coordinate. By precisely determining this offset, the beam can be scraped symmetrically from both sides, enabling efficient collimation. Assuming that the particle distribution is symmetry, the beam loss at the collimator is minimized and the beam lifetime is maximized when the center of the collimator coincides with the beam center. The property is used to determine the offset. Traditionally, the beam lifetime is used as the beam response. In this study, we additionally used the injection beam loss as the response. Unlike the beam lifetime, it can be measured during injection without requiring a dedicated measurement period. 
+
 
 \subsection{Measurement procedure}
 The procedure is as follows:
@@ -30,6 +34,8 @@ The procedure is as follows:
     Both jaws are moved in the same direction, typically in steps of 50 $\mu \mathrm{m} $. 
 
     \item \textbf{Monitor the beam response:}
+
+    \item \textbf{Repeat 1 and 2}
     If no significant response is observed, apply a beam bump to modify the beam orbit near the target collimator.
     
     \item \textbf{Fit the measured response:}
@@ -41,7 +47,14 @@ The procedure is as follows:
 
 \end{enumerate}
 
-Traditionally, the beam lifetime is used as the beam response. In this study, we additionally used the injection beam loss as the response. Unlike the beam lifetime, it can be measured during injection without requiring a dedicated measurement period. 
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\columnwidth]{Figures/C05_Quantitative_analysis/Offset/time_change.png}
+    \caption{Example of how each variable changes (D1V1).}
+    \label{fig:Receiver board}
+\end{figure}
+
+
 
 \subsection{D02V1 collimator}
 The collimator offset study for D02V1 was conducted on November 14, 2025. The offset obtained from the injection beam loss was $-183 \pm 5 \mu \mathrm{m}$, while that from the beam lifetime was $-219 \pm 8 \mu\mathrm{m}$. The difference is 36 $\mu \mathrm{m} $, which is smaller than step width of 50 $\mu \mathrm{m} $. However, it corresponds to about 3.8 $\sigma$ when the statistical uncertainties are added in quadrature. This indicates that the two results are not consistent within their statistical errors, and that a systematic uncertainty of at least a few tens on $\mu \mathrm{m} $ is present. Possible sources include the choice of the fit function and fit range, and the difference in the beam response used by the two methods. 
@@ -88,7 +101,7 @@ with an offset of $370 \pm 8\,\mu\mathrm{m}$.
 
 
 \subsection{D01V1 collimator}
-The collimator offset study for D01V1 was conducted on January 29, 2026. No significant response was observed in the beam lifetime, because no effective magnet was available to create a beam bump and modify the beam orbit near the D01V1 collimator. In contrast, a significant response was observed in the injection beam loss(Figure~\ref{fig:D01V1_fitting}), so the fit could be performed and the offset was determined to be $x_0 = -0.353 \pm 0.008\,\mathrm{mm}$. This offset was then adopted as the actual collimator setting. These results suggest that the injection beam loss can be used for the collimator offset study even in a case when beam lifetime shows no significant response. 
+The collimator offset study for D01V1 was conducted on January 29, 2026. No significant change was observed in the beam lifetime, because no effective steering magnet was available to create a beam bump and modify the beam orbit near the D01V1 collimator. In contrast, a significant response was observed in the injection beam loss (Figure~\ref{fig:D01V1_fitting}), so the fit could be performed and the offset was determined to be $x_0 = -0.353 \pm 0.008\,\mathrm{mm}$. This offset was then adopted as the actual collimator setting. These results suggest that the injection beam loss can be used for the collimator offset study even in a case when beam lifetime shows no significant response. 
 
 
 \begin{figure}[htbp]
@@ -106,7 +119,7 @@ The collimator offset study for D01V1 was conducted on January 29, 2026. No sign
     \label{fig:D01V1_fitting}
 \end{figure}
 
-\section{Temporal structure analysis}
+\section{Time-domain analysis}
 \subsection{Purpose and principle of the FFT analysis}
 The pulse-integral signal of each collimator loss monitor records the injection beam loss turn by turn. Its temporal structure contains information on the particle motion that causes the loss: a loss modulated at the betatron frequency indicates that betatron oscillation of the injected beam is responsible, whereas modulation at the synchrotron frequency indicates longitudinal motion. A Fast Fourier Transform (FFT) of this signal separates these contributions in the frequency domain, so that the origin of the injection beam loss can be identified and used as beam-diagnosis information. 
 
@@ -153,7 +166,7 @@ Figure~\ref{fig:typical spectrum} shows a typical spectrum. The dominant peak at
 Further peaks are visible at around 9\,kHz, and 36\,kHz. These are probably higher-order components of the horizontal tune: the fractional part of $2Q_x$ gives $\simeq 7.6\,\mathrm{kHz}$ and that of $3Q_x$ gives $\simeq 38.4\,\mathrm{kHz}$, close to the observed positions. 
 
 \subsection{Tune scan}
-To confirm the origin of these peaks, horizontal and vertical tune scans were conducted in parallel with the high bunch current study (Section~\ref{sec:high_bunch_current} ). The measurement was performed under two conditions: single beam and collision. In each scan, one tune was changed in steps while the injection beam loss spectrum was recorded. The results are shown as a map of the spectrum as a function of the measured tune (Figures~\ref{fig:LER tune X scan} and \ref{fig:LER tune Y scan}. 
+To confirm the origin of these peaks, horizontal and vertical tune scans were conducted in parallel with the high bunch current study (Section~\ref{sec:high_bunch_current} ). The measurement was performed under two conditions: single beam and collision. In each scan, one tune was changed in steps while the injection beam loss spectrum was recorded. The results are shown as a map of the spectrum as a function of the measured tune (Figures~\ref{fig:LER Qx scan} and \ref{fig:LER tune Y scan}. 
 
 If a peak originates from $Q_x$, its frequency should follow  $f  = (1-\nu_x)\, \frev$ and move by $\Delta f = -\frev\,\Delta\nu_x$. For the scan range $\Delta\nu_x = 0.030$ (44.525--44.555) this corresponds to a shift of about $-3.0\,\mathrm{kHz}$. The $Q_s$ peak should stay at a fixed frequency, because $Q_s$ is not changed by the scan. 
 
@@ -169,10 +182,10 @@ If a peak originates from $Q_x$, its frequency should follow  $f  = (1-\nu_x)\, 
         \includegraphics[width=\textwidth]{Figures/C05_Quantitative_analysis/FFT/2026-06-16_tuneX_collision_map.pdf}
     \end{minipage}
     \caption{LER tune $X$ scan for single beam (left) and with collision (right). The color shows the FFT power of the injection beam loss. the dominant peak moves from about 46.5\,kHz to 44.5\,kHz as the horizontal tune increases.}
-    \label{fig:LER tune X scan}
+    \label{fig:LER Qx scan}
 \end{figure}
 
-Figure~\ref{fig:LER tune X scan} shows the horizontal tune scan. The dominant peak moves downward by about 3\,kHz over the scan range, which agrees with the expected shift $-\frev\,\Delta\nu_x \simeq -3.0\,\mathrm{kHz}$.
+Figure~\ref{fig:LER Qx scan} shows the horizontal tune scan. The dominant peak moves downward by about 3\,kHz over the scan range, which agrees with the expected shift $-\frev\,\Delta\nu_x \simeq -3.0\,\mathrm{kHz}$.
 The sidebands shift in the same direction, and the peak corresponding to $Q_s$ does not shift.
 These behaviors are the same in single beam and in collision.
 
