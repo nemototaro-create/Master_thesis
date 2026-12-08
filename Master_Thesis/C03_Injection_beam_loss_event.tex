@@ -1,3 +1,61 @@
 \chapter{Injection beam loss event}\label{sec:Injection beam loss event}
 
-To further increase the luminosity towards its target value, the currents of both the electron and positron need to be increased by approximately factor of 2. One of the obstacles to increase the beam currents is injection beam loss. During injection, injected bunches can deviate from their ideal trajectories and strike collimators, the beam pipe, or detector components, producing radiation showers. These showers can degrade data acquisition (DAQ) performance and expose the detectors to radiation leveles approaching their tolerance limits. Beam losses at the collimators also hinder further increases in beam current. 
+To further increase the luminosity towards its target value, the currents of both the HER and LER need to be increased by a factor of two. One of the obstacles to increasing the beam currents is injection beam loss. 
+SuperKEKB is operated in a top-up injection scheme, in which electron and positron bunches from the linac are injected into the main rings while the stored beams continue to collide. This keeps the stored currents, and hence the luminosity,  nearly constant. However, particles in the tails of the injected bunch can deviate from their ideal trajectories and strike the collimators, the beam pipe, or components near the interaction region, producing electromagnetic showers. 
+
+The showers affect Belle II in two ways. First, the backgrond hits they produce degrade the data acquisition (DAQ) performance, so that data taking has to be suspend for a certain period after each injection (Sec.~\ref{sec:injection_veto}). Second, they increase the radiation load on the detectors, which is already approaching the tolerance limits of some subdetectors (Sec.~\ref{sec:radiation_tolerance_limit}). Suppressing injection beam loss is therefore essential for reaching the target luminosity. 
+
+During injection, injected bunches can deviate from their ideal trajectories and strike collimators, the beam pipe, or detector components, producing radiation showers. These showers can degrade data acquisition (DAQ) performance and expose the detectors to radiation levels approaching their tolerance limits. Beam losses at the collimators also hinder further increases in beam current. 
+
+
+\section{Injection veto}\label{sec:injection_veto}
+Immediately after each injection, the injected bunch priduces a large amount of background in the detector. To avoid recording events dominated by this background, Belle II rejects triggers during this period. This scheme is called the injection veto. 
+Fig.~\ref{fig:Injection veto system} shows the injection veto applied to the LER and HER. 
+The horizontal axis is the time elapsed since the last injection, $t_{\mathrm{inj}}$, amd the vertical axis is the time within one revolution of the beam, $t_{\mathrm{cyc}}$, whose period is about 10~$\mu$s. The color scale shows the number of triggers in each bin, and the white regions correspond to the vetoed periods. 
+
+The injection veto consists of two stages:
+\begin{itemize}
+    \item \textbf{Full veto:} All triggers are rejected for about 1~ms (LER) or 0.25~ms (HER) immediately after injection, when the background is most intense.
+    \item \textbf{Gate veto:} After the full veto, the background is concentrated at the times when the injected bunch passes through the interaction point.
+    Triggers are therefore rejected only within a window of a few $\mu$s in $t_{\mathrm{cyc}}$ in each revolution, while data are taken during the rest of the revolution.
+    The gate veto lasts for about 5--20~ms after injection.
+    For the HER, the end of the gate veto (the third boundary in Fig.~\ref{fig:injection_veto}) is adjusted automatically. 
+\end{itemize}
+
+In the 2026 operation, the dead time due to the injection veto was 6.8\%~\cite{2026ab_operation_summary}. 
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1.0\columnwidth]{Figures/C03_Injection_beam_loss_event/artworrk_injv.pdf}
+    \caption{Injection veto system \cite{Injection_veto_system}. }
+    \label{fig:Injection veto system}
+\end{figure}
+
+
+\section{Radiation tolerance of the detectors}\label{sec:radiation_tolerance_limit}
+The another factor limiting the beam currents is the radiation tolerance of the detectors. In the 2026 operation, the beam currents had already reached the level at which the background in the CDC approached its operational limit. In the CDC, background particles ionize the gas and increase the current drawn from the high-voltage (HV) supply. 
+Fig.~\ref{fig:cdc_current} shows the CDC current averaged over all layers as a function of the product of the LER and HER beam currents for several run period. The CDC current increases with the beam currents, and in the 2026 operation it reached the operational limit of 290~$\mu$A. To keep the current below this limit, the CDC HV was lowered during 2026 run. which reduces the gas gain and thus the current, at the cost of a lower hit efficiency. If the beam currents are to be doubled, the background must therefore be reduced substantially. 
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\columnwidth]{Figures/C03_Injection_beam_loss_event/curr_ave_comparison.png}
+    \caption{CDC current averaged over all layers as a function of the product of the LER and HER beam currents for several run periods. }
+    \label{fig:cdc_current}
+\end{figure}
+
+Fig.~\ref{fig:CDC_BG_2026} shows the decomposition of CDC background in the 2026 operation into its source.
+The background sources are injection, beam--gas scattering, and Touschek scattering in each ring, as well as luminosity-dependent background. The injection beam loss is the largest contribution: 31.9\% from the HER and 14.0\% from the LER, giving about 46\% in total. 
+Suppressing injection beam loss is therefore urgent issue for increasing the beam currents in future operation.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\columnwidth]{Figures/C03_Injection_beam_loss_event/CDC_BG_2026.png}
+    \caption{Decomposition of the CDC background in the 2026 operation \cite{CDC_BG_decomposition}. }
+    \label{fig:CDC_BG_2026}
+\end{figure}
+
+
+
+
+
+
+

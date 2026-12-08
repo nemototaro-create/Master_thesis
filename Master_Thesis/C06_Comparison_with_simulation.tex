@@ -2,30 +2,107 @@
 
 \section{Motivation}
 
-The measurements in Chapter~5 show that the injection beam loss at the D06V1 collimator has clear spectral lines. To find the mechanisms behind them, we simulated the injection with particle tracking. The simulation addresses three questions:
+The measurements in Chapter~5 show that the injection beam loss at the D06V1 collimator has clear spectral lines. To find the mechanisms behind them, we performed particle-tracking simulations of beam injection. The simulation aims to address the following three points:
 
 \begin{enumerate}
-    \item Does the simulation reproduce the loss location and the spectral lines seen in the measurement?
-    \item What produces these lines, and which beam and machine parameters do they depend on?
-    \item Based on this, which machine parameters should be changed to reduce the injection loss?
+    \item Reproduction of the measured loss location and the spectral lines.
+    \item Identification of the mechanisms responsible for the spectral lines and their dependence on beam and machine parameters.
+    \item Identification of machine parameters to be optimized for reducing injection beam loss.
 \end{enumerate}
 
 
 
 \section{Simulation tools}
-The tracking used Xsuite~\cite{Xsuite}, a python-based accelerator codes developed at CERN since 2021. It is used for the LHC, its injectors and FCC-ee studies. It tracks particles element by element through the lattice, and it include synchrotron radiation and beam-beam interaction~\cite{XsuitePhysicsManual}. The same code runs single- and multi-thread CPUs and on GPUs. The interaction of particles with the collimator jaws was simulated with Xcoll, the collimation package of Xsuite, through its interface to Geant4. 
+At SuperKEKB, the SAD simulation tool~\cite{SAD_Home_Page} has traditionally been used for accelerator modeling and beam dynamics studies. SAD is an integrated accelerator simulation program developed at KEK, offering a wide range of functionalities, including optics calculations, matching, and particle tracking.
+
+In recent years, Xsuite~\cite{Xsuite}, a Python-based framework developed at CERN since 2021, has also been adopted for accelerator simulations. Its modular structure and compatibility with the Python scientific computing ecosystem provide flexibility in developing simulation workflows and analyzing the results. Furthermore, Xsuite supports simulations on both CPUs and GPUs, enabling efficient computation. Xsuite has been used for simulations of the LHC and its injectors, as well as for FCC-ee studies.
+
+Xsuite tracks particles through the accelerator lattice, accounting for the effects of individual beamline elements. It also provides models for various physical processes, including synchrotron radiation and beam--beam interactions~\cite{XsuitePhysicsManual}. The interaction of particles with the collimator jaws was simulated using Xcoll, the collimation package of Xsuite~\cite{Xcoll}. To model particle-matter interactions, Xcoll was interfaced with BDSIM~\cite{BDSIM}, a Geant4-based particle interaction code developed for accelerator applications. BDSIM provides an interface to Geant4~\cite{Geant4}, which was used to simulate particle interactions with the collimator materials.
 
 \section{Simulation model}
 \subsection{Lattice and collimators}
-We used the SuperKEKB LER lattice  \texttt{sler\_1802\_55\_09} with its aperture model. The collimator positions and openings were taken from the collimator settings of the machine (2026/06/16). 
+We used the SuperKEKB LER lattice  \texttt{sler\_1802\_55\_09} with its aperture model. The accelerator lattice defines the sequence, positions, and properties of beamline elements, such as dipole, quadrupole, and sextupole magnets, along the accelerator. The collimator positions and gaps were taken from the collimator settings of the machine at July 16, 2026, when the tune scan was performed. 
+The longitudinal position along the beam direction is denoted by s, with s = 0 defined at the interaction point. The coordinate s increases in the counterclockwise direction, and the injection point is located at s = 1600 m.
+
+\begin{table}[htbp]
+    \centering
+    \caption{LER lattice parameters, from the lattice without beam-beam, machine errors or tapering. With mean radiation, the energy sawtooth ($\delta$ of the closed orbit within $\pm2.1\times10^{-4}$) causes a beta-beat of 5.6\% (x) and 1.6\% (y) rms around the ring, which reduces $\beta^*$; with the magnet strengths tapered to the local energy, $\beta^*$ returns to 55.0~mm / 0.900~mm.}
+    \label{tab:lattice}
+    \begin{tabular}{lcc}
+        \hline
+         & No radiation & Mean radiation \\
+        \hline
+        Particle / energy & \multicolumn{2}{c}{positron / 4.0~GeV} \\
+        Circumference & \multicolumn{2}{c}{3016.306~m} \\
+        Revolution frequency & \multicolumn{2}{c}{99.391~kHz} \\
+        RF frequency / harmonic number & \multicolumn{2}{c}{508.877~MHz / 5120} \\
+        Total RF voltage & \multicolumn{2}{c}{9.12~MV} \\
+        Tunes $\nu_x$ / $\nu_y$ & 44.538 / 46.585 & 44.536 / 46.582 \\
+        Synchrotron tune $\nu_s$ & -- & 0.0236 \\
+        Chromaticity $\xi_x$ / $\xi_y$ & $-1.49$ / $-4.32$ & $-1.62$ / $-4.87$ \\
+        Momentum compaction $\alpha_c$ & $3.065\times10^{-4}$ & $3.067\times10^{-4}$ \\
+        $\beta_x^*$ / $\beta_y^*$ & 55.0~mm / 0.900~mm & 50.8~mm / 0.887~mm \\
+        Crab-waist ratio (two sextupole pairs) & \multicolumn{2}{c}{81.9\% / 81.3\%} \\
+        Energy loss per turn & -- & 1.783~MeV \\
+        Damping time $\tau_x$ / $\tau_y$ / $\tau_z$ & -- & 4493 / 4487 / 2243 turns \\
+        Equilibrium emittance $\varepsilon_x$ / $\varepsilon_y$ & -- & 6.38~nm / 0.55~pm \\
+        Equilibrium $\sigma_z$ / $\sigma_\delta$ & -- & 4.92~mm / $7.9\times10^{-4}$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Collimator settings (base setting), in the order in which the injected beam passes them.
+    The jaw body is Cu and the tip is 5~mm thick.
+    The half gap, (upper $-$ lower)/2, is given in units of the betatron size $\sigma=\sqrt{\beta\varepsilon}$ of the injected beam
+    ($\varepsilon_x$ / $\varepsilon_y$ = 26.47~nm / 6.04~nm; $\beta$ in the collimator plane at its centre, mean radiation, as tracked; without the dispersive part $|D|\sigma_\delta$).
+    Upper is $+y$ for the vertical (V) and $+x$ for the horizontal (H) collimators.}
+    \label{tab:collimators}
+    \begin{tabular}{lrrclrr}
+        \hline
+        Name & Upper [mm] & Lower [mm] & Length [mm] & Tip & $\beta$ [m] & Half gap [$\sigma$] \\
+        \hline
+        D06H3 & 12.30 & $-11.60$ & 10 & W & 26.2 & 14.35 \\
+        D06H4 & 11.56 & $-12.13$ & 10 & W & 26.1 & 14.24 \\
+        D06V1 & 2.56 & $-2.50$ & 5 & Ta & 67.1 & 3.97 \\
+        D05V1 & 9.78 & $-3.59$ & 4 & Ta & 4.1 & 42.31 \\
+        D03V4 & 2.41 & $-1.30$ & 10 & Ta & 17.4 & 5.73 \\
+        D03H1 & 10.43 & $-10.89$ & 10 & W & 26.9 & 12.63 \\
+        D02H1 & 8.10 & $-8.46$ & 10 & W & 30.7 & 9.18 \\
+        D02H2 & 11.15 & $-11.60$ & 10 & W & 57.6 & 9.21 \\
+        D02V1 & 1.60 & $-1.41$ & 10 & W & 13.3 & 5.32 \\
+        D02H3 & 15.30 & $-14.30$ & 10 & W & 36.3 & 15.09 \\
+        D02H4 & 8.67 & $-8.90$ & 10 & W & 30.9 & 9.71 \\
+        \hline
+    \end{tabular}
+\end{table}
 
 \subsection{Injected beam}
-We assumed that the injected beam can be described by offsets at the injection point. The particle distribution in the six-dementional phase space was taken from the measurement at the end of the beam transport line, rescaled to the normalized emittances (Fig~\ref{fig:phase_space}). The beam is a 4~GeV positron beam. Each simulation tracks 20000 macro-particles for 2000 turns. 
+The injected beam was characterized by the offsets and distributions of the six-dimensional phase-space coordinates \((x, p_x, y, p_y, \zeta, \delta)\) at the injection point. 
+The horizontal and vertical positions $x$ and $y$ (in m) are the transverse displacements from the design orbit. The conjugate momenta are normalized to the reference momentum, 
+\begin{equation}
+  p_x = \frac{P_x}{P_0}, \qquad p_y = \frac{P_y}{P_0},
+\end{equation}
+where $P_x$ and $P_y$ are the transverse momenta. The longitudinal position is 
+\begin{equation}
+  \zeta = s - \beta_0 c\, t ,
+\end{equation}
+where $t$ is the arrival time of the particle at $s$ and $\beta_0$ is the velocity
+of the reference particle in units of $c$. A particle with $\zeta > 0$ arrives
+earlier than the reference particle; $\zeta$ is given in m. 
+The momentum deviation
+\begin{equation}
+  \delta = \frac{P - P_0}{P_0}
+\end{equation}
+is dimensionless, where $P$ is the total momentum of the particle.
+
+The six-dimensional phase-space distribution at the end of the beam transport line was taken from the beam transport simulation and scaled to match the normalized emittances (Fig~\ref{fig:phase_space}). The beam is a 4~GeV positron beam with a finite energy spread. Each simulation tracks 20000 macro-particles for 2000 turns, representing one injected bunch of 2.9 nC, i.e. $1.81\times 10^{10}$ positrons; each macro-particle thus stands for about $9\times 10^{5}$ positrons. The effects of stored beam and feedback system were not included in the simulation. 
 
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.8\columnwidth]{Figures/C06_Comparison_with_Simulation/phase_space.pdf}
+    \includegraphics[width=1.0\columnwidth]{Figures/C06_Comparison_with_Simulation/phase_space.pdf}
     \caption{Distribution of the injected particles measured at the end of the beam transport line (top)
     and after rescaling to the target emittances and adding the injection offsets (bottom).}
     \label{fig:phase_space}
@@ -36,44 +113,10 @@ We assumed that the injected beam can be described by offsets at the injection p
 Xsuite has three options for synchrotron radiation: no radiation, mean radiation and quantum radiation. With mean radiation, each particles loses average radiated energy without fluctuations. With quamtum radiation, the photons are emitted randomly, so the energy loss fluctuate as in the real machine. We used quantum radiation unless stated otherwise. 
 
 \subsection{Beam-beam interaction}
-Xsuite offers three models of the beam-beam interaction. The weak-strong 2D model gives a kick based on the Bassetti-Erskine formula neglecting any longitudinal variations of the beam-beam force. The weak-strong 3D model takes into account longitudinal variations of the beam-beam force (hourglass, crossing angle) based on a longitudinal slicing of the beam. The strong-strong model takes into account longitudinal variations of the beam-beam force based on a longitudinal slicing of the both beams, and updated. The computing cost increases in this order. We used the weak-strong 3D model with the HER bunch as the strong beam (Table~\ref{tab:strong_beam}). 
+Xsuite offers three models of the beam-beam interaction. The weak-strong 2D model gives a kick based on the Bassetti-Erskine formula neglecting any longitudinal variations of the beam-beam force. The weak-strong 3D model takes into account longitudinal variations of the beam-beam force (hourglass, crossing angle) based on a longitudinal slicing of the beam. The strong-strong model takes into account longitudinal variations of the beam-beam force based on a longitudinal slicing of the both beams, and updated. The computing cost increases in this order. We used the weak-strong 3D model with the HER bunch as the strong beam (Table~\ref{tab:strong_beam}). The emittances, $\beta^*$, beam current, number of bunches and half crossing angle are taken from the SuperKEKB operation log of the measurement period. The bunch population is calculated from the beam current, the number of bunches and the revolution frequency. The bunch length is calculated from the equilibrium longitudinal emittance (3.2~$\mu$m) and $\beta_z$ (8~m) of the HER lattice, without current-dependent bunch lengthening. The number of slices is a numerical parameter. 
 
 With radiation, the particles are lose energy, and the RF cavities restore it at a shifted synchronous phase. The closed orbit therefore arrives at the interaction point (IP) at at $\zeta = 18.4$~mm instead of $\zeta = 0$. In the machine, the RF timing is set so that the bunches at the same $\zeta$ as the closed orbit. Without this correction, the two bunches would collide at the wrong longitudinal position. 
 
-
-
-\begin{table}[htbp]
-    \centering
-    \caption{Parameters of the strong (HER) bunch in the weak-strong 3D beam-beam model.}
-    \label{tab:strong_beam}
-    \begin{tabular}{lc}
-        \hline
-        Beam current / number of bunches & 314.1~mA / 393 \\
-        Bunch population & $5.0\times10^{10}$ \\
-        Emittance $\varepsilon_x$ / $\varepsilon_y$ & 5.88~nm / 80~pm \\
-        $\beta_x^*$ / $\beta_y^*$ & 55~mm / 0.9~mm \\
-        Bunch length $\sigma_z$ & 5.1~mm \\
-        Half crossing angle & 41.5~mrad \\
-        Number of slices & 301 \\
-        \hline
-    \end{tabular}
-\end{table}
-
-\begin{table}[htbp]
-    \centering
-    \caption{Tracking conditions. The betatron tunes and $\beta^*$ are without radiation; $\nu_s$ is with mean radiation.}
-    \label{tab:tracking}
-    \begin{tabular}{lc}
-        \hline
-        Code & Xsuite and Xcoll (Geant4) \\
-        Lattice & \texttt{sler\_1802\_60\_09} (LER, 4~GeV positrons) \\
-        Tunes $\nu_x$ / $\nu_y$ / $\nu_s$ & 44.538 / 46.585 / 0.0236 \\
-        $\beta_x^*$ / $\beta_y^*$ & 55~mm / 0.9~mm \\
-        Synchrotron radiation & quantum \\
-        Macro-particles / turns & 20000 / 2000 \\
-        \hline
-    \end{tabular}
-\end{table}
 
 \begin{table}[htbp]
     \centering
@@ -94,7 +137,8 @@ With radiation, the particles are lose energy, and the RF cavities restore it at
 
 \begin{table}[htbp]
     \centering
-    \caption{Parameters of the strong (HER) bunch in the weak-strong 3D beam-beam model.}
+    \caption{Parameters of the strong (HER) bunch in the weak-strong 3D beam-beam model.
+}
     \label{tab:strong_beam}
     \begin{tabular}{lc}
         \hline
@@ -109,79 +153,64 @@ With radiation, the particles are lose energy, and the RF cavities restore it at
     \end{tabular}
 \end{table}
 
-\begin{table}[htbp]
-    \centering
-    \caption{Collimator settings (base setting), in the order in which the injected beam passes them.
-    Upper is $+y$ for the vertical (V) and $+x$ for the horizontal (H) collimators.
-    The jaw body is Cu and the tip is 5~mm thick.}
-    \label{tab:collimators}
-    \begin{tabular}{lcrrrl}
-        \hline
-        Name & Plane & Upper [mm] & Lower [mm] & Length [mm] & Tip \\
-        \hline
-        D06H3 & H & 12.30 & $-11.60$ & 10 & W \\
-        D06H4 & H & 11.56 & $-12.13$ & 10 & W \\
-        D06V1 & V & 2.56 & $-2.50$ & 5 & Ta \\
-        D05V1 & V & 9.78 & $-3.59$ & 4 & Ta \\
-        D03V4 & V & 2.41 & $-1.30$ & 10 & Ta \\
-        D03H1 & H & 10.43 & $-10.89$ & 10 & W \\
-        D02H1 & H & 8.10 & $-8.46$ & 10 & W \\
-        D02H2 & H & 11.15 & $-11.60$ & 10 & W \\
-        D02V1 & V & 1.60 & $-1.41$ & 10 & W \\
-        D02H3 & H & 15.30 & $-14.30$ & 10 & W \\
-        D02H4 & H & 8.67 & $-8.90$ & 10 & W \\
-        \hline
-    \end{tabular}
-\end{table}
 
 \section{Tracking results}
-The quality of injection is evaluated with two quantities. The loss map shows where the injected particles are lost during the whole simulation. The survival rate is the fraction of injected particles that remain in the ring, as a function of turn. Figure~\ref{fig:loss_map} shows the loss map. Particles are lost at several vertical and horizontal collimators, but the largest loss is the D06V1 collimator, as in the measurement. 
+
+\subsection{Recorded quantities}
+For each job, the following quantities are recorded.
+\begin{enumerate}
+    \item \textbf{Lost particles:}
+    when a particle is lost, its position $s$, the element at which it is lost, the turn, its six coordinates are stored. Secondary particles produced by Geant4 in the collimators are tracked as well and carry the identifier of their parent; the survival rate os computed from the primary (injected) particles only, as one minus the fraction of primaries loss.  
+
+    \item \textbf{Collimator impacts:}
+    every time a particle enters a collimator jaw, the collimator, the turn, and the coordinates and energy of the particle before and after the passage are stored.
+
+    \item \textbf{Beam monitors:}
+    at 0.5~m upstream of the vertical collimators D6V1, the coordinates af all surviving primary particles are recorded at every turn, from which turn-by-turn centroid, rms size and correlations of the beam are computed. 
+
+\end{enumerate}
+
+\subsection{Analysis}
+The overall result of the injection is first characterized by two basic quantities, the loss map and the survival rate; further quantities are introduced in the following sections where they are needed.
+The loss map shows where the injected beam is lost during the whole simulation. It is obtained from the energy carried by the particles lost at each location, including the secondary particles produced in the collimators, summed over all turns. Each collimator is shown as a bar, and the losses at the aperture summed in 5~m bins along the ring. 
+The survival rate $S(n)$ is the fluction of the injected (primary) particles that are still in the ring after turn $n$, 
+\begin{equation}
+  S(n) = 1 - \frac{N_\mathrm{lost}(n)}{N_0},
+\end{equation}
+where $N_0$ is the number of injected macro-particles and $N_\mathrm{lost}(n)$ is the number of primary paricle lost before the end of turn $n$; secondary particles are not counted. 
+Figure~\ref{fig:loss_map} shows the loss map. Particles are lost at several vertical and horizontal collimators, and the largest loss occurs at D06V1. Since the absolute loss cannot be compared with the measurement, we compare the time structure instead. In the measurement, D06V1 was the only collimator at which losses were still observed after 1~ms from the injection~\ref{fig:Injection beam loss monitoring during the 2025c and 2026ab operations}. The simulation shows the same feature: the losses at the other collimators and in the IR end almost completely within the first 1~ms, while 98\% of the energy lost after 1~ms is lost at D06V1 and in the aperture within 20~m downstream of it.
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.8\columnwidth]{Figures/C06_Comparison_with_Simulation/fig_lossmap_quantum_coh.pdf}
+    \includegraphics[width=1.0\columnwidth]{Figures/C06_Comparison_with_Simulation/fig_lossmap_quantum_coh.pdf}
     \caption{Loss map of injection simulation (quantum radiation, beam-beam interaction, 2000 turns). The y axis is the energy lost at each collimator (orange) or in 5~m bins of the aperture (pink), in percent of the injected energy. The largest loss is at the D06V1 collimator.}
     \label{fig:loss_map}
 \end{figure}
 
 
-Figure~\ref{fig:survival_rate} shows the survival rate with and without quantum radiation and with and without beam-beam interaction. Radiation increases the survival rate (from 50.8\% to 59.8\% without the beam-beam interaction, and from 15.0\% to 22.3\% with it), because radiation damping reduces the oscillation amplitudes. The beam-beam interaction reduces the survival rate by 36 to 38 percentage points. The measured injection efficiency is about 40--50\%. The simulation without beam-beam interaction (60\%) is above this, and the simulation with it (22\%) is below.
-This suggests that the beam-beam effect in the simulation is too strong.
+Figure~\ref{fig:survival_rate} shows the survival rate with and without quantum radiation and with and without beam-beam interaction. Radiation increases the survival rate (from 50.8\% to 59.8\% without the beam-beam interaction, and from 15.0\% to 22.3\% with it), because radiation damping reduces the oscillation amplitudes. The beam-beam interaction reduces the survival rate by 36 to 38 percentage points. The measured injection efficiency is about 40--50\%~\ref{fig:HBC_study_config}. The simulation without beam-beam interaction (60\%) is above this, and the simulation with it (22\%) is below.
 
 
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.6\columnwidth]{Figures/C06_Comparison_with_Simulation/fig_survival_slide.pdf}
-    \caption{Survival rate during 2000 turns without radiation (blue) and with quantum radiation (green), with (solid) and without (dashed) the beam-beam interaction.}
+    \caption{Survival rate during 2000 turns without radiation (blue) and with quantum radiation (green), with (solid) and without (dashed) the beam-beam interaction. The values in the legend are the survival rates after 2000 turns.}
     \label{fig:survival_rate}
 \end{figure}
 
 
 \section{Frequency analysis of the loss at D06V1}
-As in the measurement, we took the energy loss at the D06V1 in each turn
-(Figure~\ref{fig:D06V1_energyFFT}, left) and computed its power spectrum (right). The same window as in the measurement was used: turns 100 to 3999 (3900 turns). Turns after 2000 were not simulated and were set to zero. The signal is sampled once per turn, so a line at fractional tune $q$ appears at $q f_\mathrm{rev}$ or $(1-q) f_\mathrm{rev}$, whichever is below $f_\mathrm{rev}/2 = 49.7$~kHz. The units differ between measurement (V$\cdot$s) and simulation (eV), so only the frequencies, not the heights, can be compared. 
-
-The line near 46~kHz is $(1-\nu_x) f_\mathrm{rev}$, the horizontal betatron tune, as in the measurement.
-
+As in the measurement, the energy loss at D06V1 was recorded turn by turn (left in Figure~\ref{fig:D06V1_energyFFT}), and its power spectrum was calculated using the same procedure as for the measurement (right in Figure~\ref{fig:D06V1_energyFFT})~\ref{Frequency analysis}. The same window as in the measurement was used: turns 100 to 3999 (3900 turns). Turns after 2000 were not simulated and were set to zero. The signal is sampled once per turn, so a line at fractional tune $q$ appears at $q f_\mathrm{rev}$ or $(1-q) f_\mathrm{rev}$, whichever is below $f_\mathrm{rev}/2 = 49.7$~kHz. The units differ between measurement (V$\cdot$s) and simulation (eV), so only the frequencies, not the heights, can be compared. 
+The line near 45~kHz is $(1-\nu_x) f_\mathrm{rev}$, the horizontal betatron tune, as in the measurement.
 
 
 \begin{figure}[htbp]
     \centering
-    \begin{minipage}{0.48\columnwidth}
-        \centering
-        \includegraphics[width=\textwidth]{Figures/C06_Comparison_with_Simulation/fig_lost_energy_quantum_coh_pmd06v1.pdf}
-    \end{minipage}
-    \hfill
-    \begin{minipage}{0.48\columnwidth}
-        \centering
-        \includegraphics[width=\textwidth]{Figures/C06_Comparison_with_Simulation/fig_fft_energy_quantum_coh_pmd06v1.pdf}
-    \end{minipage}
-    \caption{Energy lost at the D06V1 collimator in each turn (left) and its power spectrum for turns 100 -- 3999 (right).}
-    \label{fig:D06V1_energyFFT}
+    \includegraphics[width=0.8\columnwidth]{Figures/C06_Comparison_with_Simulation/fig_fft_hz_fwhm.pdf}
+    \caption{Spectrum of the injection beam loss at the D06V1. Top: simulation, lost energy per turn. Bottom: measurement on June 16 (16:19–16:23, 186 injections), signal of the loss monitor per turn. Both spectra are computed in the same way and normalised to their maximum. The five highest peaks are numbered; their frequencies and full widths at half maximum (red horizontal lines) are listed in each panel. }
+    \label{fig:fft_fwhm}
 \end{figure}
-
-
 
 \section{Mechanisms of the injection loss}
 
@@ -207,54 +236,329 @@ although D06V1 is a vertical collimator.
 \end{figure}
 
 
-\subsection{Effect of sextupole magnets}
-The sextupole magnets connect the horizontal oscillation to the vertical plane. The SuperKEKB LER has 110 sextupole magnets, which correct chromaticity. A particle passing a sextupole with a horizontal offset $x_0$ sees a quadrupole field of strength $k_2 x_0$ (feed-down). For the injected beam, $x_0$ is the centroid oscillation $\langle x \rangle$, so the vertical focusing changes at the horizontal tune. This changes the vertical beta function and the vertical beam size $\sigma_y$ at the horizontal tune, and the loss at the vertical collimator D06V1 follows. 
-To test this, we scaled all sextupole magnets together without correcting the chromaticity. To avoid chromatic effects, the initial distribution has no momentum spread ($\delta = 0$). Radiation, beam-beam interaction and collimator were switched off. We computed the spectrum of $\sigma_y$ at D06V1 for turns 10 to 300. Figure~\ref{fig:sigma_y_spectrum} shows that $\sigma_y$ has a clear line at the horizontal tune, jand that this line grows with the sextupole strength. The growth slows down above the nominal strength, because the amplitude of $\langle x \rangle$ itself also depends on the sextupole strength. Normalized by the amplitude of $\langle x \rangle$, the line height is proportional to the sextupole strength (Figure~\ref{fig:sigma_y_spectrum}). Without sextupoles, the line disappears.
+\subsection{Effect of crab waist}
+
+
+Sextupole magnets couple the horizontal oscillation into the vertical plane. A particle that passes a sextupole of integrated strength $k_2L$ with a horizontal offset $x_0$ sees a quadrupole field of integrated strength $k_2L\,x_0$ (feed-down). For the injected beam, $x_0$ includes the centroid oscillation $\langle x \rangle$, so the vertical focusing is modulated at the horizontal tune $Q_x$. This modulates the vertical beta function, and therefore the vertical beam size $\sigma_y$, at $Q_x$. The loss at the vertical collimator D06V1 then follows the same modulation.
+
+In the LER lattice, this effect at D06V1 comes mostly from the two pairs of vertical local chromaticity correction sextupoles in the interaction region, one pair on each side of the IP. The local chromaticity correction is set by the sum of $k_2L$ within each pair. The crab waist is made by an imbalance between the two magnets of a pair, that is, by the difference of their $k_2L$. The crab-waist ratio is 81.9\% and 81.3\% for the two pairs in the lattice setting. In the second sextupole of a pair, the feed-down kick from $\langle x \rangle$ has the opposite sign to the first, so equal strengths cancel and only the imbalance leaves a line at $Q_x$.
+
+To separate the two roles, we did two scans of the four sextupoles. In the first scan, the crab-waist ratio was set to 0, 20, 40, 60 and 80\% with the sum of each pair fixed. In the second scan, the sum of each pair was scaled by 0.5 to 1.2 with the difference fixed at the lattice value. Both scans used the same initial particles: 5000 particles with the injection offset and no momentum spread ($\delta = 0$). Radiation, the beam-beam interaction and the collimators were switched off, and the chromaticity was not corrected. We computed the spectrum of $\sigma_y$ at D06V1 for turns 10 to 300. The errors are the jackknife estimates over 10 groups of particles. The amplitude of $\langle x \rangle$ at $Q_x$ was 2.2~mm in all cases, so the line heights can be compared directly.
+
+Figure~\ref{fig:crab_sigma_y_qx} shows the crab-waist scan. The line at $Q_x$ grows in proportion to the crab-waist ratio. Its height is $67.3 \pm 1.7~\mu$m in the lattice setting and $2.2 \pm 0.1~\mu$m at 0\%, that is, 3\% of the lattice setting. Figure~\ref{fig:sly_sum_sigma_y_qx} shows the sum scan. The vertical chromaticity changes from $-111$ to $+38$ over this range, but the line height stays between 66.9 and $67.5~\mu$m, within 1\% of the lattice setting. The line at $Q_x$ in $\sigma_y$ is therefore set by the crab-waist imbalance of the sextupole pairs, not by their strength for the chromaticity correction.
 
 
 \begin{figure}[htbp]
     \centering
     \begin{minipage}{0.48\columnwidth}
         \centering
-        \includegraphics[width=\textwidth]{Figures/C06_Comparison_with_Simulation/A3a_sigma_y_spectrum.pdf}
+        \includegraphics[width=\textwidth]{Figures/C06_Comparison_with_Simulation/crab_sigma_y_spectrum.pdf}
     \end{minipage}
     \hfill
     \begin{minipage}{0.48\columnwidth}
         \centering
-        \includegraphics[width=\textwidth]{Figures/C06_Comparison_with_Simulation/A3b_sigma_y_peak_height.pdf}
+        \includegraphics[width=\textwidth]{Figures/C06_Comparison_with_Simulation/crab_sigma_y_qx.pdf}
     \end{minipage}
-    \caption{Spectrum of $\sigma_y$ at the D06V1 collimator for several scales of all sextupole magnets (left) and the height of its line at the horizontal tune (right).}
-    \label{fig:sigma_y_spectrum}
+    \caption{Spectrum of $\sigma_y$ at the D06V1 collimator for several crab-waist ratios with the sum of each sextupole pair fixed (left), and the height of its line at the horizontal tune (right). The dotted line marks the horizontal tune. The dashed line in the right panel is a linear fit.}
+    \label{fig:crab_sigma_y_qx}
 \end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.48\columnwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/C06_Comparison_with_Simulation/sly_sum_sigma_y_spectrum.pdf}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\columnwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/C06_Comparison_with_Simulation/sly_sum_sigma_y_qx.pdf}
+    \end{minipage}
+    \caption{Spectrum of $\sigma_y$ at the D06V1 collimator for several scales of the sum of each sextupole pair with the crab-waist ratio fixed (left), and the height of its line at the horizontal tune (right). The dashed line marks the horizontal tune.}
+    \label{fig:sly_sum_sigma_y_qx}
+\end{figure}
+
+
+\section{IR loss}
+Most of the injected particles that are lost are stopped at the D6V1 collimator. However, a small fraction is lost in the IR. Although this fraction is much smaller than the lost at D6V1, it matters more for the experiment. Particles lost in the final-focus magnets produce showers that reach the detector as injection background. In this section we characterize the IR loss in the simulation: how much, where, when and which particles. 
+
+Throughout this chapter the IR loss is the fraction of the injected particles that are lost within $|s|<4$~m of the IP. The simulation tracks $2\times10^4$ injected particles for 2000 turns with quantum radiation, the beam-beam interaction.  
+
+\subsection{Amount}
+In the baseline simulation 89 particles, i.e.\ 0.445\% of the injected beam, are lost in the IR. Without the beam-beam interaction the number is 88 (0.440\%). Table~\ref{tab:ir_cases} shows that the IR loss stays at 0.4--0.5\% when the beam-beam interaction, the horizontal injection oscillation, the synchrotron radiation or the tracking length are changed. This is in strong contrast with the loss at D06V1, which changes from 69.9\% to 26.6\% of the injected beam when the horizontal injection oscillation is switched off (Sec.~\ref{sec:x_osc}).  The IR loss is therefore not produced by the processes that dominate the D06V1 loss. It is determined by the injected beam and the collimator geometry, as shown below.
+
+\begin{table}[htbp]
+    \centering
+    \caption{IR loss ($|s|<4$~m) under different conditions, in percent of the injected beam.
+    ``Upstream'' is the part lost at $-4<s<0$~m. The last column is the fraction of the IR loss that
+    occurs within the first ten turns.}
+    \label{tab:ir_cases}
+    \begin{tabular}{lrrr}
+        \toprule
+        Condition & IR loss [\%] & Upstream [\%] & Within 10 turns \\
+        \midrule
+        Beam-beam on, $x$ oscillation on (baseline) & 0.445 & 0.030 & 91\% \\
+        Beam-beam off, $x$ oscillation on           & 0.440 & 0.045 & 93\% \\
+        Beam-beam on, $x$ oscillation off           & 0.385 & 0.020 & 87\% \\
+        Beam-beam off, $x$ oscillation off          & 0.395 & 0.030 & 90\% \\
+        No radiation, beam-beam on / off            & 0.475 / 0.470 & 0.025 / 0.045 & 78 / 83\% \\
+        10000 turns, beam-beam on / off             & 0.500 / 0.420 & 0.020 / 0.040 & 92 / 100\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+
+
+\subsection{Location and time}
+
+Fig.~\ref{fig:ir_lossmap} shows where the particles are lost. Almost all of them (98--100\%) are lost downstream of the IP, at the top of the aperture of the QC1LP magnet, at $y\approx+8.8$~mm.
+The centre of the QC1LP aperture is displaced to $y_0=-1.5$~mm, so its upper edge is at $-1.5+10.5=9.0$~mm. There are two peaks along $s$: at $s\approx0.6$~m, where the elliptic aperture is smallest and the particles are lost at $x\approx0$, and at $s\approx1.05$~m, where the aperture is $10.5\times13.5$~mm and the particles are lost on the upper ``shoulders'' of the ellipse at $|x|\approx7$~mm (Fig.~\ref{fig:ir_xy}). The beam-beam interaction does not change the distribution.
 
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.6\columnwidth]{Figures/C06_Comparison_with_Simulation/A3c_sigma_y_peak_per_mm.pdf}
-    \caption{Height of the $\sigma_y$ line at the horizontal tune per mm of the $\langle x \rangle$ amplitude, against the sextupole scale. The dashed line is a straight-line fit.}
-    \label{fig:peak_height_linear}
+    \includegraphics[width=1.0\columnwidth]{Figures/C06_Comparison_with_Simulation/ir_lossmap.pdf}
+    \caption{Loss positions in the IR with and without the beam-beam interaction. Top: vertical loss position along $s$ with the vertical (solid) and horizontal (dashed) aperture.
+    Bottom: lost particles per 5~cm in percent of the injected beam. The IR loss is 0.445\% with and 0.440\% without the beam-beam interaction.}
+    \label{fig:ir_lossmap}
 \end{figure}
-
-Figure~\ref{fig:peak_height_linear} shows that there is linearity between the peak height and sextupole scale. 
-
-
-
-The sextupole magnets fall into three groups: 
-four vertical-type (SLY) and four horizontal-type (SLX) magnets near the interaction region, and 102 magnets in the arcs. The IR magnets have large strengths $k_2$ and sit where the beta functions are large. To find which group produces the line, we changed the strength of each group by $\pm 10\%$ and took the change of the line height per mm of $\langle x \rangle$ (20000 particles). Figure~\ref{fig:magnet_contribution} shows that the four SLY magnets produce almost al of the line (94\%), the arc magnets 14\%, and the SLX magnets 2\%. The SLY magnets correct the vertical chromaticity and are placed where $\sigma_y$ is large, so their feed-down changes the vertical focusing the most. The shares add up to more than 100\%, because the line height is not exactly proportional ti the sextopole strength (Fig.~\ref{fig:peak_height_linear}).
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.6\columnwidth]{Figures/C06_Comparison_with_Simulation/B3_sextupole_group_share.pdf}
-    \caption{Share of each sextupole group in the $\sigma_y$ line at the horizontal tune at D06V1: change of the line height (in \%) when the group is made 1\% stronger, from changes of $\pm10\%$.}
-    \label{fig:magnet_contribution}
+    \includegraphics[width=0.60\textwidth]{Figures/C06_Comparison_with_Simulation/ir_loss/ir_loss_xy.pdf}
+    \caption{Transverse position of the IR losses with the QC1LP apertures.}
+    \label{fig:ir_xy}
 \end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.60\textwidth]{Figures/C06_Comparison_with_Simulation/ir_loss/ir_loss_turn.pdf}
+    \caption{Turn at which the particles are lost in the IR.}
+    \label{fig:ir_xy_turn}
+\end{figure}
+
+
+The IR loss happens early (Fig.~\ref{fig:ir_turn}).
+In the baseline 91\% of it occurs within the first ten turns, and 57\% (49 of 89 particles) on the very first turn. The next largest contributions are on turns~4 and~9, while turns~2, 5 and~6 have none. Only one particle is lost between turns~100 and~299, and none later.
+
+
+\subsection{Which particles are lost}
+
+Figure~\ref{fig:ir_ay} compares the initial vertical amplitude $A_y=\sqrt{2J_y/\varepsilon_y}$ of the IR-lost particles with that of the whole injected beam. The median $A_y$ is 4.3 for the IR-lost particles and 1.47 for the injected beam. The probability for a particle to be lost in the IR is 0.05\% for $A_y<2$, 1.2\% for $3<A_y<4$, 5.2\% for $4<A_y<5$ and 8.6\% for $A_y>5$, with and without the beam-beam interaction.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\columnwidth]{Figures/C06_Comparison_with_Simulation/ir_loss_ay.pdf}
+    \caption{Initial vertical amplitude $A_y$ of the injected beam (grey) and of the particles lost in the IR, with (red, 89 particles) and without (blue, 88 particles) the beam-beam interaction. Each histogram is normalised to unit area.}
+    \label{fig:ir_loss_ay}
+\end{figure}
+
+
+\section{Mechanism of the IR loss}
+
+\subsection{Phase advance between D6V1 and QC1LP}
+The particles that are lost in the IR pass D06V1 just before, at $y=+1.9$ to $+2.4$~mm, while the upper jaw is at $+2.56$~mm.
+They pass just inside the jaw. Only 1--16\% of them have hit D06V1 and been scattered before; most never touch the collimator.
+The IR loss is therefore not caused by particles scattered at D06V1, but by particles that miss it.
+
+D06V1 is about 1.1~km upstream of the IP, but its vertical betatron phase differs from that of QC1LP by only $-9.1^\circ$ (modulo $360^\circ$). A particle that reaches the upper edge of the QC1LP aperture is therefore also close to the upper jaw of D06V1 one passage earlier, and D06V1 acts as a ``lid'' that protects QC1LP. Table~\ref{tab:vlimits} lists the vertical limits of the collimators and the IR aperture in units of the beam size, together with their phase difference to QC1LP.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Vertical limits in units of the vertical beam size $\sigma_y$ (at $\delta=0$, for the
+    design emittance) % CHECK: emittance used for sigma
+    and vertical phase advance from each element to QC1LP.}
+    \label{tab:vlimits}
+    \begin{tabular}{lrrr}
+        \toprule
+        Element & Upper ($+y$) [$\sigma_y$] & Lower ($-y$) [$\sigma_y$] & Phase to QC1LP \\
+        \midrule
+        D06V1 & 4.02 & 3.93 & $-9.1^\circ$ \\
+        D05V1 & 62   & 23   & $-110^\circ$ \\
+        D03V4 & 7.44 & 4.01 & $+6.3^\circ$ \\
+        D02V1 & 5.64 & 4.97 & $+1.2^\circ$ \\
+        QC1RP (upstream of the IP) & 4.85 & 6.43 & $+179.8^\circ$ \\
+        QC1LP & 4.59 & 6.65 & $0$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+
+\subsection{Shadow and wedge in the normalized phase space}
+The geometry is clearest in the normalised vertical phase space at QC1LP,
+\begin{equation}
+    \hat y = \frac{y}{\sigma_y},\qquad \hat p_y = \frac{\alpha_y y + \beta_y y'}{\sigma_y},
+\end{equation}
+where $\alpha_y$, $\beta_y$ and $\sigma_y$ are taken at QC1LP.
+A free particle moves on a circle of radius $A$ and advances by $2\pi Q_y = 210.6^\circ$ per turn. A jaw located at a phase advance $\Delta$ from QC1LP sees the particle at $\hat y\cos\Delta - \hat p_y\sin\Delta$, so its limit of $n\sigma$ is a straight line at a distance $n$ from the origin, tilted by $\Delta$. The QC1LP aperture is a vertical line ($\Delta=0$).
+
+Figure~\ref{fig:phase_shadow} shows these lines for the nominal settings. The upper jaw of D06V1 (4.02$\sigma$) is closer to the origin than the QC1LP aperture (4.59$\sigma$), so for almost all phases a particle with a growing amplitude is stopped at D06V1 before it can reach QC1LP: QC1LP lies in the \emph{shadow} of D06V1. Because the D06V1 line is tilted by $-9^\circ$, however, it crosses the QC1LP line at $\hat p_y=-3.3$, and a narrow \emph{wedge} remains below this point (red area). Particles in the wedge pass D06V1 and hit QC1LP. To enter the wedge a particle needs $A\geq5.65\sigma$; the area of the wedge within $A<8\sigma$ is $0.77\sigma^2$. This explains why only the large-amplitude tail of the injected beam is lost in the IR, and why the losses are at the top of QC1LP.
+
+The upper jaw of D02V1 (5.64$\sigma$, $+1.2^\circ$) lies outside the wedge and does not protect QC1LP at the nominal setting.
+The lower side of the IR (QC1RP) is covered twice, by the lower jaws of D03V4 and D02V1, which is why almost no particles are lost on the $-y$ side.
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\columnwidth]{Figures/C06_Comparison_with_Simulation/phase_shadow.pdf}
+    \caption{Normalised vertical phase space at the phase of QC1LP with the nominal collimator settings. The limits of D06V1 (orange) and D02V1 (blue) are lines tilted by their phase advance to QC1LP; the QC1LP aperture is the dashed red line. Particles in the shaded areas are stopped by the collimators; those in the red wedge reach QC1LP. The dotted circles are amplitudes of 2, 4, 6 and $8\sigma$.}
+    \label{fig:phase_shadow}
+\end{figure}
+
+
+\subsection{Dependence on the D6V1 gap}
+If the IR loss is the leakage through the shadow of D06V1, it must depend strongly on the D06V1 gap. We scanned the gap of D06V1 (both jaws moved symmetrically) with the full simulation including the Geant4 interaction in the jaws (Fig.~\ref{fig:d6scan}).
+
+The survival and the number of particles stopped at D06V1 change almost linearly with the gap (about $+2.7$\% of survival per 0.2~mm). The IR loss, in contrast, grows exponentially: by a factor of $1.44\pm0.01$ per 100~$\mu$m over the whole range from 4.46 to 6.06~mm. A finer scan around the nominal setting (25~$\mu$m steps) gives $1.39\pm0.08$, with no kink. Without the horizontal injection oscillation the factor is 1.29. Of the particles released by D06V1 when it is opened, the fraction that ends in the IR increases from 8\% to 34\%; this growing fraction is what makes the dependence exponential.
+
+D06V1 thus sets a trade-off: closing it reduces the IR loss but also the injection efficiency, and opening it does the opposite.
+
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.48\columnwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/C06_Comparison_with_Simulation/d6scan_survival.pdf}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\columnwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/C06_Comparison_with_Simulation/d6scan_turn90.pdf}
+    \end{minipage}
+    \caption{D06V1 gap scan (Geant4).
+    (a) IR loss on a logarithmic scale: all, turn $\geq10$ and turn $\geq100$. (b) Survival after 2000 turns and primary particles stopped at D06V1.}
+    \label{fig:d6scan}
+\end{figure}
+
+
+
+\section{Collimator optimization}
+\subsection{Single jaw}
+The mechanism suggests closing the wedge with a jaw that is almost in phase with QC1LP but tilted the other way,
+instead of closing D06V1, which removes surviving particles and IR-bound particles alike. Two collimators qualify (Table~\ref{tab:vlimits}): the upper jaw of D02V1 ($+1.2^\circ$) and the upper jaw of D03V4 ($+6.3^\circ$).
+Their effect was simulated with Geant4 (Table~\ref{tab:single_jaw}, Fig.~\ref{fig:mitig_tradeoff}).
+
+\begin{table}[htbp]
+    \centering
+    \caption{IR loss and survival when a single jaw is moved (Geant4, 20000 particles). Negative moves are towards the beam. The survival difference is computed particle by particle
+    with respect to the baseline.}
+    \label{tab:single_jaw}
+    \begin{tabular}{lrrr}
+        \toprule
+        Setting & IR loss [\%] & Ratio to baseline & $\Delta$survival [\%] \\
+        \midrule
+        Baseline                         & 0.445 & 1    & 0 \\
+        D02V1 upper $-300~\mu$m          & 0.270 & 0.61 & $+0.00\pm0.29$ \\
+        D02V1 upper $-400~\mu$m          & 0.210 & 0.47 & $+0.09\pm0.36$ \\
+        D02V1 upper $-600~\mu$m          & 0.185 & 0.42 & $-0.43$ \\ % CHECK: error
+        D02V1 lower $-600~\mu$m          & 0.340 & 0.76 & $-12.08$ \\
+        D03V4 upper $-800~\mu$m          & 0.290 & 0.65 & $+0.38\pm0.31$ \\
+        D03V4 upper $-1000~\mu$m         & 0.200 & 0.45 & $-0.15\pm0.30$ \\
+        D06V1 upper only $-200~\mu$m     & 0.230 & 0.52 & $-3.33\pm0.36$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{itemize}
+    \item Closing the upper jaw of D02V1 by 400~$\mu$m halves the IR loss without changing the survival.
+    The jaw starts to act only when it is closed by about 300~$\mu$m, i.e.\ when it moves inside the QC1LP limit:
+    $(5.64-4.59)\sigma\times283.5~\mu\mathrm{m}/\sigma\approx300~\mu$m. 
+    For the same reason opening D02V1 does not increase the IR loss.
+    \item The lower jaw does not select the IR-bound particles: at $-600~\mu$m it stops 41.7\% of
+    the beam, but only 11 of the 89 IR-lost particles.
+    \item The upper jaw of D03V4 at $-1000~\mu$m has the same effect as D02V1 at $-400~\mu$m.
+    It needs a larger move, but it is farther from the IR, which matters for the leakage discussed below.
+    \item With either jaw the IR loss saturates at about 0.2\%. The remaining half is not in the vertical wedge.
+\end{itemize}
+
+
+\subsection{Method for optimizing all collimators}
+
+The LER injection region has 11 collimators with 22 jaws.
+Searching their settings with the full simulation is impossible (one setting costs 20 jobs of about one day). We used the fact that, in the weak-strong beam-beam model with a per-particle random generator for the quantum radiation, the trajectory of each particle does not depend on the other particles or on the jaws: a jaw only removes particles.
+We therefore tracked the beam once with all collimators open ($5\times10^4$ particles, 2000 turns, otherwise as the baseline),
+and recorded for every particle and every jaw the turns at which it reached a new maximum excursion. For any jaw setting, the fate of a particle is then given by whichever comes first: the first jaw it touches, or its loss in the IR or at the aperture in the open-collimator run. One setting is evaluated in 0.08~s.
+
+Two corrections to this black-jaw model were needed.
+First, electrons can pass through a jaw (10~mm of tungsten, about 2.9~$X_0$), lose energy and be lost downstream; jaws close to the IR therefore ``leak'' into it. We describe the leakage by
+\begin{equation}
+    \mathrm{IR}_\mathrm{G4} = k\,\mathrm{IR}_\mathrm{bj} + \sum_j a_j\,f_j ,
+\end{equation}
+where $\mathrm{IR}_\mathrm{bj}$ is the black-jaw prediction and $f_j$ the fraction stopped at jaw $j$, and fitted $k$ and $a_j\geq0$ to the Geant4 cases ($k=1.04$; the largest coefficients are $a=0.0055$ for the upper jaw of D02V1 and 0.0036 for the lower jaw of D02H4).  Second, the black-jaw survival is about 0.3\% higher than Geant4.
+
+
+
+\subsection{Optimised settings}
+
+Moving one jaw at a time showed that, besides the vertical D03V4 and D02V1, the horizontal collimators D02H1, D02H2 and D02H4 also reduce the IR loss.
+We then searched settings of several jaws, first with a greedy algorithm and then with the genetic
+algorithm NSGA-II~\cite{Deb2002} (22 jaws, 50~$\mu$m steps, $\pm3$~mm from nominal, 300 generations of 150 settings),
+which gives the Pareto front between survival and IR loss.
+Jaw moves that did not matter were set back to nominal one by one.
+The particles were split into a training half for the search and a test half for the evaluation, to avoid tuning to individual particles. Selected settings were confirmed with Geant4 (Table~\ref{tab:g4check},
+Fig.~\ref{fig:collopt_tradeoff}).
+
+\begin{table}[htbp]
+    \centering
+    \caption{Optimised settings confirmed with Geant4 (20000 particles, 2000 turns). Moves in
+    $\mu$m, negative towards the beam.
+    IR loss in brackets: number of particles.}
+    \label{tab:g4check}
+    \begin{tabular}{p{0.5\linewidth}rr}
+        \toprule
+        Setting & Survival [\%] & IR loss [\%] \\
+        \midrule
+        Nominal & 22.33 & 0.445 (89) \\
+        2 jaws: D03V4 upper $-1200$, D02H1 upper $-1000$ & 21.98 & 0.030 (6) \\
+        6 jaws (NSGA-II): D06V1 $+100/+450$, D03V4 upper $-1100$, D02H1 upper $-1450$, D02H2 upper
+        $-2200$, D02H4 lower $-2050$ & 27.06 & 0.010 (2) \\
+        11 jaws (greedy, maximum survival) & 34.99 & 0.360 (72) \\
+        NSGA-II front point & 35.19 & 0.295 (59) \\ % CHECK: list the jaws in an appendix
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{itemize}
+    \item \textbf{Same survival, much lower IR loss.} Two jaws (D03V4 upper $-1.2$~mm and D02H1 upper $-1.0$~mm) reduce the IR loss from 0.445 to 0.030\%, a factor of 15, while the survival decreases by only 0.35\%.
+    \item \textbf{Higher survival and lower IR loss.} The six-jaw setting raises the survival from 22.3 to 27.1\% and reduces the IR loss to 0.010\%, about 1/45 of nominal.
+    \item \textbf{Same IR loss, much higher survival.} Keeping the IR loss below the nominal value, the survival can be raised to about 35\% (confirmed: 35.2\% at an IR loss of 0.295\%), compared with 22.3\%.
+    Along the D06V1 trade-off line the same survival would cost an IR loss of about 2\%.
+    \item All optimised settings open D06V1 and take over its protection of the IR with jaws in phase with QC1LP: the trade-off set by D06V1 alone is broken.
+\end{itemize}
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1.0\columnwidth]{Figures/C06_Comparison_with_Simulation/tradeoff.pdf}
+    \caption{Survival versus IR loss (logarithmic) for the D06V1 gap scan (grey), single-jaw mitigations (blue),
+    the NSGA-II front (open circles) and the optimised settings (red diamonds), all with Geant4. The star is the nominal setting.}
+    \label{fig:tradeoff}
+\end{figure}
+
+
 
 
 \section{Summary}
 \begin{itemize}
-    \item The simulation reproduces the main loss location (D06V1) and the line at the horizontal tune in the loss spectrum. 
-    \item The horizontal injection oscillation causes the most loss at D06V1. It sis transferred to the vertical beam size through the feed-down of the sextupole magnets, mainly the four SLY magnets near the IR. 
+    \item The simulation reproduces the main loss location (D06V1) and the line at the horizontal tune in the loss spectrum.
+    \item The horizontal injection oscillation causes most of the loss at D06V1. It is transferred to the vertical beam size through the feed-down of the imbalance between the
+    sextupole pairs around the IR that make the crab waist.
+    \item The IR loss is 0.445\% of the injected beam, almost all at the top of QC1LP, mostly within the first ten turns.
+    Unlike the D06V1 loss it hardly depends on the beam-beam interaction, the horizontal oscillation or the radiation.
+    It comes from the large-amplitude vertical tail of the injected beam.
+    \item QC1LP is in the shadow of D06V1 because their vertical phase advance is only $-9^\circ$.
+    The tilt leaves a narrow wedge in phase space through which the IR loss leaks.
+    This explains why the IR loss grows exponentially with the D06V1 gap ($\times1.44$ per 100~$\mu$m) while the survival grows linearly:
+    a lever turns a small opening into a large range of phases. Scattering and the horizontal phase
+    do not matter.
+    \item Jaws in phase with QC1LP select the IR-bound particles. The IR loss has a vertical (wedge)
+    and a horizontal (shoulder) population;
+    D03V4 upper $-1.2$~mm and D02H1 upper $-1.0$~mm reduce it by a factor of 15 at the same survival (Geant4).
+    \item An optimiation of all 22 jaws breaks the trade-off of D06V1: the survival rises from 22\% to 27\% with 1/45 of the IR loss, or to 35\% at the nominal IR loss.
+    The IR-loss reduction is robust against orbit errors of 200~$\mu$m; the survival gain requires
+    the orbit at D06V1 and D03V4 to be known to about 100~$\mu$m.
 \end{itemize}
+
 
 
 

@@ -1,23 +1,23 @@
 \chapter{SuperKEKB Accelerator and Belle II experiment}\label{sec:SuperKEKB Accelerator and BelleII experiment}
 
-\section{Overview}
-The Belle II experiment covers a wide range of physics programs shown in Fig~\ref{fig:physics_program}~\cite{Belle-II:2018jsg}. It is primarily a B-factory experiment: the \(b\bar{b}\)s production cross section at the $\Upsilon(4S)$ resonance is approximately 1.1 nb. In addition, the \(\tau^+\tau^-\) production cross section is approximately 0.9 nb, which also makes Belle II an excellent \(\tau\) factory. Charm hadrons are also produced abundantly.  
-
-While the LHC  searches for new physics directory at the energy frontier, Belle II probes new physics indirectly at the luminosity frontier, where new particles can appear as virtual contributions in loop processes. The two approaches are complementary. Belle II is sensitive to possible contributions from new physics in processes such as $b \to s\gamma$ and $B \to \tau \nu$. Another advantage of an $e^+e^-$ collider is the clean environment: the initial states are well known, the event multiplicity is low, and neutral particles such as photons and $\pi^0$ can be reconstructed with high efficiency. Belle II aims to collect a total integrated luminosity of $50 \mathrm{ab}^{-1}$.
+\section{Physics motivation}
+The Belle II experiment covers a wide range of physics programs shown in Fig~\ref{fig:physics_program}~\cite{Belle-II:2018jsg}. It is primarily a B-factory experiment: the \(b\bar{b}\) production cross section at the $\Upsilon(4S)$ resonance is 1.1 nb. In addition, the \(\tau^+\tau^-\) production cross section is approximately 0.9 nb, which also makes Belle II an excellent \(\tau\) factory. Charm hadrons are also produced abundantly, the cross section of which is 1.3 nb.  
+Complementary to the LHC, whose primary strength lies in the direct production of new particles at the energy frontier, Belle II probes new physics at the luminosity frontier, where new particles can appear as virtual contributions in loop processes. Belle II is sensitive to possible contributions from new physics in processes such as $b \to s\gamma$ and $B \to \tau \nu$. Another advantage of an $e^+e^-$ collider is the clean environment: the initial states are well known, the event multiplicity is low, so neutral particles such as photons and $\pi^0$ can be reconstructed with high efficiency. Belle II aims to collect a total integrated luminosity of $50 ~\mathrm{ab}^{-1}$ ~\ref{fig:luminosity plan}.
 
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=1.0\columnwidth]{Figures/C02_SuperKEKB_and_BelleII/physics_program.png}
-    \caption{Belle II physics program\cite{Belle-II:2018jsg}. }
+    \caption{Belle II physics program~\cite{Belle-II:2018jsg}. }
     \label{fig:physics_program}
 \end{figure}
 
 
 \section{The SuperKEKB accelerator}
-SuperKEKB \cite{Schematic_drawing_of_SuperKEKB/BelleII_facility} is an asymmetric-energy electron -- positron collider located in Tsukuba, Ibaraki, Japan. It collides a 7~GeV electron beam with a 4~GeV positron beam, so that the center of mass energy matches the mass of the $\Upsilon(4S)$ resonance (\sqrt{s} = 10.58 GeV). Because the energies are asymmetric, the center-of-mass system is boosted along the beam axis ($\beta \gamma \simeq 0.28$), which allows the decay vertices of the two $B$ mesons to be separated and the time-dependent measurements to be performed. 
+SuperKEKB \cite{Schematic_drawing_of_SuperKEKB/BelleII_facility} is an asymmetric-energy electron -- positron collider located in Tsukuba, Ibaraki, Japan. It collides a 7~GeV electron beam with a 4~GeV positron beam, so that the center-of-mass energy ($\sqrt{s} \approx 10.58~$GeV) lies at the peak of the $B\bar{B}$ production cross section, just above the nominal mass of the $\Upsilon (4S)$ resonance. Because the energies are asymmetric, the center-of-mass system is boosted along the beam axis ($\beta \gamma \simeq 0.28$). 
+As a result, the two $B$ mesons travel a measurable distance before decaying, and the difference in their decay times can be inferred from the separation of their decay vertices. This enables measurement of how decay rates evolve in time, which are essential for studying $CP$ violation. 
 
-The main ring has a circumference of 3016 m and consists of the High Energy Ling (HER, electrons) and the Low Energy Ling (LER, positrons). It has four straight sections (Tsukuba, Oho, Fuji and Nikko) and four arc sections. The two beams collide at the interaction point (IP) in the Tsukuba section, where the Belle II detector is located. Electrons and positrons are supplied by a linear injector; positrons are first cooled in a damping ring before being injected into the LER. SuperKEKB holds the world record instantaneous luminosity, 5.3 $\times 10^{34} cm^{-2}s^{-1}$  . 
+The main ring has a circumference of 3016 m and consists of the High Energy Ring (HER, electrons) and the Low Energy Ring (LER, positrons)~\ref{fig:Schematic_drawing_of_SuperKEKB/BelleII_facility}. It has four straight sections (Tsukuba, Oho, Fuji and Nikko) and four arc sections. The two beams collide at the interaction point (IP) in the Tsukuba section, where the Belle II detector is located. Electrons and positrons are supplied by a linear injector; positrons are first cooled in a damping ring before being injected into the LER. SuperKEKB holds the world record for instantaneous luminosity, $5.3 \times 10^{34}~\mathrm{cm^{-2}\,s^{-1}}$ ~\ref{fig:luminosity plan}. SuperKEKB operates with top-up injection to maintain the high beam currents required for high luminosity. This injection scheme is described as continuous injection while the Belle II detector on. 
 
 
 \begin{figure}[htbp]
@@ -29,9 +29,9 @@ The main ring has a circumference of 3016 m and consists of the High Energy Ling
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.6\columnwidth]{Figures/C02_SuperKEKB_and_BelleII/integrated_luminosity.png}
-    \caption{Total recorded integrated luminosity (weekly and cumulative) as of July 2026 \cite{Integrated_luminosity}. }
-    \label{fig:integrated luminosity}
+    \includegraphics[width=0.6\columnwidth]{Figures/C02_SuperKEKB_and_BelleII/luminosity_plan.png}
+    \caption{Luminosity projection plot (plan for the coming years) \cite{Integrated_luminosity}. }
+    \label{fig:luminosity plan}
     
 \end{figure}
 
@@ -39,21 +39,13 @@ The main ring has a circumference of 3016 m and consists of the High Energy Ling
 
 
 \subsection{Nano-beam scheme}
-The instantaneous luminosity of a collider with $n_b$ colliding bunches is 
+The instantaneous luminosity of a collider with $n_b$ colliding bunches is expressed by the following formula, assuming flat beams and equal horizontal and vertical beam sizes for two beams the the IP: 
 \begin{align}
 L
-&= \frac{N_- N_+ n_b f_0}
-{4\pi \sigma_x^* \sigma_y^*}
-\qquad \text{(normal)}
-\\
-&= \frac{N_- N_+ n_b f_0}
-{4\pi \sigma_{x,\mathrm{eff}}^* \sqrt{\varepsilon_y \beta_y^*}}
-\qquad \text{(nano beam scheme)}
-\\
-&\simeq
+&=
 \frac{\gamma_\pm}{2 e r_e}
 \left(
-\frac{I_\pm \xi_y^\pm}{\beta_{y\pm}^*}
+\frac{I_\pm \xi_{y\pm}}{\beta_{y\pm}^*}
 \right)
 \label{eq:lumi_xi}
 \end{align}
@@ -63,23 +55,26 @@ where $N_\pm$ is the number of particles per bunch, $f_0$ is the revolution freq
 \xi_{y\pm} = \frac{r_e \beta_y^* N_\mp}{2\pi \gamma_\pm \sigma_y^* (\sigma_x^* + \sigma_y^*)} .
 \end{equation}
 
-Eq.~(\ref{eq:lumi_xi}) shows that, to increase the luminosity, $\beta_y^*$ should be small while I and $\xi_y$ should be large. However, if $\beta_y^*$ is squeezed down to the bunch length as $\sigma_z$, the luminosity no longer improves because of the hourglass effect and synchro-betatron resonances. The hourglass effect arises because the betatron function grows quadratically with the distance $s$ from the IP, $\beta_y(s)=\beta_y^*+s^2/\beta_y^*$. If $\beta_y^*$ is squeezed down to the bunch length $\sigma_z^*$, the head and tail of a bunch collide where the beam size is much larger than at the IP.This is the hour-glass effect, and it prevents further luminosity gain. 
+Eq.~(\ref{eq:lumi_xi}) shows that, to increase the luminosity, $\beta_y^*$ should be smaller while I and $\xi_y$ should be large. However, if $\beta_y^*$ is squeezed down to the bunch length as $\sigma_z$, the betatron function grows quadratically with the distance $s$ from the IP, $\beta_y(s)=\beta_y^*+s^2/\beta_y^*$. If $\beta_y^*$ is squeezed down to the bunch length $\sigma_z^*$, the head and tail of a bunch collide where the beam size is much larger than at the IP. This is the hour-glass effect, and it prevents further luminosity gain. 
 
-The nano-beam scheme scheme resolves this problem by colliding the beams with a large crossing angle in the horizontal plane.  With the half crossing angle $\theta_x$, the Piwinski angle is $\Phi = \sigma_z\theta_x/\sigma_x^*$, and the overlap region of the two bunches has the effective length
+Eq.~(\ref{eq:lumi_xi}) shows that to increase the luminosity, $\beta_y^*$ should be smaller while I and $\xi_y$ should be large. However, if $\beta_y^*$ is squeezed down to the bunch length as $\sigma_z$, the luminosity no longer improves due to the hourglass effect and synchro-betatron resonances. The hourglass effect arises because the betatron function grows quadratically with the distance $s$ from the IP, $\beta_y(s)=\beta_y^*+s^2/\beta_y^*$. If $\beta_y^*$ is squeezed down to the bunch length $\sigma_z^*$, the head and tail of the bunch collide where the beam size is much larger than at the IP. This is the hour-glass effect, and it prevents further luminosity gain. 
+
+
+The nano-beam scheme resolves this problem by colliding the beams with a large crossing angle in the horizontal plane.  With the half crossing angle $\phi_x$, the Piwinski angle is $\Phi = \sigma_z\theta_x/\sigma_x^*$, and the overlap region of the two bunches has the effective length
 \begin{equation}
 \sigma_{z,\mathrm{eff}} = \frac{\sigma_z}{\Phi} = \frac{\sigma_x^*}{\theta_x} \ll \sigma_z .
 \end{equation}
-This is equivalent to a head-on collision of virtual bunches of length $\sigma_{z,\mathrm{eff}}$ and horizontal size $\sigma_{x,\mathrm{eff}}^*\simeq\sigma_x^*\Phi$.
-Therefore $\beta_y^*$ can be squeezed down to about $\sigma_{z,\mathrm{eff}}$, which greatly increases the luminosity.
+This is equivalent to a head-on collision of virtual bunches of length $\sigma_{z,\mathrm{eff}}$ and horizontal size $\sigma_{x,\mathrm{eff}}^*\simeq\sigma_x^*\Phi$~\ref{fig:nano_beam_plot}.
+Therefore $\beta_y^*$ can be squeezed down to about $\sigma_{z,\mathrm{eff}}$, which greatly increases luminosity.
 SuperKEKB increases the full crossing angle from 22~mrad at KEKB to 83~mrad and aims for a vertical beam size of about 50~nm at the IP (Fig.~\ref{fig:Nano beam cheme}), which is why this scheme is called the nano beam scheme. 
 Together with beam currents about twice as high as those of KEKB, this is expected to give a luminosity about 40 times higher than that of KEKB~\cite{SuperKEKB_gaiyou}.
 
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.6\columnwidth]{Figures/C02_SuperKEKB_and_BelleII/nanobeam_explain.png}
-    \caption{Schematic view of beam collision in the nano beam scheme \cite{Belle-II:2010dht}. }
-    \label{fig:nanobeam_explain}
+    \includegraphics[width=1.0\columnwidth]{Figures/C02_SuperKEKB_and_BelleII/nano_beam_plot.png}
+    \caption{Schematic view of beam collision in the nano beam scheme \cite{nano_beam_and_crab}. }
+    \label{fig:nano_beam_plot}
 \end{figure}
 
 \begin{figure}[htbp]
@@ -90,18 +85,34 @@ Together with beam currents about twice as high as those of KEKB, this is expect
 \end{figure}
 
 \subsection{Crab waist}
+The crab waist scheme suppresses the betatron and synchro-beta resonance induced by beam-beam interactions. 
+The crab waist transformation is realized by a pair of sextupole magnets (crab magnets) placed on both sides of the IP. 
+The Hamiltonian that produces the crab waist effect at the IP, obtained by transferring the sextupole kick to the IP, is
+\begin{equation}
+    H_{\mathrm{cw}}=-\frac{K_2}{2}\beta^s_y\beta^*_y\sqrt{\frac{\beta^s_x}{\beta^*_x}}\mathrm{cos}\Delta \Psi_x \mathrm{sin}^2\Delta \Psi_y x^*p_y^{*2} ,\label{eq:Hcw}
+\end{equation}
+where $\beta^s_{x,y}$ is the beta function at the sextupole magnet, $K_2$ is the integrated strength of the sextupole magnet normalized by the beam rigidity, 
+$K_2 = (1/B\rho)\,(\partial^2 B_y/\partial x^2)\,L$,
+and $\Delta \Psi_x$ and $\Delta \Psi_y$ ara the phase advances between the sextupole magnet and IP in the horizontal and vertical directions, respectively.
+The Hamiltonian in Eq.~(\ref{eq:Hcw}) has the form $H_{\mathrm{cw}} \propto x^* p_y^{*2}$, which corresponds to a drift whose length depends on the horizontal position $x^*$. By choosing $\Delta\Psi_x = \pi$ and $\Delta\Psi_y = \pi/2$ and setting the sextupole strength to
+\begin{equation}
+    K_2 = \frac{1}{2\phi_x\,\beta^s_y \beta^*_y}\sqrt{\frac{\beta^*_x}{\beta^s_x}},
+\end{equation}
+where $2\phi_x$ is the full horizontal crossing angle, the vertical waist is aligned with the axis of the opposing beam. As a result, all particles collide at the minimum of the vertical beta function of the opposing beam regardless of $x^*$, which suppresses the beam--beam resonances and allows higher luminosity.
+
+
 
 
 
 \subsection{Beam background and collimators}
-Beam-induced background becomes a serious issue for the BelleII detector. The main sources are beam gas scattering, the Touschek effect (intra-bunch scattering), synchrotron radiation, and beam loss after injection. particles that are scattered by these processes deviate from the ideal trajectory and may hit the beam pipe or the detector. 
-Collimators play an important role in protecting the Belle II detector from this background by blocking particles before they reach the IR. Each collimator has movable jaws that are inserted into the beam pipe from the side (horizontal collimator) or above and below (vertical collimator), as shown in the Fig.~\ref{fig:structure of collimator}. 
-SuperKEKB has 20 collimators in the HER and 11 in the LER. Fig~\ref{fig:Mainring} shows their geometry. The main ring is divided into 12 sections (D01 -- D12) clockwise, starting from the IR. The name of ollimator consists of "D", the section number, "V" for vertical collimator and  "H" for horizontal collimator, and an identification number within the same section. The jaw positions  are controlled remotely from the SuperKEKB control room a precision of 50 $\mu$m. 
+Beam-induced background becomes a serious issue for the Belle II detector. The main sources are beam gas scattering, the Touschek effect (intra-bunch scattering), synchrotron radiation, and beam loss after injection. particles that are scattered by these processes deviate from the ideal trajectory and may hit the beam pipe or the detector. 
+Collimators play an important role in protecting the Belle II detector from this background by blocking particles before they reach the interaction region (IR)~\ref{fig:Collimator system geometry}. Each collimator has movable jaws that are inserted into the beam pipe from the sides (horizontal collimator) or above and below (vertical collimator), as shown in the Fig.~\ref{fig:structure of collimator}. 
+SuperKEKB has 20 collimators in the HER and 11 in the LER. Fig~\ref{fig:Mainring} shows their geometry. The main ring is divided into 12 sections (D01 -- D12) clockwise, starting from the IR. Each name of collimator consists of "D", the section number, "V" for a vertical collimator and  "H" for a horizontal collimator, and an identification number within the same section. The jaw positions  are controlled remotely from the SuperKEKB control room with a precision of 50 $\mu$m. 
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.8\columnwidth]{Figures/C04_Monitoring_system/Mainring.png}
-    \caption{Geometry of collimators of SuperKEKB.}
+    \caption{Locations of collimators of SuperKEKB.}
     \label{fig:Mainring}
 \end{figure}
 
@@ -123,13 +134,13 @@ SuperKEKB has 20 collimators in the HER and 11 in the LER. Fig~\ref{fig:Mainring
 
 \subsection{Beam injection section}
 
-For injection, stored beam is bended the orbit by kicker magnet. The injected bunch from the beam transport line (BT) is deflected by the septum magnet in the direction opposite of the beam duct, so that its horizontal angle approaches that of the stored bunch. The end of the septum magnet is defined as injection point (Fig.~\ref{fig:Injection beam loss raw waveform}).
+For injection, the stored beam is bended the orbit by a kicker magnet. The injected bunch from the beam transport line (BT) is deflected by the septum magnet in the direction opposite of the beam duct, so that its horizontal angle approaches that of the stored bunch. The end of the septum magnet is defined as the injection point (Fig.~\ref{fig:injection point}).
 
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=1.0\columnwidth]{Figures/C02_SuperKEKB_and_BelleII/injection_point.png}
-    \caption{SuperKEKB injection point HER (left) and LER (right)\cite{SuperKEKB_design_report}. }
+    \caption{Injection points of SuperKEKB for the HER (left) and the LER (right)~\cite{SuperKEKB_design_report}. }
     \label{fig:injection point}
 \end{figure}
 
@@ -137,42 +148,42 @@ For injection, stored beam is bended the orbit by kicker magnet. The injected bu
 
 
 \section{Belle II detector}
-Belle II detector (Fig~\ref{fig:BelleII detector})\cite{Belle-II:2010dht} is a general purpose detector consisting of seven sub-detectors, located at the interaction point of SuperKEKB. 
+The Belle II detector (Fig~\ref{fig:BelleII detector})\cite{Belle-II:2010dht} is a general purpose detector consisting of seven sub-detectors, located at the IP of SuperKEKB. 
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=1.0\columnwidth]{Figures/C02_SuperKEKB_and_BelleII/BelleII_detector.png}
-    \caption{Belle II detector\cite{BelleII_detector}. }
+    \caption{Belle II detector~\cite{BelleII_detector}. }
     \label{fig:BelleII detector}
 \end{figure}
 
 \subsection{Sub detector}
-\textbf{PXD}, pixel detector is located in the innermost layer. Compare to a strip detector, a pixel detector has much larger channels and therefore a much smaller occupancy, which is important in the high-background environment. The PXD is based on the DEPFET (DEPlicated Field Effect Transistor) technology, which allows for very thin sensors (50 um). It consists of two layers of sensors at radii at 14 mm and 22 mm. 
+\textbf{PXD}, the pixel detector is located in the innermost and measures the decay vertices of B mesons,  D mesons and $\tau$ leptons.. A pixel detector has much larger numbers of readout channels and therefore a much lower occupancy, which is important in the high-background environment. The PXD is based on the DEPFET (DEPlicated Field Effect Transistor) technology, which allows for very thin sensors (50 $\mu$m). It consists of two layers of sensors at radii at 14 mm and 22 mm. 
 
 \par \noindent
-\textbf{SVD}, silicon vertex detector mainly measures the decay vertices of B mesons,  D mesons and $\tau$ leptons. It covers the full Belle II angular acceptance of $17^\circ < \theta < 150^\circ$, with an inner radius os 38 mm and outer radius os 140 mm. It consists of four layers of double-sided silicon strip detectors. \\
+\textbf{SVD}, the silicon vertex detector, mainly measures the decay vertices of B mesons,  D mesons and $\tau$ leptons. It covers the full Belle II angular acceptance of $17^\circ < \theta < 150^\circ$, with an inner radius of 38 mm and an outer radius of 140 mm. It consists of four layers of double-sided silicon strip detectors. \\
 
 \par \noindent
-\textbf{CDC}, central drift chamber, has three important roles. First, it reconstructs charged tracks and measures their momenta precisely. Second, it provides particle identification information using measurements of energy loss within its gas volume. Third, it provides efficient and reliable trigger signals for charged particles. The CDC consists of the superlayer wire configuration, cell structure, wire material, and gas mixture (50\% helium -- 50 \% ethane). \\
+\textbf{CDC}, central drift chamber, has three important roles. First, it reconstructs charged-particle tracks and measures their momenta. Second, it provides particle identification information using measurements of energy loss within its gas volume. Third, it provides efficient and reliable trigger signals for charged particles. The main design of the CDC are its superlayer wire configuration, cell structure, wire material, and gas mixture (50\% helium and 50\% ethane). \\
 
 
 \par \noindent
-\textbf{TOP}, time of propagation counter, measures the  propagation time of the Cherenkov photons that are internally reflected inside a quartz radiator. The Cherenkov image is reconstructed from the three-dimensional information: two spacial coordinates (x, y) and precise timing, measured by micro-channel-plate (MCP) PMTs attached to the end surfaces of the quartz bar. \\
+\textbf{TOP}, time of propagation counter, measures the  propagation time of the Cherenkov photons that are internally reflected inside a quartz radiator for K/$\pi$ identification. The Cherenkov image is reconstructed from the three-dimensional information: two spacial coordinates (x, y) and precise timing, measured by micro-channel-plate (MCP) PMTs attached to the end surfaces of the quartz bar. \\
 
 
 \par \noindent
 \textbf{ARICH}, aerogel ring-imaging Cherenkov detector, 
-separates kaons from pions over most of their momentum spectrum and  discriminates pions, muon and electrons below 1 GeV / c. Two 20 -- mm thick layers of silica aerogel with reflective indices of 1.055 and 1.065 are employed as Cherenkov radiator, and square -- shaped HAPDs (hybrid avalanche photon detector) are employed as photon detectors. \\
+separates kaons from pions over most of their momentum spectrum and  discriminates pions, muons and electrons below 1 GeV/c. Two 20 mm thick layers of silica aerogel with reflective indices of 1.055 and 1.065 are employed as Cherenkov radiator, and square -- shaped HAPDs (hybrid avalanche photon detector) are employed as photon detectors. \\
 
 
 \par \noindent
-\textbf{ECL}, electromagnetic calorimeter, detects photon energy and angular coordinates, identifies electrons, and generates trigger signals. It consists of a barrel section 3 m long with an inner radius of 1.25 m, and two endcaps. It covers the polar angle region 12.4 $\circ$ < $\theta$ < $155.1 ^\circ$, except for two gaps of about $1^\circ$ between the barrel and endcaps. The barrel part contains 6624 CsI (Tl) crystals. Each crystal is a truncated pyramid with an average cross section of about $6 \times 6 cm^2$ and a length of 30 cm. The endcaps contain 2112 CsI crystals. The total number of crystals is 8736, with total mass of about 43 tons. \\
+\textbf{ECL}, the electromagnetic calorimeter, measures the energy and direction of photons, identifies electrons, and generates trigger signals. It consists of a barrel section 3 m long with an inner radius of 1.25 m, and two endcaps. It covers the polar angle region $12.4^\circ$ < $\theta$ < $155.1 ^\circ$, except for two gaps of about $1^\circ$ between the barrel and endcaps. The barrel part contains 6624 CsI (Tl) crystals. Each crystal is a truncated pyramid with an average cross section of about $6 \times 6 \mathrm{cm}^2$ and a length of 30 cm. The endcaps together contain 2112 CsI crystals. The total number of crystals is 8736, with total mass of about 43 tons. \\
 
 \par \noindent
-\textbf{KLM}, $K_L$ and muon detector, consists of alternating layers of 4.7 -- cm thick iron plates and active detector elements, located outside the superconducting solenoid. It covers the polar angle region of $20^\circ < \theta < 155 ^\circ$. The barrel has 15 detector layers and 14 iron plates, and each endcap has 14 detectors and 14 iron plates. 
+\textbf{KLM}, $K_L$ and muon detector, consists of alternating layers of 4.7 cm thick iron plates and active detector elements, located outside the superconducting solenoid. It covers the polar angle region of $20^\circ < \theta < 155 ^\circ$. The barrel has 15 detector layers and 14 iron plates, and each endcap has 14 detectors and 14 iron plates. 
 
-
-
+\subsection{Solenoid magnet}
+A superconducting solenoid provides a magnetic field of 1.5 T in a cylindrical diameter and 4.4 m in length. All sub detectors except the KLM are located inside the solenoid, so the momenta and charges of charged particles particles can be determined from the curvature of their tracks in the magnetic field. 
 
 
 
