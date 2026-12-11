@@ -43,7 +43,11 @@ Fig.~\ref{fig:distributions} shows recorded PVs during June 2026
 
 \section{Collimator offset study}
 \subsection{Motivation}
-A collimator offset study measures the offset between the beam position coordinate and the collimator coordinate. By precisely determining this offset, the beam can be scraped symmetrically from both sides, enabling efficient collimation. Assuming that the particle distribution is symmetry, the beam loss at the collimator is minimized and the beam lifetime is maximized when the center of the collimator coincides with the beam center. The property is used to determine the offset. Traditionally, the beam lifetime is used as the beam response. In this study, we additionally used the injection beam loss as the response. Unlike the beam lifetime, it can be measured during injection without requiring a dedicated measurement period. The collimator offset measurements were performed for D1V1 and D2V1, whose collimator heads had been replaced, and for D3V4, which had been newly installed.
+A collimator offset study measures the offset between the beam position coordinate and the collimator coordinate. By precisely determining this offset, the beam can be scraped symmetrically from both sides, enabling efficient collimation. Assuming that the particle distribution is symmetry, the beam loss at the collimator is minimized and the beam lifetime is maximized when the center of the collimator coincides with the beam center. The property is used to determine the offset. Traditionally, the beam lifetime is used as the beam response. 
+The beam lifetime record updates at 1 Hz. Once at least 2 seconds of data are available, it starts calculating the beam lifetime.
+From then on, each update adds the latest beam current reading to the dataset, and a linear fit is done of the natural log of the beam current against elapsed time. The beam lifetime comes from the slope of this fit.
+The beam current readings are exponentially weighted, so older readings count for less. As a result, the fit effectively reflects only the last 5 seconds or the last 33 seconds of data. Which of the two windows is used depends on the beam lifetime at that moment.
+In this study, we additionally used the injection beam loss as the response. Unlike the beam lifetime, it can be measured during injection without requiring a dedicated measurement period. The collimator offset measurements were performed for D1V1 and D2V1, whose collimator heads had been replaced, and for D3V4, which had been newly installed.
 
 \begin{figure}
     \centering
@@ -53,23 +57,29 @@ A collimator offset study measures the offset between the beam position coordina
 \end{figure}
 
 \subsection{Measurement procedure}
+The collimator offset is defined as the displacement of the center of the two collimator jaws from the beam orbit. To measure it, the jaw center is scanned across the beam while the jaw gap is kept constant, and the response of a beam background monitor is recorded. When the jaw center coincides with the beam orbit, the two jaws are at the
+same distance from the beam and the response is at its extremum.
 The procedure is as follows:
 
 \begin{enumerate}
     \item \textbf{Move both collimator jaws while keeping the jaw gap constant:}
-    Both jaws are moved in the same direction, typically in steps of 50 $\mu \mathrm{m} $. 
+    Both jaws are moved in the same direction, typically in steps of 50 $\mu \mathrm{m} $. The jaw gap, and therefore the aperture seen by the beam, stays unchanged; only the jaw center position is shifted.
 
     \item \textbf{Monitor the beam response:}
+    At each step, the beam background is monitored with the CLAWS detector. The integral of the CLAWS signal over each readout window (``IntegralTotal'', in units of V$\cdot$s) is used as the response. The readback of each jaw position is recorded together with it.An example of the time evolution of these variables is shown in Fig.~\ref{fig:offset time change}.
 
-    \item \textbf{Repeat 1 and 2}
-    If no significant response is observed, apply a beam bump to modify the beam orbit near the target collimator.
+    \item \textbf{Repeat steps 1 and 2:}
+    Steps 1 and 2 are repeated until the jaw center has been scanned over a range wide enough to cover the extremum of the response.
+    If no significant response is observed, a local orbit bump is applied near the target collimator to bring the beam closer to the jaws, and the scan is repeated.
     
     \item \textbf{Fit the measured response:}
     The center position of the collimator jaws is plotted on the x-axis, and the measured value is plotted on the y-axis. The distribution is fitted with a quartic function, 
     \begin{equation}
         y = a(x - x_0)^4 + b (x - x_0)^2 + c, 
-    \end{equation}
+    \end{equation}\label{eq:offset fit}
     and the offset is determined from the vertex position $-x_0$.
+    The details of the data processing and the fit are given in
+    Sec.~\ref{sec:offset analysis}.
 
 \end{enumerate}
 
@@ -80,7 +90,51 @@ The procedure is as follows:
     \label{fig:offset time change}
 \end{figure}
 
+\subsection{Data processing and fit}
+\label{sec:offset analysis}
 
+\paragraph{Jaw center position.}
+The jaw center position is defined from the position readbacks of the
+top and bottom jaws, $x_{\mathrm{TOP}}$ and $x_{\mathrm{BTM}}$, as
+\begin{equation}
+    x = \frac{x_{\mathrm{TOP}} + x_{\mathrm{BTM}}}{2}.
+\end{equation}
+When several readbacks share the same timestamp, their average is used.
+
+\paragraph{Time matching.}
+The jaw positions and the CLAWS IntegralTotal are recorded independently, and their timestamps do not coincide. Each jaw position is therefore assumed to stay constant until its next
+update. Each IntegralTotal measurement is paired with the latest jaw center position recorded at or before its timestamp. As a result, each point in the offset plot (Fig.~\ref{fig:D02V1_fitting, fig:D03V4_fitting, fig:D01V1_fitting}) corresponds to one IntegralTotal measurement. 
+
+\paragraph{Fit.}
+Equation~(\ref{eq:offset fit}) assumes a response that is symmetric
+around the jaw center $x_0$; the quartic term is included because a
+quadratic function alone does not describe the shape of the response
+over the scanned range.
+All four parameters $a$, $b$, $c$ and $x_0$ are free.
+The fit is performed with non-linear least squares
+(Levenberg--Marquardt algorithm) over a range around the extremum.
+The initial values are taken from a preliminary quadratic fit:
+$x_0$ and $c$ from its vertex, $b$ from its quadratic coefficient,
+and $a = 0$.
+
+\paragraph{Uncertainty.}
+No uncertainty is assigned to individual IntegralTotal measurements.
+All points are therefore assumed to have a common uncertainty $\sigma$,
+estimated from the fit residuals as
+\begin{equation}
+    \hat{\sigma}^2 = \frac{1}{N - p}\sum_{i=1}^{N}\bigl(y_i - f(x_i)\bigr)^2,
+\end{equation}
+where $N$ is the number of points in the fit range and $p = 4$ is the
+number of parameters. The parameter covariance matrix is
+$V = \hat{\sigma}^2 \left(J^{\mathsf{T}} J\right)^{-1}$,
+where $J$ is the Jacobian of $f$ with respect to the parameters at the
+best-fit point, and the uncertainty of each parameter is the square root of the corresponding diagonal element. The uncertainty of the jaw position readback is not taken into account.
+
+The quoted uncertainty is therefore purely statistical.
+It assumes that the model is correct and that the points are independent with uniform scatter. It does not include
+(i) the uncertainty of the jaw position readback,
+(ii) correlations between consecutive measurements, or
+(iii) the dependence on the choice of fit function and fit range.
 
 \subsection{D02V1 collimator}
 The collimator offset study for D02V1 was conducted on November 14, 2025. The offset obtained from the injection beam loss was $-183 \pm 5 \mu \mathrm{m}$, while that based on the beam lifetime was $-219 \pm 8 \mu\mathrm{m}$. The difference is 36 $\mu \mathrm{m} $, which is smaller than step width of 50 $\mu \mathrm{m} $. However, it corresponds to about 3.8 $\sigma$ when the statistical uncertainties are added in quadrature. This indicates that the two results are not consistent within their statistical errors, and that a systematic uncertainty of at least a few tens on $\mu \mathrm{m} $ is present. Possible sources include the choice of the fit function and fit range, and the difference in the beam response used by the two methods. 
@@ -102,8 +156,8 @@ The collimator offset study for D02V1 was conducted on November 14, 2025. The of
 
 
 \subsection{D03V4 collimator}
-The collimator offset study for D03V4 was conducted on November 14, 2025. During this measurement, the oscilloscope configuration was  changed, resulting in incorrect response values. Figure~\ref{fig:D03V4_fitting} shows the results after excluding the affect data. As a result, the data points are concentrated on one side of the vertex
-(roughly $-1.4$ to $+1.0\,\mathrm{mm}$), and the fit to the injection beam loss
+The collimator offset study for D03V4 was conducted on November 14, 2025. Partway through the measurement, the oscilloscope's vertical (y-axis) range was doubled, which unintentionally doubled the baseline value as well. The response values recorded after this change were therefore incorrect, and the data from the latter half of the measurement had to be excluded from the analysis. Figure~\ref{fig:D03V4_fitting} shows the results after excluding the affect data. As a result, the data points are concentrated on one side of the vertex
+(roughly $-1400$ to $+1000\,\mathrm{\mu m}$), and the fit to the injection beam loss
 did not converge to a satisfactory result:
 $588 \pm 94\,\mu\mathrm{m}$.
 In contrast, the fit to the beam lifetime gave a good result,
@@ -147,14 +201,52 @@ The collimator offset study for D01V1 was conducted on January 29, 2026. No sign
 
 \section{Frequency analysis}\label{Frequency analysis}
 
+The observed injection beam loss waveform appeared to have a periodic structure (Fig.~\ref{fig:waveform}), so we performed an FFT analysis.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\columnwidth]{Figures/C05_Quantitative_analysis/FFT/waveform.png}
+    \caption{Typical waveform observed at D6V1 collimator. }
+    \label{fig:waveform}
+\end{figure}
+
 \subsection{Purpose and principle of the FFT analysis}
 The pulse-integral signal of each collimator loss monitor records the injection beam loss turn by turn. Its temporal structure contains information on the particle motion that causes the loss: a loss modulated at the betatron frequency indicates that betatron oscillation of the injected beam is responsible, whereas modulation at the synchrotron frequency indicates longitudinal motion. A Fast Fourier Transform (FFT) of this signal separates these contributions in the frequency domain, so that the origin of the injection beam loss can be identified and used as beam-diagnosis information. 
 
 \subsection{Analysis method}
-We performed the FFT on the pulse-integral signal of the injection beam loss detected at each collimator. To minimize the influence of the large-amplitude beam oscillation immediately after injection on the FFT analysis, only signals recorded more than 1 ms after injection were used. The integration time of pulse integral signal is about 10.06 $\mu s$, which corresponds to the revolution period of SuperKEKB. Therefore, the Nyquist frequency is about 49.7 kHz. If the fluctional part of tune exceed 0.5, a reversal occurs, 1-Q.  The frequency resolution is determined by the length $T$ of the analyzed signal, $\Delta f = 1/T$. The typical signal length is a few milliseconds, corresponding to a few hundred turns, so the frequency resolution is about several hundred Hz. 
+We performed the FFT on the pulse-integral signal of the injection beam loss detected at each collimator. 
+The pulse integral is recorded once per revolution, so the sampling interval equals the revolution period of SuperKEKB,
+$T_0 = 10.0614~\mu\mathrm{s}$ ($f_{\mathrm{rev}} = 1/T_0 \simeq 99.39$~kHz). The highest frequency that can be resolved, the Nyquist frequency, is therefore
+\begin{equation}
+    f_{\mathrm{Nyq}} = \frac{f_{\mathrm{rev}}}{2} \simeq 49.7~\mathrm{kHz}.
+\end{equation}
+Each data file contains the signal following one injection, and is treated as one shot.
+Immediately after injection, the injected beam oscillates with a large
+amplitude, and this transient dominates the signal.
+To avoid its effect, the first 1~ms after injection (about 100 turns) is discarded. The mean value of the remaining $N$ samples is subtracted to remove the DC component, and the power spectrum is computed as
+\begin{equation}
+    P(f_k) = \left| \sum_{n=0}^{N-1} x_n \, e^{-2\pi i k n / N} \right|^2,
+    \qquad f_k = \frac{k}{N T_0},
+\end{equation}
+where $x_n$ is the pulse integral at turn $n$.
+The typical signal length is a few milliseconds, corresponding to a few hundred turns, so the frequency resolution is about several hundred Hz. 
+
+For each selected peak, a window of $\pm 500$~Hz around it is examined in each shot. The peak position of that shot is the frequency of the maximum power in the window. The width is evaluated as the full width at half maximum (FWHM), measured from a local baseline taken as the median power in the window.
+The two half-maximum crossings are found by linear interpolation between adjacent frequency bins. If the power does not fall below the half level within the window, the FWHM of that shot is not used.
+The mean and standard deviation over shots are quoted for both the position and the FWHM. The standard deviation represents the shot-to-shot spread, not the uncertainty of the mean.
+The FWHM is also measured on the averaged spectrum; this width includes the shot-to-shot movement of the peak in addition to the intrinsic width. Widths comparable to the frequency resolution $\Delta f$ are not resolved.
+
+Because the signal is sampled once per turn, only the fractional part $q$ of the betatron tune can be observed. A betatron oscillation with fractional tune $q$ appears at the frequency
+\begin{equation}
+    f = \begin{cases}
+        q \, f_{\mathrm{rev}}       & (0 \le q \le 0.5), \\
+        (1 - q) \, f_{\mathrm{rev}} & (0.5 < q < 1).
+    \end{cases}
+\end{equation}
+For $q > 0.5$, the oscillation is aliased and observed at $(1-q) f_{\mathrm{rev}}$. Since $q$ and $1-q$ give the same frequency, the FFT alone cannot distinguish them; the nominal tune of the ring is used to choose between the two.
 
 \subsection{Tunes and their observed frequencies}
-A circular collider has three tune parameters: the horizontal betatron tune $Q_x$, the vertical betatron tune $Q_y$, and the synchrotron tune $Q_s$. Each tunes are the number of oscillations per revolution and is written as the sum of an integer part and fractional part. Only fractional part is relevant here, as explained below. The tunes are coupled to each other through effects such as $x$--$y$ coupling and synchro-betatron coupling.
+A circular collider has three tune parameters: the horizontal betatron tune $Q_x$, the vertical betatron tune $Q_y$, and the synchrotron tune $Q_s$~\cite{Beam_dynamics}. Each tunes are the number of oscillations per revolution and is written as the sum of an integer part and fractional part. Only fractional part is relevant here, as explained below. The tunes are coupled to each other through effects such as $x$--$y$ coupling and synchro-betatron coupling.
 
 The pulse-integral signal provides one value per revolution, so the sampling frequency equals the revolution frequency $\frev = 1/T_{\mathrm{rev}}$, with $T_{\mathrm{rev}} = 10.0614\,\mu\mathrm{s}$ for the LER ($\frev \simeq 99.4\,\mathrm{kHz}$). An oscillation with tune $Q = n + \nu$ ($n$ integer, $0 \le \nu < 1$) therefore appears at the frequency $\nu\,\frev$ in the spectrum. Since the spectrum of a real signal is only defined up to the Nyquist frequency $\frev/2 \simeq 49.7\,\mathrm{kHz}$, a fractional part $\nu > 0.5$ is folded back (aliased) and observed at $(1-\nu)\, \frev$. The expected frequencies of the LER tunes are summarized in Table~\ref{tab:oscillation_frequency}. For $Q_s$ only the magnitude matters, because the spectrum does not distinguish the sign of the frequency. 
 
@@ -177,6 +269,28 @@ The pulse-integral signal provides one value per revolution, so the sampling fre
 
 
 \subsection{Spectrum of the injection beam loss}
+As injection beam losses after 1 ms are observed only at D6V1 collimator in the LER, the following analysis focuses on D6V1. 
+Figure~\ref{fig:pulseint_0527} shows the pulse-integral waveforms recorded at D6V1 between 18:00 and 18:30 on 27 May 2026 (213 shots overlaid). The loss is largest within the first 1~ms after injection, where the injected beam oscillates with a large amplitude; this part is excluded from the FFT. After 1~ms, the loss appears as a series of bursts separated by about 0.4~ms, and it decays to almost zero by about 6~ms. 
+
+The FFT itself does not lose any information on the waveform.
+Figure~\ref{fig:pulse_ifft} compares the waveform of one shot with the inverse FFT of its complex spectrum.
+The two agree within $3\times10^{-16}$, the rounding error of
+double-precision arithmetic, which confirms that the spectrum is computed correctly and contains the full information on the signal.
+Note that the power spectrum shown below discards the phase: it tells which frequencies are present, but not how they combine into the waveform.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\columnwidth]{Figures/C05_Quantitative_analysis/FFT/pulseint_0527.pdf}
+    \caption{Pulse-integral waveforms at D6V1 recorded between 18:00 and 18:30 on 27 May 2026 (213 shots overlaid). The shaded region (first 1~ms) is excluded from the FFT. }
+    \label{fig:pulseint_0527}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\columnwidth]{Figures/C05_Quantitative_analysis/FFT/pulse_ifft.pdf}
+    \caption{Inverse FFT of the pulse-integral waveform for one shot (18:00:11 on 27 May 2026). Top: original waveform (gray) and its reconstruction by the inverse FFT (red), which overlap completely. Bottom: difference between the two. }
+    \label{fig:pulse_ifft}
+\end{figure}
+
 
 \begin{figure}[htbp]
     \centering
@@ -185,7 +299,7 @@ The pulse-integral signal provides one value per revolution, so the sampling fre
     \label{fig:typical spectrum}
 \end{figure}
 
-As injection beam losses after 1 ms are observed only at D6V1 collimator in the LER, the following analysis focuses on D6V1. 
+
 Figure~\ref{fig:typical spectrum} shows a typical spectrum. The dominant peak at about 46\,kHz is attributed to the horizontal betatron tune. The sidebands of this peak are attributed to synchro-betatron coupling, $Qx \pm Qs$. Their expected positions are $45.92 \pm 2.32\,\mathrm{kHz}$, i.e.\ $43.6\,\mathrm{kHz}$ and $48.2\,\mathrm{kHz}$, which agree with the observed side  peaks. The peak at the left edge is attributed to the synchrotron tune. These peaks agree with the measured tunes in Table~\ref{tab:oscillation_frequency} within the resolution of the analysis. The peak corresponds to $Q_y$ ($40.95\,\mathrm{kHz}$) does not appear in the spectrum. 
 
 Further peaks are visible at around 9\,kHz, and 36\,kHz. These are probably higher-order components of the horizontal tune: the fractional part of $2Q_x$ gives $\simeq 7.6\,\mathrm{kHz}$ and that of $3Q_x$ gives $\simeq 38.4\,\mathrm{kHz}$, close to the observed positions. 
