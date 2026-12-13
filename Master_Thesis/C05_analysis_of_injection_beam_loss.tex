@@ -1,11 +1,12 @@
-\chapter{Analysis of injection beam loss}\label{sec:Analysis of injection beam loss}
+\chapter{Analysis of the injection beam loss}\label{sec:Analysis of the injection beam loss}
 
-The SuperKEKB operation was conducted from mid-November 2025 to the end of June 2026. During this period, an 338.5 $\mathrm{fb}^{-1}$ was collected, and instantaneous luminosity of $5.3 \times 10^{34}cm^{-2}s^{-1}$ was achieved. We also recorded the injection beam loss, turn-by-turn beam loss, total beam loss per injection, beam loss before and after 1 ms, centroid of the beam loss duration, all of which are defined in Chapter \ref{sec:Injection bea loss monitoring system}. In this chapter, we first show the trend of the injection beam loss over the operation period. Next, we present dedicated analysises of injection beam loss: the collimator offset study, temporal structure analysis, and high bunch current analysis. 
+The SuperKEKB operated from mid-November 2025 to the end of June 2026. During this period, an 338.5 $\mathrm{fb}^{-1}$ was collected, and instantaneous luminosity of $5.3 \times 10^{34}cm^{-2}s^{-1}$ was achieved. We recorded the injection beam loss with the system described in Chapter \ref{sec:Injection bea loss monitoring system}. In this chapter, we first show the trend of the injection beam loss over the operation period (Sec.~\ref{sec:Injection beam loss measurement}). Next, we present dedicated studies: the collimator offset (Sec.~\ref{sec:collimator offset}), the frequency analysis (Sec.~\ref{sec:Frequency analysis}), and high bunch current analysis (Sec.~\ref{Sec:High bunch current}). 
 
-\section{Injection beam loss measurement}
+\section{Injection beam loss measurement}\label{sec:Injection beam loss measurement}
 
-Fig.~\ref{fig:Injection beam loss monitoring during the 2025c and 2026ab operations} shows the trend of the injection beam loss during 2025 and 2026 operation period. The left and right columns shows the LER and HER, respectively. The first row shows the beam current, and the second row shows the injection efficiencies. The remaining plots show the injection beam losses at the vertical and horizontal collimators, where the first losses i the first 1 ms after injection are shown in green and those after 1 ms are shown in yellow. D6H3, D9V1, D9H2, D12V1, D12V2, D12V3 are installed partway through. 
-For the LER, injection beam losses occurring after 1 ms are observed only at D6V1 collimator, whereas for the HER, they are observed at the D9V1 and D12-series collimators. 
+Fig.~\ref{fig:Injection beam loss monitoring during the 2025c and 2026ab operations} shows the trend of the injection beam loss during 2025 and 2026 operation. The left and right columns show the LER and HER, respectively. The first row shows the beam current and the second row shows the injection efficiencies. The remaining plots show the injection beam losses at the vertical and horizontal collimators, where the loss first losses in the first 1 ms after injection is shown in green and that after 1 ms in yellow. The sensors at D6H3, D9V1, D9H2, D12V1, D12V2, D12V3 were installed partway through the period. 
+
+In the LER, the delayed loss is observed almost only at D6V1. In the HER, the delayed loss is observed mainly at D9V1, and also at D01V1 and  the D12 collimators. 
 
 
 \begin{figure}[htbp]
@@ -17,109 +18,106 @@ For the LER, injection beam losses occurring after 1 ms are observed only at D6V
     \label{fig:Injection beam loss monitoring during the 2025c and 2026ab operations}
 \end{figure}
 
-Fig.~\ref{fig:distributions} shows recorded PVs during June 2026 
+Figures ~\ref{fig:HER_heatmap} and ~\ref{fig:LER_heatmap} show the relation between the injection efficiency and the total loss at each collimator in June 2026. In the LER, the efficiency decreases with increasing loss at D06V1 and D05V1, with correlation coefficients of -0.57 and -0.53, while the correlation at the other two collimators is weak (-0.23). This shows that a large part of the injected beam that is lost is lost at D06V1, or together with a loss at D06V1. In the HER, the correlation is weak at all collimators (-0.26 to +0.17). A correlation over a whole month also contains slow changes of the machine, such as the collimator settings, the beam currents and the injected charge, and therefore does not prove a causal relation. The dedicated studies below were performed for this reason. 
 
 \begin{figure}
     \centering
-    \includegraphics[width=1.0\columnwidth]{Figures/C05_Quantitative_analysis/run_summary/distribution_all.pdf}
-    \caption{Distributions of recorded values.}
-    \label{fig:distributions}
-\end{figure}
-
-\begin{figure}
-    \centering
-    \includegraphics[width=0.8\columnwidth]{Figures/C05_Quantitative_analysis/run_summary/injection_efficiency_integraltotal_HER.pdf}
-    \caption{Heat map of injection efficiency-integral total for HER.}
-    \label{fig:HER_heatmap}
-\end{figure}
-
-\begin{figure}
-    \centering
-    \includegraphics[width=0.8\columnwidth]{Figures/C05_Quantitative_analysis/run_summary/injection_efficiency_integraltotal_LER.pdf}
-    \caption{Heat map of injection efficiency-integral total for LER.}
-    \label{fig:LER_heatmap}
+    \includegraphics[width=1.0\columnwidth]{Figures/C05_Quantitative_analysis/run_summary/injection_efficiency_integraltotal_LER_HER.pdf}
+    \caption{Injection efficiency versus total loss at the LER and the HER collimators, June 2026. The correlation coefficient and the number of injections are given above each panel.}
+    \label{fig:heatmap}
 \end{figure}
 
 
-\section{Collimator offset study}
+
+\section{Collimator offset study}\label{sec:collimator offset}
 \subsection{Motivation}
-A collimator offset study measures the offset between the beam position coordinate and the collimator coordinate. By precisely determining this offset, the beam can be scraped symmetrically from both sides, enabling efficient collimation. Assuming that the particle distribution is symmetry, the beam loss at the collimator is minimized and the beam lifetime is maximized when the center of the collimator coincides with the beam center. The property is used to determine the offset. Traditionally, the beam lifetime is used as the beam response. 
-The beam lifetime record updates at 1 Hz. Once at least 2 seconds of data are available, it starts calculating the beam lifetime.
-From then on, each update adds the latest beam current reading to the dataset, and a linear fit is done of the natural log of the beam current against elapsed time. The beam lifetime comes from the slope of this fit.
-The beam current readings are exponentially weighted, so older readings count for less. As a result, the fit effectively reflects only the last 5 seconds or the last 33 seconds of data. Which of the two windows is used depends on the beam lifetime at that moment.
-In this study, we additionally used the injection beam loss as the response. Unlike the beam lifetime, it can be measured during injection without requiring a dedicated measurement period. The collimator offset measurements were performed for D1V1 and D2V1, whose collimator heads had been replaced, and for D3V4, which had been newly installed.
+A collimator offset study measures the offset between the beam orbit and the center of the collimator coordinate. By precisely determining this offset, the beam can be scraped symmetrically from both sides, enabling efficient collimation. 
+
+Assuming that the particle distribution is symmetric, the beam loss at the collimator is minimized and the beam lifetime is maximized when the center of the two jaws coincides with the beam. This property is used to determine the offset. Traditionally, the beam lifetime is used as the beam response. 
+The beam lifetime is obtained from a linear fit of the logarithm of the beam current against time. It is updates at 1 Hz, and the readings are weighted exponentially so that the fit effectively covers the last 5 s or 33 s, depending on the lifetime. 
+In this study, we additionally used the injection beam loss. Unlike the lifetime, it responds to each injection without averaging, and it can be measured during injection without dedicated measurement period. The measurements were performed for D01V1 and D02V1, whose collimator heads had been replaced, and for D03V4, which had been newly installed.
 
 \begin{figure}
     \centering
     \includegraphics[width=0.5\columnwidth]{Figures/C05_Quantitative_analysis/Offset/collimator_offset.pdf}
-    \caption{The schematic view of the beam position coordinate and the collimator coordinate.}
+    \caption{Definition of the collimator offset.}
     \label{fig:collimator offset}
 \end{figure}
 
-\subsection{Measurement procedure}
-The collimator offset is defined as the displacement of the center of the two collimator jaws from the beam orbit. To measure it, the jaw center is scanned across the beam while the jaw gap is kept constant, and the response of a beam background monitor is recorded. When the jaw center coincides with the beam orbit, the two jaws are at the
-same distance from the beam and the response is at its extremum.
+\subsection{Definition and measurement procedure}
+The position of each jaw is read back in the coordinate of the collimator, in which zero is the nominal center. The center of the two jaws is 
+
+\begin{equation}\label{eq:center} x=\frac{x_{\mathrm{TOP}}+x_{\mathrm{BTM}}}{2}. 
+\end{equation}
+
+If the response has its extremum at x = $x_0$, the beam passes at the position $x_0$ in the collimator coordinate. The offset is defined as the position of the collimator coordinate relative to the beam (Fig.~\ref{fig:collimator offset}), 
+
+\begin{equation}\label{eq:offset}
+ x_{\mathrm{off}}=-x_0,\qquad x_{\mathrm{jaw}}^{\mathrm{(beam)}}=x_{\mathrm{jaw}}^{\mathrm{(readback)}}+x_{\mathrm{off}}.
+\end{equation}
+
+A positive offset means that the beam passes below the center of the collimator coordinate. 
+
 The procedure is as follows:
 
 \begin{enumerate}
-    \item \textbf{Move both collimator jaws while keeping the jaw gap constant:}
-    Both jaws are moved in the same direction, typically in steps of 50 $\mu \mathrm{m} $. The jaw gap, and therefore the aperture seen by the beam, stays unchanged; only the jaw center position is shifted.
+    \item \textbf{Move both jaws while keeping the jaw gap constant.}
+    Both jaws are moved in the same direction, typically in steps of 50 $\mu \mathrm{m} $. The gap stays unchanged and only the center position is shifted.
 
-    \item \textbf{Monitor the beam response:}
-    At each step, the beam background is monitored with the CLAWS detector. The integral of the CLAWS signal over each readout window (``IntegralTotal'', in units of V$\cdot$s) is used as the response. The readback of each jaw position is recorded together with it.An example of the time evolution of these variables is shown in Fig.~\ref{fig:offset time change}.
+    \item \textbf{Record the response:}
+    At each step, the lifetime, the total loss, and the readbacks of the jaws are recorded. The jaws stay at each position for a few minutes, i.e. about the same number of recorded injections. 
 
-    \item \textbf{Repeat steps 1 and 2:}
-    Steps 1 and 2 are repeated until the jaw center has been scanned over a range wide enough to cover the extremum of the response.
-    If no significant response is observed, a local orbit bump is applied near the target collimator to bring the beam closer to the jaws, and the scan is repeated.
+    \item \textbf{Repeat}
+    until the range covers the extremum and the rise on both sides. 
+    If no significant response is observed, a local orbit bump is applied near the collimator to bring the beam closer to the jaws, and the scan is repeated. The height of the bump is added to the jaw center position, so that scans with different bump can be fitted together. 
     
-    \item \textbf{Fit the measured response:}
-    The center position of the collimator jaws is plotted on the x-axis, and the measured value is plotted on the y-axis. The distribution is fitted with a quartic function, 
-    \begin{equation}
-        y = a(x - x_0)^4 + b (x - x_0)^2 + c, 
-    \end{equation}\label{eq:offset fit}
-    and the offset is determined from the vertex position $-x_0$.
-    The details of the data processing and the fit are given in
-    Sec.~\ref{sec:offset analysis}.
+    \item \textbf{Fit}
+    the response as a function of x (Sec.~\ref{sec:offset analysis}).
 
 \end{enumerate}
+
+An example of the time evolution of these variables is shown in Fig.~\ref{fig:offset time change}. The conditions of the three measurements are given in Table~\ref{tab:offcond}. 
+
+\begin{table}[htbp]\centering
+\caption{Conditions of the collimator offset measurements.}\label{tab:offcond}
+\footnotesize\begin{tabular}{lccc}\toprule
+ & D2V1 (LER) & D3V4 (LER) & D1V1 (HER)\\\midrule
+Date & 2025-11-14 & 2025-11-14 & 2026-01-29\\
+Range of $x$, injection loss [mm] & $-1.9$ to $+2.3$ & $-1.4$ to $+1.0$ & $-1.3$ to $+0.7$\\
+Orbit bump [$\mu$m] & 0, $\pm810$ \TODO{sign} & 0, $+800$ & 0\\
+Beam current / bunches & \TODO{} & \TODO{} & \TODO{}\\\bottomrule
+\end{tabular}\end{table}
+
+
 
 \begin{figure}
     \centering
     \includegraphics[width=0.8\columnwidth]{Figures/C05_Quantitative_analysis/Offset/time_change.png}
-    \caption{Example of how each variable changes (D1V1).}
+    \caption{Example of time evolution during the D01V1 scan: readback of the top (orange) and bottom (blue) jaws, and IntegralTotal (green).}
     \label{fig:offset time change}
 \end{figure}
 
 \subsection{Data processing and fit}
 \label{sec:offset analysis}
 
-\paragraph{Jaw center position.}
-The jaw center position is defined from the position readbacks of the
-top and bottom jaws, $x_{\mathrm{TOP}}$ and $x_{\mathrm{BTM}}$, as
-\begin{equation}
-    x = \frac{x_{\mathrm{TOP}} + x_{\mathrm{BTM}}}{2}.
-\end{equation}
-When several readbacks share the same timestamp, their average is used.
-
 \paragraph{Time matching.}
-The jaw positions and the CLAWS IntegralTotal are recorded independently, and their timestamps do not coincide. Each jaw position is therefore assumed to stay constant until its next
-update. Each IntegralTotal measurement is paired with the latest jaw center position recorded at or before its timestamp. As a result, each point in the offset plot (Fig.~\ref{fig:D02V1_fitting, fig:D03V4_fitting, fig:D01V1_fitting}) corresponds to one IntegralTotal measurement. 
+The jaw positions and the IntegralTotal are recorded independently, and their timestamps do not coincide. Each jaw position is therefore assumed to stay constant until its nex update. Each IntegralTotal is paired with the latest jaw center position recorded at or before its timestamp. Each point in the offset plot (Fig.~\ref{fig:D02V1_fitting, fig:D03V4_fitting, fig:D01V1_fitting}) corresponds to one IntegralTotal measurement. 
 
-\paragraph{Fit.}
+\paragraph{Fit function.}
+The response is fitted with
+\begin{equation}\label{eq:quartic} 
+y=a(x-x_0)^4+b(x-x_0)^2+c . 
+\end{equation}
 Equation~(\ref{eq:offset fit}) assumes a response that is symmetric
-around the jaw center $x_0$; the quartic term is included because a
-quadratic function alone does not describe the shape of the response
-over the scanned range.
+around $x_0$; the quartic term is included because a quadratic function alone does not describe the shape of over the scanned range.
 All four parameters $a$, $b$, $c$ and $x_0$ are free.
-The fit is performed with non-linear least squares
-(Levenberg--Marquardt algorithm) over a range around the extremum.
+The fit is performed with non-linear least squares (Levenberg--Marquardt algorithm) over a range around the extremum.
 The initial values are taken from a preliminary quadratic fit:
-$x_0$ and $c$ from its vertex, $b$ from its quadratic coefficient,
-and $a = 0$.
+$x_0$ and $c$ from its vertex, $b$ from its quadratic coefficient, and $a = 0$.
 
 \paragraph{Uncertainty.}
-No uncertainty is assigned to individual IntegralTotal measurements.
-All points are therefore assumed to have a common uncertainty $\sigma$,
+No uncertainty is assigned to the individual measurements.
+All points are assumed to have a common uncertainty $\sigma$,
 estimated from the fit residuals as
 \begin{equation}
     \hat{\sigma}^2 = \frac{1}{N - p}\sum_{i=1}^{N}\bigl(y_i - f(x_i)\bigr)^2,
@@ -128,7 +126,8 @@ where $N$ is the number of points in the fit range and $p = 4$ is the
 number of parameters. The parameter covariance matrix is
 $V = \hat{\sigma}^2 \left(J^{\mathsf{T}} J\right)^{-1}$,
 where $J$ is the Jacobian of $f$ with respect to the parameters at the
-best-fit point, and the uncertainty of each parameter is the square root of the corresponding diagonal element. The uncertainty of the jaw position readback is not taken into account.
+best-fit point, and the uncertainty of each parameter is the square root of the corresponding diagonal element. The quoted uncertainty is therefore purely statistical. 
+The uncertainty of the jaw position readback is not taken into account.
 
 The quoted uncertainty is therefore purely statistical.
 It assumes that the model is correct and that the points are independent with uniform scatter. It does not include
@@ -136,8 +135,21 @@ It assumes that the model is correct and that the points are independent with un
 (ii) correlations between consecutive measurements, or
 (iii) the dependence on the choice of fit function and fit range.
 
-\subsection{D02V1 collimator}
-The collimator offset study for D02V1 was conducted on November 14, 2025. The offset obtained from the injection beam loss was $-183 \pm 5 \mu \mathrm{m}$, while that based on the beam lifetime was $-219 \pm 8 \mu\mathrm{m}$. The difference is 36 $\mu \mathrm{m} $, which is smaller than step width of 50 $\mu \mathrm{m} $. However, it corresponds to about 3.8 $\sigma$ when the statistical uncertainties are added in quadrature. This indicates that the two results are not consistent within their statistical errors, and that a systematic uncertainty of at least a few tens on $\mu \mathrm{m} $ is present. Possible sources include the choice of the fit function and fit range, and the difference in the beam response used by the two methods. 
+
+\subsection{Results}
+
+The results are summarized in Table~\ref{tab:offres}.
+\begin{table}[htbp]\centering
+\caption{Collimator offsets $x_{\mathrm{off}}$ obtained from the injection beam loss and from the beam lifetime. The uncertainties are statistical.}\label{tab:offres}
+\begin{tabular}{lrrl}\toprule
+Collimator & Injection loss [$\mu$m] & Lifetime [$\mu$m] & Remark\\\midrule
+D2V1 & $-183\pm5$ & $-219\pm8$ & \\
+D3V4 & $598\pm94$ & $370\pm8$ & second half of the loss data excluded\\
+D1V1 & $353\pm8$ & (not determined) & no bump available\\\bottomrule
+\end{tabular}\end{table}
+
+\paragraph{D02V1.}
+The offset obtained from the injection beam loss was $-183 \pm 5 \mu \mathrm{m}$, while that based on the beam lifetime was $-219 \pm 8 \mu\mathrm{m}$. The difference of 36 $\mu \mathrm{m} $ is smaller than the step width of 50 $\mu \mathrm{m} $. However, it corresponds to about 3.8 $\sigma$ when the statistical uncertainties are added in quadrature. The two results are not consistent within their statistical errors, and a systematic uncertainty of at least a few tens on $\mu \mathrm{m} $ is present. Possible sources include the choice of the fit function and fit range, and the difference in the beam response used by the two methods. 
 
 \begin{figure}[htbp]
     \centering
@@ -150,18 +162,15 @@ The collimator offset study for D02V1 was conducted on November 14, 2025. The of
         \centering
         \includegraphics[width=\textwidth]{Figures/C05_Quantitative_analysis/Offset/D02V1_life.png}
     \end{minipage}
-    \caption{Fitting results for D02V1: injection beam loss (left) and beam lifetime (right).}
+    \caption{Fit results for D02V1: injection beam loss (left) and beam lifetime (right).}
     \label{fig:D02V1_fitting}
 \end{figure}
 
 
-\subsection{D03V4 collimator}
-The collimator offset study for D03V4 was conducted on November 14, 2025. Partway through the measurement, the oscilloscope's vertical (y-axis) range was doubled, which unintentionally doubled the baseline value as well. The response values recorded after this change were therefore incorrect, and the data from the latter half of the measurement had to be excluded from the analysis. Figure~\ref{fig:D03V4_fitting} shows the results after excluding the affect data. As a result, the data points are concentrated on one side of the vertex
-(roughly $-1400$ to $+1000\,\mathrm{\mu m}$), and the fit to the injection beam loss
-did not converge to a satisfactory result:
-$588 \pm 94\,\mu\mathrm{m}$.
-In contrast, the fit to the beam lifetime gave a good result,
-with an offset of $370 \pm 8\,\mu\mathrm{m}$.
+\paragraph{D03V4.}
+Partway through the measurement, the vertical range of the oscilloscope was doubled, which unintentionally doubled the baseline value as well. The values recorded after this change were incorrect, and the second half of the data was excluded (Fig.~\ref{fig:D03V4_fitting}). 
+In the remaining data the loss rises clearly only on the positive side. On the negative side the scan ends before the loss rises, and there are few points near the minimum. The position of the vertex is therefore only weakly constrained, and the fit gave 598 $\pm 94~\mathrm{\mu m}$. The lifetime was measured over ka wider range with an orbit bump and gave 370 $\pm 8~\mathrm{\mu m}$. This offset was then adopted for the operation of the collimator. 
+
 
 \begin{figure}[htbp]
     \centering
@@ -180,8 +189,11 @@ with an offset of $370 \pm 8\,\mu\mathrm{m}$.
 
 
 
-\subsection{D01V1 collimator}
-The collimator offset study for D01V1 was conducted on January 29, 2026. No significant change was observed in the beam lifetime, because no effective steering magnet was available to create a beam bump and modify the beam orbit near the D01V1 collimator. In contrast, a significant response was observed in the injection beam loss (Figure~\ref{fig:D01V1_fitting}), so the fit could be performed and the offset was determined to be $353 \pm 8\,\mu\mathrm{m}$. This offset was then adopted as the actual collimator setting. These results suggest that the injection beam loss can be used for the collimator offset study even in a case when beam lifetime shows no significant response. 
+\paragraph{D01V1.}
+No significant change was observed in the beam lifetime, because no effective steering magnet was available to create a beam bump near the D01V1 collimator, and the stored beam did not reach the jaws within the scan range. The fit to the lifetime shown in Fig.~\ref{fig:D03V4_fitting} (right) has its vertex close to the edge of the data, and its value (825~$\mathrm{\mu m}$) is not meaningful. 
+In contrast, a significant response was observed in the injection beam loss on both side (Fig.~\ref{fig:D01V1_fitting}, left), and the offset was determined to be $353 \pm 8\,\mu\mathrm{m}$. This offset was then adopted for the operation of the collimator. 
+
+The reason why the injection beam loss responds where the lifetime does not is the larger amplitude of the injected beam: shortly after injection its particles reach the jaws at a distance where the stored beam is not yet applied. The method is therefore useful for collimators where no bump can be applied. 
 
 
 \begin{figure}[htbp]
@@ -195,23 +207,25 @@ The collimator offset study for D01V1 was conducted on January 29, 2026. No sign
         \centering
         \includegraphics[width=\textwidth]{Figures/C05_Quantitative_analysis/Offset/D01V1_life.png}
     \end{minipage}
-    \caption{Fitting results for D01V1: injection beam loss (left) and beam lifetime (right).}
+    \caption{Fit results for D01V1: injection beam loss (left) and beam lifetime (right).}
     \label{fig:D01V1_fitting}
 \end{figure}
 
-\section{Frequency analysis}\label{Frequency analysis}
 
-The observed injection beam loss waveform appeared to have a periodic structure (Fig.~\ref{fig:waveform}), so we performed an FFT analysis.
+
+
+\section{Frequency analysis}\label{sec:Frequency analysis}
+
+\subsection{Purpose}
+The observed injection beam loss waveform appeared shows a periodic structure (Fig.~\ref{fig:waveform}). This structure contains information on the particle motion that causes the loss: a loss modulated at the betatron frequency indicates that betatron oscillation of the injected beam is responsible, whereas a modulation at the synchrotron frequency indicates longitudinal motion. A Fast Fourier Transform (FFT) separates these contributions, so that the origin of the loss can be identified. 
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.6\columnwidth]{Figures/C05_Quantitative_analysis/FFT/waveform.png}
-    \caption{Typical waveform observed at D6V1 collimator. }
+    \caption{Typical waveform observed at D06V1 collimator. }
     \label{fig:waveform}
 \end{figure}
 
-\subsection{Purpose and principle of the FFT analysis}
-The pulse-integral signal of each collimator loss monitor records the injection beam loss turn by turn. Its temporal structure contains information on the particle motion that causes the loss: a loss modulated at the betatron frequency indicates that betatron oscillation of the injected beam is responsible, whereas modulation at the synchrotron frequency indicates longitudinal motion. A Fast Fourier Transform (FFT) of this signal separates these contributions in the frequency domain, so that the origin of the injection beam loss can be identified and used as beam-diagnosis information. 
 
 \subsection{Analysis method}
 We performed the FFT on the pulse-integral signal of the injection beam loss detected at each collimator. 
@@ -351,7 +365,7 @@ It is worth noting that the horizontal oscillation is observed at the vertical c
 
 
 
-\section{High bunch current study}
+\section{High bunch current study}\label{Sec:High bunch current}
 \newcommand{\Iinj}{I_{\mathrm{inj}}}
 \newcommand{\Iopp}{I_{\mathrm{opp}}}
 \subsection{Motivation}
