@@ -1,17 +1,16 @@
-\chapter{Injection beam loss monitoring system}\label{sec:Injection bea loss monitoring system}
+\chapter{Injection beam loss monitoring system}\label{ch:monitor}
 
-
-To reduce the injection beam loss and its effect on Belle II, proper adjustment of each collimator in the main ring is essential. Conventionally, operators have adjusted the collimators while monitoring the loss monitors installed at each collimator. However, since the existing loss monitors acquire data in self trigger mode, they record losses from both the injection beam and the stored beam without distinguishing between them. In this study, we therefore developed a new loss monitor system dedicated to injection beam loss, aiming at turn-by-turn measurement. Furthermore, we defined several quantities useful for evaluating the injection condition from the acquired data and made them available for online monitoring. This chapter describes the requirements  (Sec.~\ref{sec:required performance}), the sensor (Sec.~\ref{sec:claws sensor}, the installation (Sec.~\ref{sec:installation}), the readout (Sec.~\ref{sec:readout}), the signal processing (Sec.~\ref{sec:signal processing and recording} and the limits for the interpretation of the signal (Sec.~\ref{Sec:interpritation of signal}). 
+To reduce the injection beam loss and its effect on Belle II, proper adjustment of each collimator in the main ring is essential. Conventionally, operators have adjusted the collimators while watching the loss monitors installed at each collimator. However, since the existing loss monitors acquire data in self-trigger mode, they record losses from both the injected beam and the stored beam without distinguishing between them. In this study, we developed a new loss monitor system dedicated to injection beam loss, aiming at turn-by-turn measurement. Furthermore, we defined several quantities useful for evaluating the injection condition from the acquired data and made them available for online monitoring. This chapter describes the requirements  (Sec.~\ref{sec:required performance}), the sensor (Sec.~\ref{sec:claws sensor}, the installation (Sec.~\ref{sec:installation}), the readout (Sec.~\ref{sec:readout}), the signal processing (Sec.~\ref{sec:signal processing and recording} and the limits for the interpretation of the signal (Sec.~\ref{Sec:interpritation of signal}). 
 
 
 \section{Required performance}\label{sec:required performance}
 The requirements follow from the time structure of the loss and the environment in the tunnel. 
 \begin{itemize}
-    \item \textbf{Time resolution.} The revolution period is $T_0$ = 10.06 $\mathrm{\mu}s$, and the injected bunch produces one loss pulse per turn. The pulse seen by the monitor is at most about 200 ns long and becomes shorter in later turns (Fig.~\ref{fig:pulse_waveform}). To integrate each pulse separately, waveform must be sampled every few tens on nanoseconds. 
+    \item \textbf{Time resolution.} The revolution period is $T_0$ = 10.06 $\mathrm{\mu}s$, and the injected bunch produces one loss pulse per turn. The pulse seen by the monitor is at most about 200 ns long and becomes shorter in later turns (Fig.~\ref{fig:pulse_waveform}). To integrate each pulse separately, the waveform must be sampled every few tens on nanoseconds. 
     \item \textbf{Time window.} The loss has been observed to last for up to 20 ms after injection, or 2000 turns. The window must cover this time. 
     \item \textbf{Gain.} The signal is sent to the readout through cables that are several hundred meters long, so a high gain at the sensor is needed to compensate for the attenuation. 
     \item \textbf{Synchronization.} To compare different collimators around the 3 km ring, and the loss at Belle II, all monitors must start at the same injection. 
-    \item \textbf{Radiation tolerance.} The dose rate closed th the collimators reaches several hundreds $\mu\mathrm{Sv}\mathrm{/h}$.
+    \item \textbf{Radiation tolerance.} The dose rate closed to the collimators reaches several hundreds $\mu\mathrm{Sv}\mathrm{/h}$.
 \end{itemize}
 
 
@@ -24,7 +23,7 @@ The requirements follow from the time structure of the loss and the environment 
 
 
 \section{CLAWS sensor}\label{sec:claws sensor}
-The CLAWS sensors were originally developed to monitor radiation levels in the interaction region (IR) and later provided input to the beam-abort system. More recently, CLAWS sensors have also been installed near the collimators for the beam-abort system~\cite{CLAWS_hardware}. Their  time resolution of O(10 ns) and gain of $10^5-10^6$ are sufficient to measure injection beam loss turn-by-turn. Since the radiation levels in the IR are significantly higher than those along the beam line, the operation in the IR has demonstrated sufficient radiation tolerance for this application. 
+The CLAWS sensors were originally developed to monitor radiation levels in the interaction region (IR) and later provided input to the beam-abort system. More recently, CLAWS sensors have also been installed near the collimators for the beam-abort system~\cite{CLAWS_hardware}. Their time resolution of O(10 ns) and gain of $10^5-10^6$ are sufficient to measure the injection beam loss turn by turn. Since the radiation levels in the IR are significantly higher than those along the beam line, the operation in the IR has demonstrated sufficient radiation tolerance for this application. 
 
 \paragraph{Scintillator and SiPM.}
 The sensor consists of a plastic scintillator tile and a silicon photomultiplier (SiPM) \cite{Windel:2021zqa}. The scintillator produces  photons when it is traversed by charged particles such as electrons and positrons. The tile measures $30 \times30 \times 3\mathrm{mm}^3$ and has a dimple at the center to accommodate the SiPM. The tiles were cut at the KEK Mechanical Engineering Center from a large plate \cite{scintillator}, and the dimple was formed with a ball end mill, resulting in a spherical recess with a diameter of 9~mm and a depth of 1.5~mm.
@@ -43,16 +42,18 @@ The tile is wrapped in reflective foil to maximize the number of photons reachin
         \includegraphics[width=\textwidth]{Figures/C04_Monitoring_system/CLAWS01.png}
     \end{minipage}
     \caption{The structure of CLAWS sensor (left) and assembled CLAWS sensor (right).}
-    \label{fig:The structure of CLAWS sensor and assembled CLAWS sensor}
+    \label{fig:Structure of the CLAWS sensor (left) and assembled CLAWS sensor (right).}
 \end{figure}
 
-\paragraph{Bias voltage.}
-We supplied 57.4 V to the sensors. The voltage is much lower than the approximately 1000 V of a photomultiplier tube, so that no high-voltage  supply and cables are needed. 
+\paragraph{Electronics of the sensor.}
+The SiPM is mounted on a small circuit board with an amplifier. The amplifier signal is sent to the readout as a differential signal over a shielded Ethernet (CAT 6A), which is less sensitive to the noise picked up along the cable of several hundred meters. The circuit is DC coupled from the SiPM to the oscilloscope, so that a loss lasting for many turns does not shift the baseline. 
 
-The system is powered by a 13 V power supply ~\cite{CLAWS_power_supply}(Fig.\ref{fig:Power supply}). A voltage converter board (Fig.\ref{fig:receiver and power supply board}, right) raises the voltage to 57.4 V, which is sent to the sensor through CAT 6A cable. The signal returns to the receiver board (Fig.\ref{fig:receiver and power supply board}, left). 
+
+\paragraph{Bias voltage.}
+We supplied a bias voltage of 57.4 V to the SiPM, a few volts above their breakdown voltage of 53 V. The voltage is much lower than the approximately 1000 V of a photomultiplier tube, so that no high-voltage supply and cables are needed. It is generated by a DC/DC converter board (Fig.\ref{fig:receiver and power supply board}, right) and sent to the sensor through the same cable as the signal, together with the supply of the amplifier. The boards are powered by a 13 V power supply ~\cite{CLAWS_power_supply}(Fig.\ref{fig:Power supply}).
 
 \paragraph{Test before installation.}
-During the 2024 operation, a CLAWS sensor was installed at the D01V1 collimator to investigate its capability to measure injection beam losses. The data showed correlations of the measured loss with the beam current and with the collimator opening. Based on these results, we decided to extend the system to other collimators. Sensors were assembled for the 2025 operation starting in November 2025. Each sensor was tested with cosmic rays and radioactive sources before installation. 
+During the 2024 operation, a CLAWS sensor was installed at the D01V1 collimator to investigate its capability to measure injection beam losses. The data showed correlations of the measured loss with the beam current and with the collimator opening. Based on these results, we decided to extend the system to other collimators. Sensors were assembled for the 2025 operation starting in November 2025. Each sensor was tested with cosmic rays and radioactive sources before installation. Only sensors that passed these tests were used in the system.
 
 \begin{figure}
     \centering
@@ -63,12 +64,12 @@ During the 2024 operation, a CLAWS sensor was installed at the D01V1 collimator 
 
 \begin{figure}[htbp]
     \centering
-    \begin{minipage}{0.48\columnwidth}
+    \begin{minipage}{0.4\columnwidth}
         \centering
         \includegraphics[width=\textwidth]{Figures/C04_Monitoring_system/receiver_top_crop.png}
     \end{minipage}
     \hfill
-    \begin{minipage}{0.48\columnwidth}
+    \begin{minipage}{0.4\columnwidth}
         \centering
         \includegraphics[width=\textwidth]{Figures/C04_Monitoring_system/power_supply_lt3571_single_top_crop.png}
     \end{minipage}
@@ -80,11 +81,11 @@ A total of 10 CLAWS sensors were assembled for operation starting in November 20
 
 
 \section{Installation}\label{sec:installation}
-The injection beam loss occurs mainly at the collimators. The previous loss monitor detected long-lasting injection beam losses at the vertical collimators. To investigate these losses in detail, CLAWS sensors were installed at all vertical collimators of the LER, at most vertical collimators of the HER, and one horizontal collimator in each ring (Table~\ref{tab:claws_collimators} and Fig.~\ref{fig:Collimator system geometry}). 
+The injection beam loss occurs mainly at the collimators. The previous loss monitors detected long-lasting injection beam losses at the vertical collimators. To investigate these losses in detail, CLAWS sensors were installed at all vertical collimators of the LER, at most vertical collimators of the HER, and one horizontal collimator in each ring (Table~\ref{tab:claws_collimators} and Fig.~\ref{fig:Collimator system geometry}). 
 
 \begin{table}[htbp]
     \centering
-    \caption{Collimators equipped with CLAWS sensors in the LER and HER, with installation dates.}
+    \caption{Collimators equipped with CLAWS sensors, with installation dates.}
     \label{tab:claws_collimators}
     \begin{tabular}{llcll}
         \toprule
@@ -112,31 +113,29 @@ The injection beam loss occurs mainly at the collimators. The previous loss moni
     \label{fig:Collimator system geometry}
 \end{figure}
 
-Each sensor is mounted on a support structure about 1 m downstream of the collimators~\ref{fig:CLAWS sensor is installed approximately 1m downstream of the collimator}. To detect the showers propagating along the beam pipe, it is placed as close to the beam pipe as possible in the vertical direction.
+Each sensor is mounted on a support structure about 1 m downstream of the collimator~\ref{fig:CLAWS sensor is installed approximately 1m downstream of the collimator}. To detect the showers propagating along the beam pipe, it is placed as close to the beam pipe as possible in the vertical direction.
 
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.6\columnwidth]{Figures/C04_Monitoring_system/install02.png}
     \caption{CLAWS sensor is mounted on support structure, and installed approximately 1m downstream of the collimator}
-    \label{fig:CLAWS sensor is installed approximately 1m downstream of the collimator}
+    \label{fig:CLAWS sensor on its support structure, about 1 m downstream of the collimator.}
 \end{figure}
 
 
 \section{Readout}\label{sec:readout}
-The signals are transmitted to the power supply buildings on the ground. There, the receiver boards condition the signals, which are then degitized by oscilloscopes (PicoScope 3403D, Pico Technology\cite{PicoScope3000D})~\ref{fig:Receiver electronics} controlled by PCs (Fig.~)\ref{fig:Receiver electronics}. 
+The signals are transmitted to the power supply buildings on the ground. There, the receiver boards condition the signals, which are then digitized by oscilloscopes (PicoScope 3403D, Pico Technology\cite{PicoScope3000D}) controlled by PCs (Fig.~\ref{fig:Receiver electronics}). 
 
-The acquisition is triggered by the injection timing signal, prescaled 1 Hz. Every record therefore starts at at injection, and the time of each loss is known relative to it. Since the same signal is distributed to all stations, the monitors at different collimators can be compared for the same injection. One record per second is enough to follow the trend of the loss. The sampling interval of 24 ns gives about 419 samples per revolution, and the record of $10^6$ samples covers 24 ms, or about 2385 revolutions. This is longer than the loss, which lasts up to about 20 ms. 
+At the receiver board (Fig.\ref{fig:receiver and power supply board}, left), the differential signal is amplified again and converted to a single-ended signal for the oscilloscope. A small DC offset remains at the output; it is adjusted with a potentiometer, and the rest is subtracted as the baseline (Sec.~\ref{sec:signal processing and recording}). 
 
-and record waveform data 
-with a sampling interval of 24 ns. By acquiring one million samples per waveform, a time window of 24 ms after the the trigger is covered. By synchronizing waveform acquisition with the injection kicker signal, the timing of the beam losses can be determined relative to the injection event. 
+The acquisition is triggered by the injection timing signal, prescaled to 1 Hz. Every record therefore starts at at injection, and the time of each loss is known relative to it. Since the same signal is distributed to all stations, the monitors at different collimators can be compared for the same injection. One record per second is enough to follow the trend of the loss. The sampling interval of 24 ns gives about 419 samples per revolution, and the record of $10^6$ samples covers 24 ms, or about 2385 revolutions. This is longer than the loss, which lasts up to about 20 ms. 
 
-Since injection beam losses can persist approximately 20 ms, 23 ms acquisition window is long enough to capture their time evolution. In addition, since it is not necessary to record every injection event for monitoring of trends of injection beam loss, a 1 Hz prescaled injection kicker signal is used as the trigger. This also facilitates the identification of individual injection events in the acquired waveform data.
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.6\columnwidth]{Figures/C04_Monitoring_system/receiver01.png}
-    \caption{Receiver electronics in the power building. The signal from the CLAWS sensor is send to receiver board (center) and then to the blue oscilloscope next to it. The oscilloscope is controlled by a PC located on the upper step.}
+    \caption{Receiver electronics in the power building. The signal from the CLAWS sensor is send to receiver board (center) and then to the blue oscilloscope next to it. The oscilloscope is controlled by a PC located on the upper shelf.}
     \label{fig:Receiver electronics}
 \end{figure}
 
@@ -144,12 +143,12 @@ Since injection beam losses can persist approximately 20 ms, 23 ms acquisition w
 
 \section{Signal processing and recording}\label{sec:signal processing and recording}
 
-A raw waveform consist of one million samples, so it is impractical to store all of them. Therefore the following quantities are calculated online from the each waveform and recorded instead. \\
+A raw waveform consists of one million samples, so it is impractical to store all of them. Therefore the following quantities are calculated online from the each waveform and recorded instead. \\
 
 \begin{enumerate}
     \item \textbf{Turn-by-turn beam loss $L_n$.}
     The waveform is processed in three steps.
-    (i) The baseline, \TODO{how it is determined: mean of the samples before the trigger, or a fixed value}, is subtracted.
+    (i) The baseline which is the mean of the samples between 1 ms before the trigger and the trigger, is subtracted.
     (ii) Only samples above a threshold of $V_{\mathrm{th}}=30$~mV are kept, to remove the noise.
     (iii) The remaining samples are integrated over each revolution,
     \begin{equation}\label{eq:Ln}
@@ -157,28 +156,27 @@ A raw waveform consist of one million samples, so it is impractical to store all
      n=\left\lfloor\frac{t_j-t_0}{T_0}\right\rfloor,
     \end{equation}
     where $V_j$ is the voltage of sample $j$, $\Delta t=24$~ns and $t_0$ is the start of the first turn.
-    Since $T_0/\Delta t=419.2$ is not an integer, the turn number is calculated from the time and not from a fixed number of samples; an error of 0.2 samples per turn would add up to one full turn after about 1900 turns. $L_n$ has the unit V$\cdot$s. An example is shown in Fig.~\ref{fig:waveform and pulseintegral}.
+    Since $T_0/\Delta t=419.2$ is not an integer, the turn number is calculated from the time and not from a fixed number of samples; an error of 0.2 samples per turn would add up to one full turn after about 1900 turns. $L_n$ has the unit V$\cdot$s. It is used for the frequency analysis in Sec.~\ref{sec:Frequency analysis}. An example is shown in Fig.~\ref{fig:waveform and pulseintegral}. 
 
-    \item \textbf{Total beam loss per injection. }
+    \item \textbf{The beam loss per injection(\texttt{IntegralTotal}). }
     The sum of the acquisition window,
     \[
         L_{\mathrm{total}} = \sum_n L_n.
     \]
-    This quantity provides a rough indicates of the injection quality and is used to monitor changes in injection conditions. 
+    This quantity provides a rough indication of the injection quality and is used to monitor changes in injection conditions. 
 
     \item \textbf{Beam loss before and after 1 ms.} 
     The sum is also taken separately from the injection to 1 ms and from 1 ms to the end of the window. 
     In this thesis they are called the prompt and delayed loss. 
     The beam loss during the first millisecond is considered to be primarily associated with injection oscillations, whereas beam-beam effect is considered one of the main contributor to beam loss after 1 ms. Comparing the beam loss in these two intervals helps distinguish the contributions of different loss mechanisms. 
 
-    \item \textbf{Centroid of loss duration:}
-    The centroid of time of the beam-loss signal for each injection is defined as
+    \item \textbf{Centroid of the loss duration:}
     \[
         t_{\mathrm{centroid}}
         = \frac{\sum_n t_n L_n}{\sum_n L_n},
     \]
     where \(t_n\) is the time of the \(n\)-th turn relative to the injection trigger and \(L_n\) is the corresponding beam-loss value. 
-    This value characterized the temporal distribution of beam losses and can be used to monitor changes in their duration over time. The centroid is used instead of the timing of the last detected signal because it is less sensitive to noise that may produce spurious signals at late times.
+    This value characterizes the duration of the loss. It is used instead of the time of the last detected signal because it is less sensitive to noise at late times.
     
 \end{enumerate}
 
@@ -194,7 +192,7 @@ A raw waveform consist of one million samples, so it is impractical to store all
         \centering
         \includegraphics[width=\textwidth]{Figures/C04_Monitoring_system/pulseintegral.png}
     \end{minipage}
-    \caption{Injection beam loss raw waveform (left) and integrated injection beam loss turn-by-turn (right).}
+    \caption{Raw waveform of the injection beam loss (left) and turn-by-turn loss $L_n$ (right).}
     \label{fig:waveform and pulseintegral}
 \end{figure}
 
@@ -202,7 +200,7 @@ These quantities are recorded as process valuables (PVs) in the archiver, the da
 
 
 \section{Interpretation of signal}\label{Sec:interpritation of signal}
-The following points limit what can be concluded from the signal. They are taken into account in Chapter 5 and 6. 
+The following points limit what can be concluded from the signal. They are taken into account in Chapter~\ref{ch:analysis} and \ref{ch:simulation}. 
 
 \begin{itemize}
   \item \textbf{No absolute calibration.} The signal is proportional to the energy deposited in the tile by the shower, not to the number of lost particles. The conversion depends on the material and length of the jaw, on the position of the impact and on the position of the sensor. The signals of different collimators can therefore not be compared in absolute terms. Only the change of the signal of one sensor, its time structure and its spectrum are used. The same holds for the comparison with the simulation.

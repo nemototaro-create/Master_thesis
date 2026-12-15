@@ -1,4 +1,4 @@
-\chapter{Comparison with simulation}\label{sec:Comparison with simulation}
+\chapter{Comparison with simulation}\label{ch:simulation}
 
 \section{Motivation}
 
@@ -45,8 +45,6 @@ The longitudinal position along the beam direction is denoted by s, with s = 0 d
         Crab-waist ratio (two sextupole pairs) & \multicolumn{2}{c}{81.9\% / 81.3\%} \\
         Energy loss per turn & -- & 1.783~MeV \\
         Damping time $\tau_x$ / $\tau_y$ / $\tau_z$ & -- & 4493 / 4487 / 2243 turns \\
-        Equilibrium emittance $\varepsilon_x$ / $\varepsilon_y$ & -- & 6.38~nm / 0.55~pm \\
-        Equilibrium $\sigma_z$ / $\sigma_\delta$ & -- & 4.92~mm / $7.9\times10^{-4}$ \\
         \hline
     \end{tabular}
 \end{table}
@@ -182,7 +180,7 @@ Figure~\ref{fig:loss_map} shows the loss map. Particles are lost at several vert
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=1.0\columnwidth]{Figures/C06_Comparison_with_Simulation/fig_lossmap_quantum_coh.pdf}
+    \includegraphics[width=1.0\columnwidth]{Figures/C06_Comparison_with_Simulation/lossmap.pdf}
     \caption{Loss map of injection simulation (quantum radiation, beam-beam interaction, 2000 turns). The y axis is the energy lost at each collimator (orange) or in 5~m bins of the aperture (pink), in percent of the injected energy. The largest loss is at the D06V1 collimator.}
     \label{fig:loss_map}
 \end{figure}
@@ -194,7 +192,7 @@ Figure~\ref{fig:survival_rate} shows the survival rate with and without quantum 
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.6\columnwidth]{Figures/C06_Comparison_with_Simulation/fig_survival_slide.pdf}
+    \includegraphics[width=0.6\columnwidth]{Figures/C06_Comparison_with_Simulation/survival.pdf}
     \caption{Survival rate during 2000 turns without radiation (blue) and with quantum radiation (green), with (solid) and without (dashed) the beam-beam interaction. The values in the legend are the survival rates after 2000 turns.}
     \label{fig:survival_rate}
 \end{figure}
@@ -236,8 +234,7 @@ although D06V1 is a vertical collimator.
 \end{figure}
 
 
-\subsection{Effect of crab waist}
-
+\subsection{Effect of crab waist}\label{sec:crab_effect}
 
 Sextupole magnets couple the horizontal oscillation into the vertical plane. A particle that passes a sextupole of integrated strength $k_2L$ with a horizontal offset $x_0$ sees a quadrupole field of integrated strength $k_2L\,x_0$ (feed-down). For the injected beam, $x_0$ includes the centroid oscillation $\langle x \rangle$, so the vertical focusing is modulated at the horizontal tune $Q_x$. This modulates the vertical beta function, and therefore the vertical beam size $\sigma_y$, at $Q_x$. The loss at the vertical collimator D06V1 then follows the same modulation.
 

@@ -1,3 +1,24 @@
 \chapter{Introduction}\label{sec:Introduction}
 
-SuperKEKB operates with top-up injection to maintain the high beam currents required for high luminosity. Injection losses generate significant backgrounds in the Belle II detector, limiting beam currents and reducing integrated luminosity through detector vetoes (6.8\% in 2026). To better understand the mechanisms and stabilize injection, we developed a dedicated monitoring system using fast scintillator-MPPC sensor. Installed at over ten collimators and triggered by the injection timing signal, the sensors enable turn-by-turn measurements of losses at individual collimators during operation. The loss spectra reveal peaks at the horizontal betatron and synchrotron tunes, and tune scans demonstrate that losses at vertical collimators are modulated at the horizontal tune. Injection simulations using Xsuite reproduce the observed loss locations and spectra, suggesting that sextupole feed-down in the interaction region drives modulation of the vertical beam size through horizontal injection oscillations. Preliminary simulations indicate that optimizing collimator settings could improve injection efficiency while reducing losses near the interaction point. This study provides a pathway towards improved SuperKEKB/Belle II performance in operation. 
+The Belle II experiment at the SuperKEKB collider searches for physics beyond the Standard Model through precise measurements. SuperKEKB has reached a world-record instantaneous luminosity of $5.3 \times 10^{34}~\mathrm{cm^{-2}s^{-1}}$, but this is still about one order of magnitude below the target. 
+
+SuperKEKB operates with top-up injection to maintain the high beam currents. A part of each injected bunch is lost, which causes two problems. First, particles lost in the interaction region produce showers in Belle II detector. The data acquisition has to be vetoed after each injection, which caused a dead time, and in 2026 the injection background was the largest contribution to the current of the central drift chamber. Second, the loss lower the injection efficiency, so that the beam currents cannot be increased further. Reducing the injection beam loss is therefore necessary for a higher luminosity.
+
+The mechanism of the loss is not fully understood. The loss monitors that existed at the collimators run in self-trigger mode, so that they cannot separate the loss of the injected beam from that of the stored beam, and cannot follow the loss turn by turn. therefore open where and when the injected beam is lost, which motion causes the loss, how the loss depends on the bunch current and the beam-beam interaction, and which machine parameters, in particular near Belle II, should be changed to reduce it.
+
+We developed a monitoring system that is synchronized with the injection and measures the loss turn by turn at 13 collimators. We then compared the location, the time structure, the frequency spectrum and the gap dependence of the loss with a tracking simulation. With the simulation we identify the mechanisms of the loss at the collimators and in the interaction region, and search for better collimator settings. 
+
+This thesis is organized as follows.
+Chapter~\ref{ch:skb} describes SuperKEKB, the beam dynamics needed in the later chapters, and Belle~II.
+Chapter~\ref{ch:loss} explains how the injection beam loss affects the experiment.
+Chapter~\ref{ch:monitor} describes the monitoring system, and Chapter~\ref{ch:analysis} the measurements made with it.
+Chapter~\ref{ch:simulation} compares the measurements with the simulation and discusses the loss mechanism and the collimator optimization.
+Chapter~\ref{ch:summary} gives the summary and the outlook.
+
+
+
+
+
+
+
+
