@@ -1,6 +1,6 @@
 \chapter{Analysis of the injection beam loss}\label{ch:analysis}
 
-The SuperKEKB operated from mid-November 2025 to the end of June 2026. During this period, an integrated luminosity of 338.5 $\mathrm{fb}^{-1}$ was collected, and an instantaneous luminosity of $5.3 \times 10^{34}cm^{-2}s^{-1}$ was achieved. We recorded the injection beam loss with the system described in Chapter \ref{sec:Injection bea loss monitoring system}. In this chapter, we first show the trend of the injection beam loss during operation (Sec.~\ref{sec:Injection beam loss measurement}). Next, we present four dedicated studies: the collimator offset (Sec.~\ref{sec:collimator offset}), the frequency analysis (Sec.~\ref{sec:Frequency analysis}), and high bunch current analysis (Sec.~\ref{Sec:High bunch current}), and the dependence of the gap of D6V1 (Sec.~\ref{sec:gap}). 
+SuperKEKB operated from mid-November 2025 to the end of June 2026. During this period, an integrated luminosity of 338.5 $\mathrm{fb}^{-1}$ was collected, and an instantaneous luminosity of $5.3 \times 10^{34}cm^{-2}s^{-1}$ was achieved. We recorded the injection beam loss with the system described in Chapter \ref{sec:Injection bea loss monitoring system}. In this chapter, we first show the trend of the injection beam loss during operation (Sec.~\ref{sec:Injection beam loss during operation}). Next, we present four dedicated studies: the collimator offset (Sec.~\ref{sec:collimator offset}), the frequency analysis (Sec.~\ref{sec:Frequency analysis}), high bunch current analysis (Sec.~\ref{Sec:High bunch current}), and the dependence on the gap of D6V1 (Sec.~\ref{sec:gap}). 
 
 \section{Injection beam loss measurement}\label{sec:Injection beam loss during operation}
 
@@ -13,7 +13,7 @@ Figure~\ref{fig:monitor} shows the injection beam loss on 29 June, 2026. The lef
     \label{fig:monitor}
 \end{figure}
 
-Figure~\ref{fig:heatmap} shows the relation between the injection efficiency and the total loss at each collimator in June 2026. In the LER, the efficiency decreases with increasing loss at D06V1 and D05V1, with correlation coefficients of -0.57 and -0.53, while the correlation at the other two collimators is weak (-0.23). This shows that a large part of the injected beam that is lost is lost at D06V1, or together with a loss at D06V1. In the HER, the correlation is weak at all collimators (-0.26 to +0.17). A correlation over a whole month also contains slow changes of the machine, such as the collimator settings, the beam currents and the injected charge, and therefore does not prove a causal relation. The dedicated studies below were performed for this reason. 
+Figure~\ref{fig:heatmap} shows the relation between the injection efficiency and the total loss at each collimator in June 2026. In the LER, the efficiency decreases with increasing loss at D6V1 and D5V1, with correlation coefficients of -0.57 and -0.53, while the correlation at the other two collimators is weak (-0.23). This shows that a large part of the injected beam that is lost is lost at D6V1, or together with a loss at D6V1. In the HER, the correlation is weak at all collimators (-0.26 to +0.17). A correlation over a whole month also contains slow changes of the machine, such as the collimator settings, the beam currents and the injected charge, and therefore does not prove a causal relation. The dedicated studies below were performed for this reason. 
 
 \begin{figure}
     \centering
@@ -29,8 +29,8 @@ Figure~\ref{fig:heatmap} shows the relation between the injection efficiency and
 A collimator offset study measures the offset between the beam orbit and the center of the collimator coordinate. By precisely determining this offset, the beam can be scraped symmetrically from both sides, enabling efficient collimation. 
 
 Assuming that the particle distribution is symmetric, the beam loss at the collimator is minimized and the beam lifetime is maximized when the center of the two jaws coincides with the beam. This property is used to determine the offset. Traditionally, the beam lifetime is used as the beam response. 
-The lifetime is obtained by the control system from a linear fit of the logarithm of the beam current against time. It is updates at 1 Hz, and the readings are weighted exponentially so that the fit effectively covers the last 5 s or 33 s, depending on the lifetime. 
-In this study, we additionally used the injection beam loss. Unlike the lifetime, it responds to each injection without averaging, and it can be measured during injection without dedicated measurement period. The measurements were performed for D01V1 and D02V1, whose collimator heads had been replaced, and for D03V4, which had been newly installed.
+The lifetime is obtained by the control system from a linear fit of the logarithm of the beam current against time. It is updated at 1 Hz, and the readings are weighted exponentially so that the fit effectively covers the last 5 s or 33 s, depending on the lifetime. 
+In this study, we additionally used the injection beam loss. Unlike the lifetime, it responds to each injection without averaging, and it can be measured during injection without a dedicated measurement period. The measurements were performed for D1V1 and D2V1, whose collimator heads had been replaced, and for D3V4, which had been newly installed.
 
 \begin{figure}
     \centering
@@ -45,7 +45,7 @@ The position of each jaw is read back in the coordinate of the collimator, in wh
 \begin{equation}\label{eq:center} x=\frac{x_{\mathrm{TOP}}+x_{\mathrm{BTM}}}{2}. 
 \end{equation}
 
-If the response has its extremum at x = $x_0$, the beam passes at the position $x_0$ in the collimator coordinate. The offset is defined as the position of the zero if the collimator coordinate relative to the beam (Fig.~\ref{fig:collimator offset}), 
+If the response has its extremum at x = $x_0$, the beam passes at the position $x_0$ in the collimator coordinate. The offset is defined as the position of the zero of the collimator coordinate relative to the beam (Fig.~\ref{fig:collimator offset}), 
 
 \begin{equation}\label{eq:offset}
  x_{\mathrm{off}}=-x_0,\qquad x_{\mathrm{jaw}}^{\mathrm{(beam)}}=x_{\mathrm{jaw}}^{\mathrm{(readback)}}+x_{\mathrm{off}}.
@@ -96,15 +96,15 @@ Orbit bump [$\mu$m] & 0, $\pm810$ & 0, $+800$ & 0\\\bottomrule
 \label{sec:offset analysis}
 
 \paragraph{Time matching.}
-The jaw positions and the \texttt{IntegralTotal} are recorded independently, and their timestamps do not coincide. Each jaw position is therefore assumed to stay constant until its next update, and each \texttt{IntegralTotal} is paired with the latest jaw center position recorded at or before its timestamp. Each point in the offset plot (Figs.~\ref{fig:D02V1_fitting, fig:D03V4_fitting, fig:D01V1_fitting}) corresponds to one \texttt{IntegralTotal} measurement. 
+The jaw positions and the \texttt{IntegralTotal} are recorded independently, and their timestamps do not coincide. Each jaw position is therefore assumed to stay constant until its next update, and each \texttt{IntegralTotal} is paired with the latest jaw center position recorded at or before its timestamp. Each point in the offset plot (Figs.~\ref{fig:D02V1_fitting}, \ref{fig:D03V4_fitting}, \ref{fig:D01V1_fitting}) corresponds to one \texttt{IntegralTotal} measurement. 
 
 \paragraph{Fit function.}
 The response is fitted with
 \begin{equation}\label{eq:quartic} 
 y=a(x-x_0)^4+b(x-x_0)^2+c . 
 \end{equation}
-Equation~(\ref{eq:offset fit}) assumes a response that is symmetric
-around $x_0$; the quartic term is included because a quadratic function alone does not describe the shape of over the scanned range.
+Equation~(\ref{eq:quartic}) assumes a response that is symmetric
+around $x_0$; the quartic term is included because a quadratic function alone does not describe the shape over the scanned range.
 All four parameters $a$, $b$, $c$ and $x_0$ are free.
 The fit is performed with non-linear least squares (Levenberg--Marquardt algorithm) over a range around the extremum.
 The initial values are taken from a preliminary quadratic fit:
@@ -138,8 +138,8 @@ D3V4 & $598\pm94$ & $370\pm8$ & second half of the loss data excluded\\
 D1V1 & $353\pm8$ & (not determined) & no bump available\\\bottomrule
 \end{tabular}\end{table}
 
-\paragraph{D02V1.}
-The offset obtained from the injection beam loss was $-183 \pm 5 \mu \mathrm{m}$, while that from the beam lifetime was $-219 \pm 8 \mu\mathrm{m}$. The difference of 36 $\mu \mathrm{m} $ is smaller than the step width of 50 $\mu \mathrm{m} $. However, it corresponds to about 3.8 $\sigma$ when the statistical uncertainties are added in quadrature. The two results are not consistent within their statistical errors, and a systematic uncertainty of at least a few tens on $\mu \mathrm{m} $ is present. Possible sources are the choice of the fit function and fit range. 
+\paragraph{D2V1.}
+The offset obtained from the injection beam loss was $-183 \pm 5 \mu \mathrm{m}$, while that from the beam lifetime was $-219 \pm 8 \mu\mathrm{m}$. The difference of 36 $\mu \mathrm{m} $ is smaller than the step width of 50 $\mu \mathrm{m} $. However, it corresponds to about 3.8 $\sigma$ when the statistical uncertainties are added in quadrature. The two results are not consistent within their statistical errors, and a systematic uncertainty of at least a few tens of $\mu \mathrm{m} $ is present. Possible sources are the choice of the fit function and fit range. 
 
 \begin{figure}[htbp]
     \centering
@@ -152,13 +152,13 @@ The offset obtained from the injection beam loss was $-183 \pm 5 \mu \mathrm{m}$
         \centering
         \includegraphics[width=\textwidth]{Figures/C05_Quantitative_analysis/Offset/D02V1_life.png}
     \end{minipage}
-    \caption{Fit results for D2V1: injection beam loss (left) and beam lifetime (right). The horizontal axis is the jaw center in the collimator coordinate, so the vertex is at $x_0 = -x_{\mathrm{off}}$}
+    \caption{Fit results for D2V1: injection beam loss (left) and beam lifetime (right). The horizontal axis is the jaw center in the collimator coordinate, so the vertex is at $x_0 = -x_{\mathrm{off}}$.}
     \label{fig:D02V1_fitting}
 \end{figure}
 
 
-\paragraph{D03V4.}
-Partway through the measurement, the vertical range of the oscilloscope was doubled, which also change the baseline. The values recorded after this change were incorrect, and the second half of the data was excluded (Fig.~\ref{fig:D03V4_fitting}). 
+\paragraph{D3V4.}
+Partway through the measurement, the vertical range of the oscilloscope was doubled, which also changed the baseline. The values recorded after this change were incorrect, and the second half of the data was excluded (Fig.~\ref{fig:D03V4_fitting}). 
 In the remaining data the loss rises clearly only on the positive side. On the negative side the scan ends before the loss rises, and there are few points near the minimum. The position of the vertex is therefore only weakly constrained, and the fit gave 598 $\pm 94~\mathrm{\mu m}$. The lifetime was measured over a wider range with an orbit bump and gave 370 $\pm 8~\mathrm{\mu m}$. This offset was then adopted for the operation of the collimator. 
 
 
@@ -173,15 +173,15 @@ In the remaining data the loss rises clearly only on the positive side. On the n
         \centering
         \includegraphics[width=\textwidth]{Figures/C05_Quantitative_analysis/Offset/D03V4_life.png}
     \end{minipage}
-    \caption{Fitting results for D3V4: injection beam loss (left) and beam lifetime (right).}
+    \caption{Fit results for D3V4: injection beam loss (left) and beam lifetime (right).}
     \label{fig:D03V4_fitting}
 \end{figure}
 
 
 
 \paragraph{D1V1.}
-No significant change was observed in the beam lifetime, because no effective steering magnet was available to create an orbit bump near D1V1, and the stored beam did not reach the jaws within the scan range. The fit to the lifetime shown in Fig.~\ref{fig:D03V4_fitting} (right) has its vertex close to the edge of the data, and its value (825~$\mathrm{\mu m}$) is not meaningful. 
-In contrast, a significant response was observed in the injection beam loss on both side (Fig.~\ref{fig:D01V1_fitting}, left), and the offset was determined to be $353 \pm 8\,\mu\mathrm{m}$. This offset was then adopted for the operation of the collimator. 
+No significant change was observed in the beam lifetime, because no effective steering magnet was available to create an orbit bump near D1V1, and the stored beam did not reach the jaws within the scan range. The fit to the lifetime shown in Fig.~\ref{fig:D01V1_fitting} (right) has its vertex close to the edge of the data, and its value (825~$\mathrm{\mu m}$) is not meaningful. 
+In contrast, a significant response was observed in the injection beam loss on both sides (Fig.~\ref{fig:D01V1_fitting}, left), and the offset was determined to be $353 \pm 8\,\mu\mathrm{m}$. This offset was then adopted for the operation of the collimator. 
 The reason why the injection beam loss responds where the lifetime does not is the larger amplitude of the injected beam: shortly after injection its particles reach the jaws at a distance where the stored beam is not yet affected. The method is therefore useful for collimators where no bump can be applied. 
 
 
@@ -206,12 +206,12 @@ The reason why the injection beam loss responds where the lifetime does not is t
 \section{Frequency analysis}\label{sec:Frequency analysis}
 
 \subsection{Purpose}
-The turn by turn loss waveform shows a periodic structure (Fig.~\ref{fig:waveform}). This structure contains information on the particle motion that causes the loss: a loss modulated at the betatron frequency indicates that betatron oscillation of the injected beam is responsible, whereas a modulation at the synchrotron frequency indicates longitudinal motion. A Fast Fourier Transform (FFT) separates these contributions, so that the origin of the loss can be identified. 
+The turn-by-turn loss waveform shows a periodic structure (Fig.~\ref{fig:waveform}). This structure contains information on the particle motion that causes the loss: a loss modulated at the betatron frequency indicates that betatron oscillation of the injected beam is responsible, whereas a modulation at the synchrotron frequency indicates longitudinal motion. A Fast Fourier Transform (FFT) separates these contributions, so that the origin of the loss can be identified. 
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.6\columnwidth]{Figures/C05_Quantitative_analysis/FFT/waveform.png}
-    \caption{Typical waveform observed at D06V1 collimator on December 18, 2025. }
+    \caption{Typical waveform observed at the D6V1 collimator on December 18, 2025. }
     \label{fig:waveform}
 \end{figure}
 
@@ -222,12 +222,6 @@ The FFT is applied to the turn-by-turn loss $L_n$ (Eq.~(\ref{eq:Ln})) of each in
 \begin{equation} f_{\mathrm{Nyq}}=\frac{\frev}{2}\simeq49.7~\mathrm{kHz}. 
 \end{equation}
 
-Because the signal is sampled once per turn, only the fractional part $\nu$ of a tune can be observed, and frequencies above it are folded back as
-
-\begin{equation}\label{eq:alias}
- f=\begin{cases}\nu\,\frev & (\nu\le0.5)\\(1-\nu)\,\frev & (\nu>0.5).\end{cases}
-\end{equation}
-Since $\nu$ and $1 - \nu$ give the same frequency, the spectrum alone cannot distinguish them; the nominal tune of the ring is used to choose.
 
 The analysis steps are as follows.
 \begin{enumerate}
@@ -260,15 +254,15 @@ $Q_s$ & $-0.0233$ & 0.0233 & $|\nu|=0.0233$ & 2.32\\\bottomrule
 \end{tabular}\end{table}
 
 
-\subsection{Spectrum of the loss at D06V1}
+\subsection{Spectrum of the loss at D6V1}
 Since the delayed loss in the LER is observed mainly at D6V1, the following analysis focuses on this collimator. 
-Figure~\ref{fig:pulseint_0527} shows the turn-by-turn loss at D6V1 recorded between 18:00 and 18:30 on 27 May 2026 (211 injections overlaid). After 1~ms, the loss appears as a series of bursts separated by about 0.4~ms, and it decays to almost zero by about 6~ms. The separation of the bursts agrees with the period of the synchrotron oscillation. $T_0 / |Q_s| = 0.43~\mathrm{ms}$. The synchrotron motion is thus visible directly in the waveform. 
+Figure~\ref{fig:pulseint_0527} shows the turn-by-turn loss at D6V1 recorded between 18:00 and 18:30 on 27 May 2026 (211 injections overlaid). After 1~ms, the loss appears as a series of bursts separated by about 0.4~ms, and it decays to almost zero by about 6~ms. The separation of the bursts agrees with the period of the synchrotron oscillation, $T_0 / |Q_s| = 0.43~\mathrm{ms}$. The synchrotron motion is thus visible directly in the waveform. 
 
-Figure~\ref{fig:pulseint_0527} shows the averaged spectrum if the same period. Table~\ref{tab:lines} compares the positions of the lines with the expectation. 
+Figure~\ref{fig:spectrum_0527} shows the averaged spectrum of the same period. Table~\ref{tab:lines} compares the positions of the lines with the expectation. 
 
 The strongest line, at 45.3 kHz, is the horizontal betatron tune. It has sidebands on both sides at the distance of the synchrotron line, which itself is seen at 2.1 kHz. The lines at about 9 and 36 kHz are the second and third harmonics of the horizontal tune, and the second harmonic also has synchrotron sidebands. The measured positions differ from the expected ones by 0.2– 2.0 kHz. The identification is nevertheless clear, because the lines are consistent with each other.
 
-The horizontal tune obtained from the loss, νx = 0.545, is larger than the value of 0.538 in Table~\ref{tab:tunes}. With the latter, the harmonics would be expected at 7.6 and 38.4 kHz, 1–2 kHz away from the observed lines, while the tune from the loss describes all lines. The oscillation frequency of the injected beam is thus slightly different from the tune of the ring in the same period. Possible reasons are the dependence of the tune on the oscillation amplitude, on the bunch current and on the beam–beam force. The present data do not distinguish them.
+The horizontal tune obtained from the loss, $\nu_{x}$ = 0.545, is larger than the value of 0.538 in Table~\ref{tab:tunes}. With the latter, the harmonics would be expected at 7.6 and 38.4 kHz, 1–2 kHz away from the observed lines, while the tune from the loss describes all lines. The oscillation frequency of the injected beam is thus slightly different from the tune of the ring in the same period. Possible reasons are the dependence of the tune on the oscillation amplitude, on the bunch current and on the beam–beam force. The present data do not distinguish them.
 
 \begin{figure}[htbp]
     \centering
@@ -292,9 +286,9 @@ Note that the power spectrum shown below discards the phase: it tells which freq
 \end{figure}
 
 
-Figure~\ref{fig:spectrum_0527} shows a typical spectrum. The dominant peak at about 46\,kHz is attributed to the horizontal betatron tune. The sidebands of this peak are attributed to synchro-betatron coupling, $Qx \pm Qs$. Their expected positions are $45.92 \pm 2.32\,\mathrm{kHz}$, i.e.\ $43.6\,\mathrm{kHz}$ and $48.2\,\mathrm{kHz}$, which agree with the observed side  peaks. The peak at the left edge is attributed to the synchrotron tune. These peaks agree with the measured tunes in Table~\ref{tab:oscillation_frequency} within the resolution of the analysis. The peak corresponds to $Q_y$ ($40.95\,\mathrm{kHz}$) does not appear in the spectrum. 
+Figure~\ref{fig:spectrum_0527} shows a typical spectrum. The dominant peak at about 46\,kHz is attributed to the horizontal betatron tune. The sidebands of this peak are attributed to synchro-betatron coupling, $Qx \pm Qs$. Their expected positions are $45.92 \pm 2.32\,\mathrm{kHz}$, i.e.\ $43.6\,\mathrm{kHz}$ and $48.2\,\mathrm{kHz}$, which agree with the observed side  peaks. The peak at the left edge is attributed to the synchrotron tune. These peaks agree with the measured tunes in Table~\ref{tab:oscillation_frequency} within the resolution of the analysis. The peak corresponding to $Q_y$ ($40.95\,\mathrm{kHz}$) does not appear in the spectrum. 
 
-Further peaks are visible at around 9\,kHz, and 36\,kHz. These are probably higher-order components of the horizontal tune: the fractional part of $2Q_x$ gives $\simeq 7.6\,\mathrm{kHz}$ and that of $3Q_x$ gives $\simeq 38.4\,\mathrm{kHz}$, close to the observed positions. 
+Further peaks are visible at around 9\,kHz and 36\,kHz. These are probably higher-order components of the horizontal tune: the fractional part of $2Q_x$ gives $\simeq 7.6\,\mathrm{kHz}$ and that of $3Q_x$ gives $\simeq 38.4\,\mathrm{kHz}$, close to the observed positions. 
 
 
 \begin{table}[htbp]\centering
@@ -324,7 +318,7 @@ $Q_x$ sideband & $(1-\nu_x+|Q_s|)f_{\mathrm{rev}}$ & 47.35 & 48.23 & 215\\\botto
 
 
 \subsection{Tune scan}
-To confirm the origin of these peaks, horizontal and vertical tune scans were conducted on June 16, 2026, in parallel with the high bunch current study (Sec.~\ref{sec:high_bunch_current} ). The measurement was performed under two conditions. A period is called "single beam" when the beams do not collide, even if the opposite ring stores a beam, and "collision" when the two rings collide at the IP. In each scan, one tune was changed in steps while the loss was recorded. The results are shown as a map of the spectrum as a function of the measured tune (Figs.~\ref{fig:LER Qx scan} and \ref{fig:LER tune Y scan}. 
+To confirm the origin of these peaks, horizontal and vertical tune scans were conducted on June 16, 2026, in parallel with the high bunch current study (Sec.~\ref{sec:high_bunch_current} ). The measurement was performed under two conditions. A period is called "single beam" when the beams do not collide, even if the opposite ring stores a beam, and "collision" when the two rings collide at the IP. In each scan, one tune was changed in steps while the loss was recorded. The results are shown as a map of the spectrum as a function of the measured tune (Figs.~\ref{fig:LER Qx scan} and \ref{fig:LER tune Y scan}). 
 
 If a line originates from $mQ_x$, its frequency moves by $\mathrm{d}f=\pm m\,\frev\,\mathrm{d}\nu_x$.
 From the positions in Table~\ref{tab:lines}, the slope is $-1$ for $Q_x$ and its sidebands, $+2$ for $2Q_x$ and $-3$ for $3Q_x$, in units of $\frev$, while the $Q_s$ line must not move.
@@ -350,7 +344,7 @@ The scan therefore confirms the identification of all lines.
         \centering
         \includegraphics[width=\textwidth]{Figures/C05_Quantitative_analysis/FFT/2026-06-16_tuneX_collision_map.pdf}
     \end{minipage}
-    \caption{LER horizontal tune scan in single beam (left) and in collision (right). The color shows the FFT power of the injection beam loss at D6V1. The dominant peak moves from about 46.5\,kHz to 44.5\,kHz as the horizontal tune increases.}
+    \caption{LER horizontal tune scan in single beam (left) and in collision (right). The color shows the FFT power of the injection beam loss at D6V1. The dominant peak moves from about 46.3\,kHz to 43.6\,kHz as the horizontal tune increases.}
     \label{fig:LER Qx scan}
 \end{figure}
 
@@ -373,11 +367,10 @@ In the part of the scan where some lines move, the horizontal tune also changed 
     \label{fig:LER tune Y scan}
 \end{figure}
 
-Figure~\ref{fig:LER tune Y scan tune} shows the vertical tune scan. The dominant peak stays at about 46\,kHz while $\nu_y$ is varied, so it does not originate from the vertical tune. In the section where some peak positions vary, the horizontal tune changed because of the machine operation, and the peaks that move there are therefore related to $Q_x$. 
 
 
 \paragraph{Consequence.}
-D06V1 is a \emph{vertical} collimator: its jaws limit the beam in $y$ only. Nevertheless, its loss is modulated at the horizontal tune, and no line is seen at the vertical tune. A vertical oscillation of the injected bunch can therefore not be the main cause of the modulation. There must be a mechanism by which the horizontal oscillation changes the vertical position or the vertical size of the beam at D6V1. Candidates are linear $x$--$y$ coupling, which would move the beam vertically at $Q_x$, and the feed-down in sextupole magnets (Sec.~\ref{sec:dyn}), which would modulate the vertical beam size at $Q_x$. The loss signal alone cannot distinguish them. This is done with the simulation in Sec.\ref{sec:crab_effect}.
+D6V1 is a \emph{vertical} collimator: its jaws limit the beam in $y$ only. Nevertheless, its loss is modulated at the horizontal tune, and no line is seen at the vertical tune. A vertical oscillation of the injected bunch can therefore not be the main cause of the modulation. There must be a mechanism by which the horizontal oscillation changes the vertical position or the vertical size of the beam at D6V1. Candidates are linear $x$--$y$ coupling, which would move the beam vertically at $Q_x$, and the feed-down in sextupole magnets (Sec.~\ref{sec:dyn}), which would modulate the vertical beam size at $Q_x$. The loss signal alone cannot distinguish them. This is done with the simulation in Sec.\ref{sec:crab_effect}.
 
 
 
@@ -387,8 +380,8 @@ D06V1 is a \emph{vertical} collimator: its jaws limit the beam in $y$ only. Neve
 
 \subsection{Motivation}
 
-Future operation of SuperKEKB requires higher bunch currents, which strengthen the beam-beam effect and may degrade the injection. Injected particles that are lost near the IR also increase the background in the Belle II detector, as discussed in Chapter~\ref{sec:Injection beam loss event}. 
-This study examines the effect of a high bunch current on injection, using a small number of bunches so that the total current, and hence the background at the IR stays low. 
+Future operation of SuperKEKB requires higher bunch currents, which strengthen the beam-beam effect and may degrade the injection. Injected particles that are lost near the IR also increase the background in the Belle II detector, as discussed in Chapter~\ref{ch:loss}. 
+This study examines the effect of a high bunch current on injection, using a small number of bunches so that the total current, and hence the background at the IR, stays low. 
 
 
 \subsection{Measurement conditions}
@@ -451,7 +444,7 @@ At D3V4 and D5V1, the loss in collision at the lowest $I_{\mathrm{inj}}$ is abou
 Injection beam loss at low bunch currents is also often observed in normal operation. One possible explanation is an instability at the beginning of the current accumulation, but this has not been confirmed.
 
 After 1~ms, the loss is concentrated at D6V1.
-At $I_{\mathrm{inj}}\approx0.9$~mA in collision it reaches $0.9\times10^{-6}$~V$\cdot$s, as large as the prompt loss at this collimator, while the delayed signals at D2V1, D3V4 and D5V1 are below $10^{-8}$~V$\cdot$s. At D6V1 it starts to increase at $I_{\mathrm{inj}}\approx0.5$~mA in collision. It also increases in single beam, but more slowly, and reaches only about 40\% of the value in collision. At the same time, the LER injection efficiency in collision decreases from about 80\% to about 40\% (Fig.~\ref{fig:HBC_study_config}). In single beam the efficiency also decreases at high bunch current, but remains higher. The delayed loss at D6V1 is therefore present without collision, and is larger in collision.
+At $I_{\mathrm{inj}}\approx0.9$~mA in collision it reaches $0.9\times10^{-6}$~V$\cdot$s, as large as the prompt loss at this collimator.  At D6V1 it starts to increase at $I_{\mathrm{inj}}\approx0.5$~mA in collision. It also increases in single beam, but more slowly, and reaches only about 40\% of the value in collision. At the same time, the LER injection efficiency in collision decreases from about 80\% to about 40\% (Fig.~\ref{fig:HBC_study_config}). In single beam the efficiency also decreases at high bunch current, but remains higher. The delayed loss at D6V1 is therefore present without collision, and is larger in collision.
 This is the behavior expected if the beam--beam interaction increases the vertical amplitudes of the injected particles over many turns. However, the bunch currents of both rings were raised together, and D6V1 was not at the same position in the two periods, so other effects cannot be excluded. A scan of the opposing bunch current at constant $I_{\mathrm{inj}}$ would separate them.
 
 
@@ -463,22 +456,21 @@ This is the behavior expected if the beam--beam interaction increases the vertic
 \end{figure}
 
 
-\section{Dependence on the gap of 06V1}\label{sec:gap}
+\section{Dependence on the gap of D6V1}\label{sec:gap}
 \subsection{Purpose and procedure}
 
 D6V1 is the collimator with the largest delayed loss in the LER.
 To see how its gap affects the injection efficiency and the background at Belle~II, we use a scan made on June 30, 2026. 
 Both jaws of D6V1 were moved, so that the set value of the full gap was $4.2\to5.2\to4.2\to4.7\to5.2\to5.7\to6.2$~mm.
-No command was sent to the other vertical collimators.
-The LER stored 987--997~mA, the HER was empty, and the injection rate was 5~Hz, so there was no beam--beam interaction.
+The LER stored 987--997~mA, the HER was empty, so there was no beam--beam interaction.
 
-As a measure of the background at the IR we use the rate of the backward part of the calorimeter trigger (PV \texttt{B2\_nsm:get:ECLTRG\_FAM:rate\_bw}), for which one-minute means are used. This rate also contains background that is not caused by the injection. 
+As a measure of the background at the IR we use the rate of the backward part of the ECL trigger, for which one-minute means are used. This rate also contains background that is not caused by the injection. 
 
 
 \subsection{Result}
-Figure~\ref{fig:gap} shows the time evolution of the scan, and Fig.~\ref{fig:gap_meas} show the result.
+Figure~\ref{fig:gap} shows the time evolution of the scan, and Fig.~\ref{fig:gap_meas} shows the result.
 
-Opening D6V1 reduced the loss there and increased the injection efficiency, which saturated at about 94–95\% above 5.4 mm. The calorimeter rate, in contrast, stayed low up to about 5 mm and then rose steeply, by a factor of about five between 4.1 and 5.8 mm. D6V1 thus controls a trade-off between the injection efficiency and the background at the IR. During the first step the efficiency was still rising from about 84 to 88\%, shortly after the beam current had been
+Opening D6V1 reduced the loss there and increased the injection efficiency, which saturated at about 94–95\% above 5.4 mm. The ECL rate, in contrast, stayed low up to about 5 mm and then rose steeply, by a factor of about five between 4.1 and 5.8 mm. D6V1 thus controls a trade-off between the injection efficiency and the background at the IR. During the first step the efficiency was still rising from about 84 to 88\%, shortly after the beam current had been
 increased, so the second step at the same gap is more reliable. The steep rise suggests that D6V1 protects the aperture in the IR. 
 
 \begin{figure}[htbp]\centering
@@ -488,7 +480,7 @@ increased, so the second step at the same gap is more reliable. The steep rise s
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=1.0\linewidth]{Figures/C05_Quantitative_analysis/gap_meas.pdf}
-\caption{Result of the gap scan of D6V1 as a function of the full gap: (a) injection efficiency, (b) loss at D6V1 and (c) backward calorimeter rate, (b) abd (c) relative to the wides setting.}
+\caption{Result of the gap scan of D6V1 as a function of the full gap: (a) injection efficiency, (b) loss at D6V1 and (c) backward calorimeter rate, (b) and (c) relative to the widest setting.}
 \label{fig:gap_meas}
 \end{figure}
 
@@ -498,7 +490,7 @@ increased, so the second step at the same gap is more reliable. The steep rise s
  \item The injection beam loss can be used to measure the collimator offset. It works for D1V1, where the lifetime shows no response. For D2V1 the two methods agree within 36~$\mu$m, which indicates a systematic uncertainty of a few tens of $\mu$m.
  \item In the LER, the loss later than 1~ms after injection is concentrated at D6V1 and lasts until about 6~ms. The end point is affected by the detection threshold.
  \item The loss at D6V1, a vertical collimator, is modulated at the horizontal tune $Q_x$, its harmonics $2Q_x$ and $3Q_x$, its sidebands at $Q_s$, and at $Q_s$ itself. No line is seen at $Q_y$. The horizontal and vertical tune scans confirm this identification.
- \item The LER loss increases with the bunch current. The delayed loss at D6V1 is about 2.5 times larger in collision than in single beam at high bunch current, and the injection efficiency in collision drops to about 40\%.
+ \item The LER loss increases with the bunch current. The delayed loss at D6V1 is about 2.5 times larger in collision than in single beam at high bunch current.
  \item In the LER, a large prompt loss at low bunch current ($I_{\mathrm{inj}}\lesssim0.3$~mA) is observed only in collision. In the HER, the prompt loss is larger in single beam. The causes have not been identified.
  \item Opening D6V1 increases the injection efficiency, which saturates above a full gap of about 5.4~mm, but the background at the IR rises steeply above about 5~mm.
 \end{enumerate}

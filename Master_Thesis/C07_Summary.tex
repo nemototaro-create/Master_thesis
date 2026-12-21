@@ -1,1 +1,40 @@
 \chapter{Summary}\label{ch:summary}
+
+The loss of injected beam limits the beam currents of SuperKEKB and causes dead time of the Belle II data acquisition. In this thesis we studied where, when and why the injected beam is lost, by measurement and simulation. 
+
+\paragraph{Monitoring system.}
+We developed a monitoring system for the injection beam loss, based on scintillator tiles read out by silicon photomultipliers. The sensors were installed at 13 collimators. They are triggered by the injection timing and record the loss of each turn for more than 20 ms, which separates the loss of the injected beam from that of the stored beam. The system operated during the 2025-2026 run and was used for injection and collimator tuning. 
+
+
+\paragraph{Measurements.}
+\begin{itemize}
+    \item The injection beam loss can be used to align a collimator with the beam. It gave the offset of D1V1 (353 $\pm 8 \mathrm{\mu m}$), where the conventional method based on the beam lifetime does not work.
+    \item In the LER, the loss later than 1 ms after injection is concentrated at the vertical collimator D6V1. It increases with the bunch current and is larger in collision. 
+    \item The loss at D6V1 is modulated at the horizontal betatron tune, its harmonics and its synchrotron sidebands. The tune scans confirm this identification. 
+    \item Opening D6V1 increases the injection efficiency, but above a full gap of about 5 mm the background at the IR rises steeply. 
+\end{itemize}
+
+\paragraph{Mechanism.}
+A tracking simulation of the LER injection reproduces the location of the loss, the line at the horizontal tune, the relative change of the loss with the D6V1 gap, and the injection efficiency in collision at the typical bunch currents within about 5 points. It does not reproduce the efficiency in single beam and the strong decrease of the efficiency with the bunch current. It leads to the following picture.
+
+\begin{itemize}
+    \item The injected beam oscillates horizontally because of its injection offset. In the sextupole pairs around the IP, whose imbalance makes the crab waist, the oscillation changes the vertical focusing. The vertical beam size at D6V1 is therefore modulated at the horizontal tune, which explains why a vertical collimator shows a horizontal line. The horizontal oscillation causes more than half of the loss at D6V1.
+    \item The loss in the IR has a different origin. It is 0.44 \% of the injected beam and comes mostly from the vertical tail of the injected beam. D6V1 protects the final-focus magnet QC1LP, because the two are almost in phase, but a phase difference of $-9^\circ$ leaves a narrow gap in this protection. As a result, the IR loss grows exponentially when D6V1 is opened, while the survival rate changes slowly. 
+\end{itemize}
+
+\paragraph{Reduction of the loss.}
+In the simulation, the trade-off set by D6V1 can be avoided by using other collimators that are in phase with QC1LP. Moving three jaws (D6V1, D3V4 and D2H1) reduces the IR loss by more than a factor of 15 at the same survival rate. Alternatively, the survival rate can be raised by 5 points at the same IR loss with seven jaws. Changing the vertical phase advance from D6V1 to QC1LP from about $-9^\circ$ to $0^\circ$ with existing quadrupoles, and closing D6V1 slightly, reduces the IR loss to about 40\% and raises the survival rate by about 2 points. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
