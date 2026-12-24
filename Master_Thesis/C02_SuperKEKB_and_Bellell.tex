@@ -1,7 +1,7 @@
 \chapter{SuperKEKB Accelerator and Belle II experiment}\label{ch:skb}
 
 \section{Physics motivation}
-The Belle II Experiment covers a wide range of physics programs shown in Fig~\ref{fig:physics_program}~\cite{Belle-II:2018jsg}. It is primarily a B-factory experiment: the \(b\bar{b}\) production cross section at the $\Upsilon(4S)$ resonance is 1.1 nb. In addition, the \(\tau^+\tau^-\) production cross section is 0.9 nb, which also makes Belle II an excellent \(\tau\) factory. Charm hadrons are also produced abundantly, with a cross section of 1.3 nb.  
+The Belle II experiment covers a wide range of physics programs shown in Fig~\ref{fig:physics_program}~\cite{Belle-II:2018jsg}. It is primarily a B-factory experiment: the \(b\bar{b}\) production cross section at the $\Upsilon(4S)$ resonance is 1.1 nb. In addition, the \(\tau^+\tau^-\) production cross section is 0.9 nb, which also makes Belle II an excellent \(\tau\) factory. Charm hadrons are also produced abundantly, with a cross section of 1.3 nb.  
 Complementary to the LHC, whose primary strength lies in the direct production of new particles at the energy frontier, Belle II probes new physics at the luminosity frontier, where new particles can appear as virtual contributions in loop processes. Belle II is sensitive to possible contributions from new physics in processes such as $b \to s\gamma$ and $B \to \tau \nu$. Another advantage of an $e^+e^-$ collider is the clean environment: the initial state is well known and the event multiplicity is low, so that neutral particles such as photons and $\pi^0$ can be reconstructed with high efficiency. Belle II aims to collect a total integrated luminosity of $50 ~\mathrm{ab}^{-1}$ (Fig.~\ref{fig:luminosity plan}).
 
 
@@ -22,33 +22,39 @@ The main ring has a circumference of 3016 m and consists of the High Energy Ring
 
 \begin{figure}[htbp]
     \centering
+    \includegraphics[width=0.6\columnwidth]{Figures/C02_SuperKEKB_and_BelleII/luminosity_plan.png}
+    \caption{Luminosity projection plot (plan for the coming years) \cite{Integrated_luminosity}. }
+    \label{fig:luminosity plan}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
     \includegraphics[width=0.8\columnwidth]{Figures/C02_SuperKEKB_and_BelleII/SperKEKB.png}
     \caption{Schematic drawing of the SuperKEKB/Belle II facility \cite{Schematic_drawing_of_SuperKEKB/BelleII_facility}. }
     \label{fig:Schematic_drawing_of_SuperKEKB/BelleII_facility}
 \end{figure}
 
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.6\columnwidth]{Figures/C02_SuperKEKB_and_BelleII/luminosity_plan.png}
-    \caption{Luminosity projection plot (plan for the coming years) \cite{Integrated_luminosity}. }
-    \label{fig:luminosity plan}
-    
-\end{figure}
-
 \begin{table}[htbp]\centering
-\caption{Machine parameters at the time of the record luminosity (June 30, 2026, 01:07).}\label{tab:machine_param}
-\begin{tabular}{lccl}\toprule
- & LER & HER & Unit\\\midrule
-Particle / energy & $e^+$ / 4.0 & $e^-$ / 7.0 & GeV\\
-Circumference & \multicolumn{2}{c}{3016.3} & m\\
-Revolution period $T_0$ / frequency $\frev$ & \multicolumn{2}{c}{10.0614 / 99.39} & $\mu$s / kHz\\
-Beam current & 1.599 & 1.200 & A\\
-Number of bunches & 1990 & 1990 &\\
-Betatron tunes $Q_x$ / $Q_y$ & 44.538 / 46.588 & 45.530 / 43.607 &\\
-Synchrotron tune $Q_s$ & -0.0233  & -0.0233 (check) &\\
-$\beta_x^*$ / $\beta_y^*$ & 55 / 0.9 & 55 / 0.9 & mm\\
-Crab-waist ratio & 80 & 60 & \%\\
-Half crossing angle $\phi_x$ & \multicolumn{2}{c}{41.5} & mrad\\\bottomrule
+\caption{Machine parameters at the time of the record luminosity (June 30, 2026, 01:07 JST) and the design values~\cite{SuperKEKB_design_report}.}\label{tab:machine}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccl}\toprule
+ & \multicolumn{2}{c}{Record (2026)} & \multicolumn{2}{c}{Design} & \\
+ \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & LER & HER & LER & HER & Unit\\\midrule
+Particle / energy & $e^+$ / 4.0 & $e^-$ / 7.0 & $e^+$ / 4.0 & $e^-$ / 7.007 & GeV\\
+Circumference & \multicolumn{4}{c}{3016.3} & m\\
+$T_0$ / $\frev$ & \multicolumn{4}{c}{10.0614 / 99.39} & $\mu$s / kHz\\
+Luminosity & \multicolumn{2}{c}{5.3} & \multicolumn{2}{c}{80} & $10^{34}$/cm$^2$/s\\
+Beam current & 1.6 & 1.2 & 3.6 & 2.6 & A\\
+Number of bunches & 1990 & 1990 & 2500 & 2500 &\\
+Tunes $Q_x$ / $Q_y$ & 44.538 / 46.588 & 45.530 / 43.607 & 44.53 / 46.57 & 45.53 / 43.57 &\\
+Synchrotron tune $|Q_s|$ & 0.0233 & 0.0274 & 0.0247 & 0.0280 &\\
+$\beta_x^*$ / $\beta_y^*$ & 55 / 0.9 & 55 / 0.9 & 32 / 0.27 & 25 / 0.30 & mm\\
+Emittance $\varepsilon_x$ & 5 & 5 & 3.2 & 4.6 & nm\\
+Emittance $\varepsilon_y$ & 100 & 60 & 8.64 & 12.9 & pm\\
+Beam--beam param.\ $\xi_y$ & 0.035 & 0.027 & 0.0881 & 0.0807 &\\
+Crab-waist ratio & 80 & 60 & -- & -- & \%\\
+Half cross.\ angle $\phi_x$ & \multicolumn{4}{c}{41.5} & mrad\\\bottomrule
 \end{tabular}\end{table}
 
 
@@ -97,7 +103,7 @@ Together with beam currents about twice as high as those of KEKB, the original d
 \end{figure}
 
 
-\subsection{Interaction region}
+\subsection{Interaction region (IR)}
 The final focus superconducting magnet system (QCS) is located on both sides of the IP. It consists of 8 main quadrupole magnets, 4 compensation solenoids, 35 corrector magnets and 8 special magnets that cancel the leakage magnetic fields from QC1LP and QC1RP on the HER beam line. The main quadrupole magnets form a quadrupole doublet on each side for each beam, as shown in Fig.~\ref{fig:qcs}. The magnets are housed in cryostats, which keep them in the superconducting state. The compensation solenoids cancel the integrated field of the Belle II solenoid. 
 
 
@@ -112,7 +118,11 @@ The final focus superconducting magnet system (QCS) is located on both sides of 
 \subsection{Beam dynamics used in this thesis}\label{sec:dyn}
 This section collects the definitions that are needed for the analysis in Chapter~\ref{ch:analysis} and for the simulation in Chapter~\ref{ch:simulation}. Details are given in textbooks, e.g.\ Ref.~\cite{Beam_dynamics}.
 
+\paragraph{Coordinates and closed orbit.}
+The position along the ring is denoted by $s$, which increases in the direction of motion of the beam. The horizontal coordinates $x$ lies in the plane of the ring and is positive towards the inside the ring; the vertical coordinate $y$ is positive upwards.The closed orbit is the trajectory that returns to itself after one revolution. 
+
 \paragraph{Betatron oscillation.}
+The quadrupole magnets focus the beam in one plane and defocus it in the other. 
 A particle that is displaced from the closed orbit oscillates around it. At a position $s$ of the ring,
 \begin{equation}
  y(s)=\sqrt{2J_y\beta_y(s)}\,\cos\!\left(\psi_y(s)+\psi_0\right),
@@ -136,9 +146,10 @@ A jaw at a distance of $n\sigma$ from the beam is therefore a straight line at a
 A collimator protects M over all phases only if $\Delta$ is close to a multiple of $\pi$ and its jaw is closer to the beam, in units of $\sigma$, than the aperture at M.
 
 \paragraph{Synchrotron oscillation and sidebands.}
-The energy deviation $\delta$ and the longitudinal position $\zeta$ of a particle oscillate with the synchrotron tune $Q_s$. Since the betatron tune depends on $\delta$ (chromaticity) and the transverse position depends on $\delta$ (dispersion), the betatron lines have sidebands at $Q_x \pm kQ_s$ with integer $k$.
+The energy deviation $\delta$ and the longitudinal position $\zeta$ of a particle oscillate with the synchrotron tune $Q_s$. Since the betatron tune depends on $\delta$ (chromaticity) and the transverse position depends on $\delta$ (dispersion), the betatron spectral lines have sidebands at $Q_x \pm kQ_s$ with integer $k$.
 
 \paragraph{Sextupole feed-down.}\label{sec:feeddown}
+Sextupole magnets are installed in the ring to correct the chromaticity: at a place with dispersion, particles with different $\delta$ pass at different $x = D_x\delta$, and the sextupole field, which grows with x, focuses them differently. The sextupole strength is defined as $k_2$ and the kick that a particle receives is the field integrated over the length $L$ of the magnet. When the position of the particle changes little inside the magnet, the kick depends only on the product $k_2L$.
 A normal sextupole of integrated strength $k_2L$ gives the kicks
 \begin{equation}
  \Delta p_x=-\tfrac12k_2L\,(x^2-y^2),\qquad \Delta p_y=k_2L\,x\,y .
@@ -146,35 +157,43 @@ A normal sextupole of integrated strength $k_2L$ gives the kicks
 For a beam that passes with a horizontal displacement $x_0$, the linear part of the kick is that of a quadrupole of integrated strength $k_2L\,x_0$.
 
 
+\paragraph{Beam-beam interaction.}
+When the beams collide, each particle receives a kick from the electromagnetic field of the opposing bunch. Since the electron and the positron bunches attract each other, a particle close to the center of the opposing bunch receives a kick proportional to its displacement, like in a focusing quadrupole, and its tune is shifted by about $\xi_y$(Eq.~\ref{eq:lumi_xi}). At larger amplitudes the field of the bunch no longer grows linearly with the distance, so that the tune depends on the amplitude. Particles whose tunes fulfill $mQ_Sx + nQ_y + lQ_s = $ integer for small integers $m, n, l$ are then driven by resonance: those with $l \neq 0$ are called synchro-betatron resonances. The strength is proportional to the bunch current of the opposing beam.
+
+
 
 \subsection{Crab waist}\label{sec:crab}
-The crab waist scheme suppresses the betatron and synchro-beta resonances induced by beam-beam interactions. 
+The vertical wasit is the position along the beam where $\beta_y$, and hence the vertical beam size, is smallest. Without crab waist it is at $s = 0$ for every particle of the bunch. With the large crossing angle, however, the opposing bunch crosses this bunch along a line tilted by $2\phi_x$ in the $x - s$ plane, so that particles at different horizontal positions $x^*$ collide with it at different $s$, where $\beta_y$ is larger than at the waist. The vertical kick that a particle receives therefore depends on its horizontal position, and a horizontal oscillation modulates the vertical motion. This drives resonances that couple the two planes, the betatron and synchro-betatron resonances induced by the beam-beam interaction, which increases the vertical beam size and limit the luminosity. 
+The crab waist scheme suppresses them by moving the vertical waist of each particle along $s$ in proportion to $x^*$, so that the wasit lies on the axis of the opposing beam. 
 The crab waist transformation is realized by sextupole magnets placed on both sides of the IP. 
 The Hamiltonian that produces the crab waist effect at the IP, obtained by transferring the sextupole kick to the IP, is
 \begin{equation}
     H_{\mathrm{cw}}=-\frac{K_2}{2}\beta^s_y\beta^*_y\sqrt{\frac{\beta^s_x}{\beta^*_x}}\mathrm{cos}\Delta \Psi_x \mathrm{sin}^2\Delta \Psi_y x^*p_y^{*2} ,\label{eq:Hcw}
 \end{equation}
 where $\beta^s_{x,y}$ are the beta functions at the sextupole magnet, $K_2 = (1/B\rho)\,(\partial^2 B_y/\partial x^2)\,L$ is the integrated sextupole strength normalized by the beam rigidity, 
-and $\Delta \Psi_x$ and $\Delta \Psi_y$ are the phase advances between the sextupole magnet and the IP in the horizontal and vertical directions, respectively.
-The Hamiltonian in Eq.~(\ref{eq:Hcw}) has the form $H_{\mathrm{cw}} \propto x^* p_y^{*2}$, which corresponds to a drift whose length depends on the horizontal position $x^*$. By choosing $\Delta\Psi_x = \pi$ and $\Delta\Psi_y = \pi/2$ and setting the sextupole strength to
-\begin{equation}
+and $\Delta \Psi_x$ and $\Delta \Psi_y$ are the phase advances between the sextupole magnet and the IP in the horizontal and vertical directions, respectively~\cite{Nano_beam_scheme}.
+The Hamiltonian has the form $H_{\mathrm{cw}} \propto x^* p_y^{*2}$. A drift of length $L$ has the Hamiltonian $Lp_y^{*2}/2$ and moves the vertical waist by $L$: $H_{\mathrm{cw}}$ is a drift whose length depends on the horizontal position $x^*$, i.e. it moves the waist by an amount proportional to $x^*$.  
+
+
+which corresponds to a drift whose length depends on the horizontal position $x^*$. By choosing $\Delta\Psi_x = \pi$ and $\Delta\Psi_y = \pi/2$ and setting the sextupole strength to
+\begin{equation}\label{eq:k2cw}
     K_2 = \frac{1}{2\phi_x\,\beta^s_y \beta^*_y}\sqrt{\frac{\beta^*_x}{\beta^s_x}},
 \end{equation}
 where $2\phi_x$ is the full horizontal crossing angle, the vertical waist is aligned with the axis of the opposing beam. As a result, all particles collide at the minimum of the vertical betatron function regardless of $x^*$, which suppresses the beam-beam resonances and allows higher luminosity. The crab waist is made by giving the two magnets different strengths: the sum of the two strengths corrects the chromaticity, and the difference acts as the sextupole of Eq.~(\ref{eq:k2cw}).
 The crab-waist ratio is this difference divided by the strength of Eq.~(\ref{eq:k2cw}); it is 100\% when the waist is fully aligned.
 
 
-\subsection{Beam background and collimators}
+\subsection{Beam background}
 Beam-induced background is a serious issue for the Belle II detector. The main sources are the Touschek effect (intra-bunch scattering), beam-gas scattering, synchrotron radiation, luminosity-dependent processes such as radiative Bhabha scattering, and beam loss after injection. Particles affected by these processes deviate from the design trajectory and may hit the beam pipe or the detector. \\
 
 \par \noindent
-\textbf{The Touschek effect} is the scattering between two beam particles in the same bunch. Scattered particles with too little or too much energy deviate from the design trajectory while they travel along the ring, and finally hit the beam pipe and generate electromagnetic showers. The shower particles can reach the Belle II detector if the beam loss position is near the IR. \\
+\textbf{The Touschek effect} is the scattering between two beam particles in the same bunch. Scattered particles with too little or too much energy deviate from the design trajectory while they travel along the ring, and finally hit the beam pipe or the detector and generate electromagnetic showers. The shower particles can reach the Belle II detector if the beam loss position is near the IR. The loss rate is proportional to the density of the bunches and larger for a beam with a lower energy.\\
 
 \par \noindent
 \textbf{The beam-gas effect} is the scattering of beam particles by residual gas atoms in the beam pipe, through Coulomb scattering and Bremsstrahlung. The scattering rate is proportional to the residual gas pressure and the beam current. \\
 
 \par \noindent
-\textbf{Radiative Bhabha scattering} emits photons, which travel straight downstream and interact with the beam pipe or magnets. The electrons or positrons lose energy in the process. Typically, particles below 2~GeV can be lost inside the detector. The background is proportional to the luminosity. \\
+\textbf{Radiative Bhabha scattering} emits photons, which travel straight downstream and interact with the beam pipe or magnets. The electrons or positrons lose energy in the process. Typically, particles below 2~GeV can be lost inside the detector. The background rate is proportional to the luminosity. \\
 
 \par \noindent
 \textbf{Injection background} is caused by the part of the injected bunch that is lost in the turns after injection. It is the subject of this thesis and is described in Chapter~\ref{ch:loss}. 
@@ -182,7 +201,7 @@ Beam-induced background is a serious issue for the Belle II detector. The main s
 
 
 \subsection{Collimators}
-Collimators protect the Belle II detector from this background by blocking particles before they reach the interaction region. Each collimator has movable jaws that are inserted into the beam pipe from the sides (horizontal collimator) or from above and below (vertical collimator), as shown in Fig.~\ref{fig:structure of collimator}. 
+Collimators protect the Belle II detector from these backgrounds by blocking particles before they reach the interaction region. Each collimator has movable jaws that are inserted into the beam pipe from the sides (horizontal collimator) or from above and below (vertical collimator), as shown in Fig.~\ref{fig:structure of collimator}. 
 SuperKEKB has 20 collimators in the HER and 11 in the LER, and Fig~\ref{fig:Mainring} shows their locations. The main ring is divided into 12 sections (D01-D12) clockwise, starting from the IR. The name of a collimator consists of "D", the section number, "V" for a vertical or "H" for a horizontal collimator, and an identification number within the section (e.g. D6V1). 
 
 Collimators are located at positions where the betatron function or the dispersion has a local maximum. The opening is chosen as a compromise between background reduction and beam lifetime or injection efficiency. A slight misalignment of a vertical collimator can easily increase the background, so a precision of about 50~$\mathrm{\mu}$m is required for the jaw positions.  
@@ -206,13 +225,13 @@ The jaw positions  are controlled remotely from the SuperKEKB control room with 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.8\columnwidth]{Figures/C04_Monitoring_system/Mainring.png}
-    \caption{Locations of the collimators of SuperKEKB.}
+    \caption{Locations of the collimators of SuperKEKB. Squares show vertical and circles show horizontal collimators.}
     \label{fig:Mainring}
 \end{figure}
 
 
 \subsection{Beam injection}
-SuperKEKB uses betatron injection. Just before an injection, kicker magnets shift the orbit of the stored beam towards the septum magnet (injection bump). The septum magnet deflects the bunch arriving from the beam transport line (BT) so that its angle becomes nearly parallel to the stored beam. The end of the septum magnet is defined as the injection point (Fig.~\ref{fig:injection point}). Because the septum wall and the size of the two beams require a finite distance, the injected bunch enters the ring with a horizontal offset of about 10 mm with respect to the stored beam. After the bump is switched off, the injected bunch performs a horizontal betatron oscillation with this amplitude around the closed orbit. The oscillation is damped only slowly and merges with the stored bunch afterwards. The emittance of the injected beam is also larger than that of the stored beam, and its optics are not perfectly matched to the ring. For these three reasons the injected beam reaches the jaws at a distance where the stored beam does not. 
+SuperKEKB uses betatron injection. Just before an injection, kicker magnets shift the orbit of the stored beam in the main ring towards the septum magnet (injection bump). The septum magnet deflects the bunch arriving from the beam transport line (BT) so that its angle becomes nearly parallel to the stored beam. The end of the septum magnet is defined as the injection point (Fig.~\ref{fig:injection point}). Because the septum wall and the size of the two beams require a finite distance, the injected bunch enters the ring with a horizontal offset of about 10 mm with respect to the stored beam. After the bump is switched off, the injected bunch performs a horizontal betatron oscillation with this amplitude around the closed orbit. The oscillation is damped only slowly and merges with the stored bunch afterwards. The emittance of the injected beam is also larger than that of the stored beam, and its optics are not perfectly matched to the ring. For these three reasons the injected beam reaches the jaws at a distance where the stored beam does not. 
 Errors in the vertical position and angle, in the energy and in the arrival time lead in the same way to vertical and synchrotron oscillations.
 
 The injection efficiency is the ratio of the charge increase of the stored beam to the injected charge, 
@@ -243,13 +262,15 @@ The Belle II detector (Fig~\ref{fig:BelleII detector})\cite{Belle-II:2010dht} is
 \end{figure}
 
 \subsection{Sub-detectors}
-\textbf{PXD}, the pixel detector, is the innermost detector and measures the decay vertices of B mesons, D mesons and $\tau$ leptons. A pixel detector has a much larger number of readout channels than a strip detector and therefore a much lower occupancy, which is important in the high-background environment. The PXD is based on the DEPFET (DEPleted Field Effect Transistor) technology, which allows for very thin sensors (50 $\mu$m). It consists of two layers of sensors at radii of 14 mm and 22 mm. 
+\textbf{PXD}, the pixel detector, is the innermost detector and measures the decay vertices of B mesons, D mesons and $\tau$ leptons. A pixel detector has a much larger number of readout channels than a strip detector and therefore a much lower occupancy, which is important in the high-background environment. The PXD is based on the DEPFET (DEPleted Field Effect Transistor) technology, which allows for very thin sensors (50 $\mu$m). It consists of two layers of sensors at radii of 14 mm and 22 mm. \\
+
 
 \par \noindent
 \textbf{SVD}, the silicon vertex detector, also measures the decay vertices. It covers the full Belle II angular acceptance of $17^\circ < \theta < 150^\circ$, with an inner radius of 38 mm and an outer radius of 140 mm. It consists of four layers of double-sided silicon strip detectors. \\
 
+
 \par \noindent
-\textbf{CDC}, the central drift chamber, has three important roles. First, it reconstructs charged-particle tracks and measures their momenta. Second, it provides particle identification information using the energy loss within its gas volume. Third, it provides efficient and reliable trigger signals for charged particles. It is filled with a gas mixture of 50\% helium and 50\% ethane. The current drawn by its wires is used in this thesis as a measure of the background (Chapter~\ref{ch:loss}).\\
+\textbf{CDC}, the central drift chamber, has three important roles. First, it reconstructs charged-particle tracks and measures their momenta. Second, it provides particle identification information using the energy loss within its gas volume. Third, it provides efficient and reliable trigger signals for charged particles. It is filled with a gas mixture of 50\% helium and 50\% ethane. \\
 
 
 \par \noindent
@@ -268,7 +289,39 @@ separates kaons from pions over most of their momentum spectrum and  discriminat
 \textbf{KLM}, the $K_L$ and muon detector, consists of alternating layers of 4.7 cm thick iron plates and active detector elements, located outside the superconducting solenoid. It covers the polar angle region of $20^\circ < \theta < 155 ^\circ$. The barrel has 15 detector layers and 14 iron plates, and each endcap has 14 detector layers and 14 iron plates. 
 
 \subsection{Solenoid magnet}
-A superconducting solenoid provides a magnetic field of 1.5 T in a cylindrical volume of 3.4 m in diameter and 4.4 m in length. All subdetectors except the KLM are located inside the solenoid, so that the momenta and charges of charged particles can be determined from the curvature of their tracks. 
+A superconducting solenoid provides a magnetic field of 1.5 T in a cylindrical volume of 3.4 m in diameter and 4.4 m in length. All subdetectors, except the KLM, are located inside the solenoid, so that the momenta and charges of charged particles can be determined from the curvature of their tracks. 
+
+
+\subsection{Trigger and DAQ}
+
+\par \noindent
+\textbf{Trigger} system is consists of sub-trigger systems and one final-decision logic. Each component has a Field Programmable Gate Array (FPGA) so that the trigger logic is configurable rather than hard-wired. Each information given from sub-detectors are summarized in Tab.~\ref{tab:subtriggers}. The Global Decision Login (GDL) receives all of this sub-trigger information and makes the final decision. The total latency in the trigger system is about 5~$\mathrm{\mu}$s. To archive high efficiency for hadronic events, we use two independent sub-triggers: CDC and ECL. 
+
+\begin{table}[htbp]
+    \centering
+    \caption{Information provided by each sub-trigger.}
+    \label{tab:subtriggers}
+    \begin{tabular}{l p{10cm}}
+        \hline
+        Sub-trigger & Information \\
+        \hline
+        CDC  & Charged track (momentum, position, charge, multiplicity) \\
+        ECL  & Energy deposits, energy clusters, 
+               Bhabha identification, and cosmic-ray identification \\
+        TOP  & Precise timing and hit topology \\
+        ARICH & Precise timing \\
+        KLM  & Muon track \\
+        \hline
+    \end{tabular}
+\end{table}
+
+
+\par \noindent
+\textbf{DAQ}, the data acquisition system, reads fout detector signals upon the Level-1 trigger decision given by the trigger system. The system transfers the data from the front-end electronics through several steps of data processing, and finally to the storage system. The main components of the data flow are the unified data link, the common readout platform, the event builder system, and the high level trigger system.
+
+
+
+
 
 
 

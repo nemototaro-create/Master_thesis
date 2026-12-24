@@ -1,22 +1,22 @@
 \chapter{Impact of the injection beam loss}\label{ch:loss}
 
-To further increase the luminosity towards its target value, the currents of both the HER and LER need to be increased by about a factor of two. One of the obstacles to increasing the beam currents is the injection beam loss. 
+To further increase the luminosity towards its target value, the currents of both the HER and LER need to be increased by about a factor of two~\ref{tab:machine}. One of the obstacles to increasing the beam currents is the injection beam loss. 
 SuperKEKB is operated in a top-up injection scheme, in which electron and positron bunches from the linac are injected into the main rings while the stored beams continue to collide. This keeps the stored currents, and hence the luminosity, nearly constant. However, particles in the tails of the injected bunch can deviate from the design trajectory and strike the collimators, the beam pipe, or components near the interaction region, producing electromagnetic showers. 
 
 The showers affect Belle II in two ways. First, the background hits they produce degrade the data acquisition (DAQ) performance, so that data taking has to be suspended for a certain period after each injection (Sec.~\ref{sec:injection_veto}). Second, they increase the radiation load on the detectors, which is already approaching the tolerance limits of some subdetectors (Sec.~\ref{sec:radiation_tolerance_limit}). Suppressing the injection beam loss is therefore essential for reaching the target luminosity. 
 
 In this thesis we distinguish two kinds of injection beam loss.
 \begin{itemize}
-    \item \textbf{Loss at the collimators.} Most of the lost particles are stopped here, far from Belle~II. This loss determines the injection efficiency. The monitors described in Chapter~\ref{ch:monitor} measure it.
+    \item \textbf{Loss at the collimators.} Most of the lost particles are stopped here, far from Belle~II. This loss determines the injection efficiency. The monitors described in Chapter~\ref{ch:monitor} measure the loss.
     \item \textbf{Loss in the interaction region (IR loss).} A small fraction of the particles passes all collimators and is lost in the final-focus magnets. The showers start close to the detector, so this loss contributes directly to the Belle~II background although the number of particles is small. In the simulation of Chapter~\ref{ch:simulation} we define it as the particles lost within $|s|<4$~m of the IP.
 \end{itemize}
 The two losses are connected through the collimator settings: closing a collimator protects the IR but increases the loss at the collimator and lowers the injection efficiency. An optimization therefore has to consider both at the same time.
 
 
 \section{Injection veto}\label{sec:injection_veto}
-Immediately after each injection, the injected bunch produces a large amount of background in the detector. To avoid recording events dominated by this background, Belle II rejects triggers during this period. This scheme is called the injection veto. 
+Immediately after each injection, the injected bunch produces a large amount of background in the detector. To avoid recording events dominated by this background, Belle II rejects triggers for a short period after each injection. This scheme is called the injection veto. 
 Figure~\ref{fig:Injection veto system} shows the injection veto applied to the LER and HER injections. 
-The horizontal axis is the time elapsed since the last injection, $t_{\mathrm{inj}}$, and the vertical axis is the time within one revolution of the beam, $t_{\mathrm{cyc}}$, whose period is about 10~$\mu$s. The color scale shows the number of triggers in each bin, and the white regions correspond to the vetoed periods. 
+
 
 The injection veto consists of two stages:
 \begin{itemize}
@@ -24,7 +24,7 @@ The injection veto consists of two stages:
     \item \textbf{Gate veto:} After the full veto, the background is concentrated at the times when the injected bunch passes through the interaction point.
     Triggers are therefore rejected only within a window of a few $\mu$s in $t_{\mathrm{cyc}}$ in each revolution, while data are taken during the rest of the revolution.
     The gate veto lasts until about 5-20~ms after injection.
-    For the HER, the end of the gate veto (the third boundary in Fig.~\ref{fig:injection_veto}) is adjusted automatically. 
+    For the HER, the end of the gate veto (the third boundary in Fig.~\ref{fig:Injection veto system}) is adjusted automatically. 
 \end{itemize}
 
 In the 2026 operation, the dead time due to the injection veto was 6.8\%~\cite{2026ab_operation_summary}. The length of the veto is set by how long the background lasts. 
@@ -32,7 +32,7 @@ In the 2026 operation, the dead time due to the injection veto was 6.8\%~\cite{2
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=1.0\columnwidth]{Figures/C03_Injection_beam_loss_event/artworrk_injv.pdf}
-    \caption{Injection veto system \cite{Injection_veto_system}. Left: LER injection, right: HER injection.}
+    \caption{Injection veto system \cite{Injection_veto_system}. Left: LER injection, right: HER injection. The horizontal axis is the time elapsed since the last injection, $t_{\mathrm{inj}}$, and the vertical axis is the time within one revolution of the beam, $t_{\mathrm{cyc}}$, whose period is about 10~$\mu$s. The color scale shows the number of triggers in each bin, and the white regions correspond to the vetoed periods. }
     \label{fig:Injection veto system}
 \end{figure}
 
